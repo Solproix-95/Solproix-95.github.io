@@ -248,7 +248,7 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: var(--corpo
   <div class="testo" id="t-locale"><span class="et"><b>01</b> · Locale</span><h2 class="tit"><span class="w">Chiedi.</span><br><span class="w">Risponde</span><br><span class="w s">il</span> <span class="w s">tuo</span> <span class="w s">PC.</span></h2><p class="sot"><span class="w">I</span> <span class="w">modelli</span> <span class="w">girano</span> <span class="w">sul</span> <span class="w">tuo</span> <span class="w">computer,</span><br><span class="w">anche</span> <span class="w">senza</span> <span class="w">internet.</span></p></div>
   <div class="testo" id="t-cloud"><span class="et"><b>02</b> · Due mondi, un'app</span><h2 class="tit"><span class="w">Serve</span> <span class="w">più</span> <span class="w">potenza?</span> <span class="w s">Un</span> <span class="w s">clic.</span></h2></div>
   <div class="testo" id="t-riserva"><span class="et">Cloud · più servizi, un'app</span><h2 class="tit"><span class="w">Finiti</span> <span class="w">i</span> <span class="w">messaggi?</span> <span class="w s">Passa</span> <span class="w s">al</span> <span class="w s">prossimo.</span></h2></div>
-  <div class="testo" id="t-cost"><span class="et"><b>03</b> · Code</span><h2 class="tit"><span class="w">Costruisce</span><br><span class="w s">con</span> <span class="w s">te.</span></h2><p class="sot"><span class="w">Programmi,</span> <span class="w">siti</span> <span class="w">e</span> <span class="w">giochi</span> <span class="w">con</span> <span class="w">Claude</span> <span class="w">Code.</span> <span class="w">Vedi</span> <span class="w">ogni</span> <span class="w">file,</span> <span class="w">decidi</span> <span class="w">tu.</span></p></div>
+  <div class="testo" id="t-cost"><span class="et"><b>03</b> · Code</span><h2 class="tit"><span class="w">Costruisce</span><br><span class="w s">con</span> <span class="w s">te.</span></h2><p class="sot"><span class="w">Programmi,</span> <span class="w">siti</span> <span class="w">e</span> <span class="w">giochi</span> <span class="w">con</span> <span class="w">Claude</span> <span class="w">Code.</span> <span class="w">Se</span> <span class="w">ha</span> <span class="w">un</span> <span class="w">dubbio</span> <span class="w">chiede,</span> <span class="w">decidi</span> <span class="w">tu.</span></p></div>
   <div class="testo" id="t-codice"><span class="et"><b>04</b> · Creazioni</span><h2 class="tit"><span class="w">Pagine</span><br><span class="w s">e</span> <span class="w s">documenti.</span></h2><p class="sot"><span class="w">L’anteprima</span> <span class="w">si</span> <span class="w">apre</span> <span class="w">a</span> <span class="w">lato.</span> <span class="w">Anche</span> <span class="w">Word</span> <span class="w">e</span> <span class="w">PowerPoint</span> <span class="w">veri.</span></p></div>
   <div class="testo" id="t-banco"><span class="et"><b>05</b> · Memoria e banco di lavoro</span></div>
   <div class="testo" id="t-fine"><div class="nome"><span class="w">Nexus</span></div><div class="motto"><span class="w">L'IA</span> <span class="w">sul</span> <span class="w">tuo</span> <span class="w">PC,</span> <span class="w">in</span> <span class="w">italiano.</span></div>
@@ -261,6 +261,44 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: var(--corpo
 
 <script>
 const DURATA = 40;
+// ?lingua=en: la stessa scena con i testi in inglese e le schermate dell'app in inglese (video/nexus-en.mp4)
+const EN = new URLSearchParams(location.search).get("lingua") === "en";
+const W = (t, cl = "w") => t.split(" ").map((x) => `<span class="${cl}">${x}</span>`).join(" ");
+const SCRIVI = EN ? "Write a message…" : "Scrivi un messaggio…";
+const TITOLO = EN ? "History study plan" : "Piano di studio per storia";
+const NUOVA = EN ? "New chat" : "Nuova chat";
+if (EN) {
+  document.documentElement.lang = "en";
+  const metti = (sel, html) => document.querySelectorAll(sel).forEach((e) => { e.innerHTML = html; });
+  metti(".scambio", '<div class="cursore"></div><span class="on">Local</span><span>Cloud</span><span>&lt;/&gt; Code</span>');
+  const voci = document.querySelectorAll(".barra .voce"); voci[0].textContent = "＋ New chat"; voci[1].textContent = "▭ New project";
+  metti(".barra .cerca", "Search chats…"); metti(".sezione-barra", "RECENT");
+  ["History study plan", "Count the words in a text", "Review: the French Revolution", "Three days in Lisbon", "Email asking for an interview", "Quick dinner with courgettes"]
+    .forEach((t, i) => { document.querySelectorAll(".recente")[i].textContent = t; });
+  metti(".stato", "<i></i>Ollama, LM Studio · all local");
+  metti("#benvenuto", "<h3>Good evening, Giulia!</h3><p>I'm Nexus. What shall we work on today?</p>");
+  metti("#bolla", "Can you make me a 3-day study plan for my history exam?");
+  metti(".casella .riga", '<span>✦ Automatic ⌄</span><span>◐ Reason</span><span class="auto">◎ Auto</span><span class="anellino" style="margin-left:auto" id="anellino">0</span><span class="invia" style="margin-left:0">↑</span>');
+  metti("#pil-offline", "<i></i>Wi-Fi off · still answers");
+  metti("#pil-privata", '<i style="background:var(--b);box-shadow:0 0 14px var(--b)"></i>Your chats stay on your PC');
+  metti("#lato-l span", document.querySelector("#lato-l svg").outerHTML + "Local");
+  metti("#g-gemini", '<i style="background:var(--a);box-shadow:0 0 12px var(--a)"></i>Gemini <span class="nota">· limit reached</span>');
+  metti("#g-groq", '<i style="background:var(--c);box-shadow:0 0 12px var(--c)"></i>Groq <span class="nota">· takes over</span>');
+  document.getElementById("carta-a").src = "../../img/en/code.webp"; document.getElementById("carta-b").src = "../../img/en/creazione.webp";
+  metti("#orbita .didas", 'Always know <span class="s">its memory.</span>');
+  metti("#diff .capo", "<span>notes/study_plan.md</span><span>Workbench</span>");
+  metti("#righe", '<div class="r">  # Study plan · History</div><div class="r via">- Day 1: Revolution</div><div class="r su">+ Day 1: French Revolution, causes and phases</div><div class="r su">+ Day 2: Napoleon and the Congress of Vienna</div><div class="r su">+ Day 3: 20 review questions</div>');
+  metti("#diff .tasti", '<span class="tasto si" id="approva">Approve</span><span class="tasto">Discard</span><span class="tasto">Undo</span>');
+  metti("#didas-banco", 'Edits your files. <span class="s">With your yes.</span>');
+  metti("#t-apertura", `<div class="riga1">${W("Your AI.")}</div><div class="riga2">${W("On your")} <span class="w grad">PC.</span></div>`);
+  metti("#t-locale", `<span class="et"><b>01</b> · Local</span><h2 class="tit">${W("Ask.")}<br>${W("Your PC")}<br>${W("answers.", "w s")}</h2><p class="sot">${W("The models run on your computer,")}<br>${W("even without internet.")}</p>`);
+  metti("#t-cloud", `<span class="et"><b>02</b> · Two worlds, one app</span><h2 class="tit">${W("Need more power?")} ${W("One click.", "w s")}</h2>`);
+  metti("#t-riserva", `<span class="et">Cloud · many services, one app</span><h2 class="tit">${W("Out of messages?")} ${W("On to the next.", "w s")}</h2>`);
+  metti("#t-cost", `<span class="et"><b>03</b> · Code</span><h2 class="tit">${W("It builds")}<br>${W("with you.", "w s")}</h2><p class="sot">${W("Programs, websites and games with Claude Code. It asks when in doubt, you decide.")}</p>`);
+  metti("#t-codice", `<span class="et"><b>04</b> · Creations</span><h2 class="tit">${W("Pages")}<br>${W("and documents.", "w s")}</h2><p class="sot">${W("The preview opens on the side. Real Word and PowerPoint files too.")}</p>`);
+  metti("#t-banco", '<span class="et"><b>05</b> · Memory and workbench</span>');
+  metti("#t-fine", `<div class="nome"><span class="w">Nexus</span></div><div class="motto">${W("The AI on your PC.")}</div><div><span class="w invito"><i></i>Join the beta · solproix-95.github.io/en</span></div>`);
+}
 const $ = (id) => document.getElementById(id);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const pr = (t, a, b) => cl((t - a) / (b - a));
@@ -371,8 +409,14 @@ const grane = Array.from({ length: 4 }, () => { const c = document.createElement
 const grana = $("grana").getContext("2d");
 
 // ---------- chat ----------
-const DOMANDA = "Mi fai un piano di studio di 3 giorni per l'esame di storia?";
-const RISPOSTA = [
+const DOMANDA = EN ? "Can you make me a 3-day study plan for my history exam?" : "Mi fai un piano di studio di 3 giorni per l'esame di storia?";
+const RISPOSTA = EN ? [
+  ["", "Sure! Here's a simple plan, one block per day:"],
+  ["Day 1", " — French Revolution: causes, phases and key people."],
+  ["Day 2", " — Napoleon and the Congress of Vienna, with a map."],
+  ["Day 3", " — Review with 20 questions and a one-page summary."],
+  ["", "Want me to write the 20 questions now?"],
+] : [
   ["", "Certo! Ecco un piano semplice, un blocco al giorno:"],
   ["Giorno 1", " — Rivoluzione francese: cause, fasi e protagonisti."],
   ["Giorno 2", " — Napoleone e il Congresso di Vienna, con una mappa."],
@@ -386,14 +430,14 @@ function chat(t) {
   const tScrive = [6.9, 8.5], tInvio = 8.75, tRisp = [9.15, 12.4];
   if (t < tInvio) {
     const n = Math.floor(DOMANDA.length * pr(t, ...tScrive));
-    if (n === 0) { scrivi.className = "scrivi vuota"; scrivi.textContent = "Scrivi un messaggio…"; }
+    if (n === 0) { scrivi.className = "scrivi vuota"; scrivi.textContent = SCRIVI; }
     else { scrivi.className = "scrivi"; scrivi.innerHTML = DOMANDA.slice(0, n) + '<span class="cur"></span>'; }
-  } else { scrivi.className = "scrivi vuota"; scrivi.textContent = "Scrivi un messaggio…"; }
+  } else { scrivi.className = "scrivi vuota"; scrivi.textContent = SCRIVI; }
   const inviato = t >= tInvio;
   $("benvenuto").style.opacity = 1 - eo(pr(t, tInvio - 0.1, tInvio + 0.3));
   const sc = $("scambio-chat"), pi = eo(pr(t, tInvio, tInvio + 0.5));
   sc.style.opacity = pi; sc.style.transform = `translateY(${(1 - pi) * 24}px)`;
-  $("titolo-chat").textContent = inviato ? "Piano di studio per storia" : "Nuova chat";
+  $("titolo-chat").textContent = inviato ? TITOLO : NUOVA;
   const nr = $("rec-nuovo"); nr.style.display = t >= tInvio + 0.4 ? "block" : "none";
   // risposta che scorre
   const n = Math.floor(TOT * pr(t, ...tRisp));
@@ -417,8 +461,8 @@ function chat(t) {
 }
 
 // ---------- gettoni dei modelli intorno all'interruttore ----------
-const LOCALI = ["Ollama", "LM Studio", "llama.cpp", "Jan", "vLLM", "LocalAI", "KoboldCpp", "Ollama · rete di casa"];
-const CLOUD = ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "+ qualsiasi altro"];
+const LOCALI = ["Ollama", "LM Studio", "llama.cpp", "Jan", "vLLM", "LocalAI", "KoboldCpp", EN ? "Ollama · home network" : "Ollama · rete di casa"];
+const CLOUD = ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", EN ? "+ any other" : "+ qualsiasi altro"];
 const gettoni = LOCALI.map((nome, i) => {
   const el = document.createElement("div"); el.className = "oggetto gettone";
   el.innerHTML = `<i></i><span></span>`; $("camera").appendChild(el);
@@ -572,7 +616,7 @@ function render(t) {
   });
   const premi = pr(t, 33.4, 33.7), ok = t > 33.6;
   const ap = $("approva");
-  ap.textContent = ok ? "✓ Approvato" : "Approva";
+  ap.textContent = ok ? (EN ? "✓ Approved" : "✓ Approvato") : (EN ? "Approve" : "Approva");
   ap.style.transform = `scale(${1 - 0.08 * Math.sin(Math.PI * premi)})`;
   ap.style.boxShadow = ok ? "0 0 30px -4px rgba(255,180,106,0.8)" : "none";
   rivela("t-banco", t, 30.4, 34.2);

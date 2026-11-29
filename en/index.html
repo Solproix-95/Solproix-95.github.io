@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nexus: the AI on your PC. Local models that work even offline, cloud models when you need them, and Code to build programs, websites and games. Join the beta.">
+<title>Nexus AI — The AI on your PC</title>
+<link rel="canonical" href="https://solproix-95.github.io/en/">
+<link rel="alternate" hreflang="it" href="https://solproix-95.github.io/">
+<link rel="alternate" hreflang="en" href="https://solproix-95.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://solproix-95.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solproix-95.github.io/en/">
+<meta property="og:title" content="Nexus — The AI on your PC">
+<meta property="og:description" content="AI models on your computer, even without internet, cloud models when you need them, and Code to build programs and websites. Join the beta.">
+<meta property="og:image" content="https://solproix-95.github.io/img/en/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo.png">
+<meta name="theme-color" content="#07070a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="/img/logo.png">
+<link rel="preload" href="/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:site_name" content="Nexus">
+<script>
+  // the chosen theme applies before the page shows, so there is no light → dark flash
+  try { const t = localStorage.getItem("nexus-tema"); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+<link rel="stylesheet" href="/stile.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="iridescenza" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--iri-a)" /><stop offset="0.5" stop-color="var(--iri-b)" /><stop offset="1" stop-color="var(--iri-c)" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="testata">
+  <div class="gabbia">
+    <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
+    <nav class="voci" aria-label="Sections">
+      <a href="#film">Video</a><a href="#due-mondi">Local and cloud</a><a href="#code">Code</a><a href="#funzioni">Features</a><a href="#confronto">Compare</a><a href="#lista-attesa">Waitlist</a><a href="#domande">FAQ</a>
+    </nav>
+    <a class="lingua" href="/" hreflang="it" lang="it" title="Versione italiana">IT</a>
+    <button class="tema" id="tema" type="button" aria-label="Change theme">
+      <svg class="luna" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sole" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+    <a class="bottone pieno piccolo" href="#lista-attesa">Join</a>
+  </div>
+</header>
+
+<main id="inizio">
+  <section class="apertura">
+    <canvas id="disco" aria-hidden="true"></canvas>
+    <div class="gabbia">
+      <span class="etichetta">Private beta · for Windows</span>
+      <h1><span class="parola">Your AI.</span><span class="serif parola" style="animation-delay:.12s">On your PC.</span></h1>
+      <p class="sotto">Nexus runs AI models on your own computer, even without internet. When you need more power, switch to the cloud in one click, and with Code it builds programs, websites and games for you.</p>
+      
+      <div class="azioni">
+        <form class="waitlist-form" id="form-hero" action="https://formspree.io/f/mjyyjkvr" method="POST">
+          <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
+          <button type="submit" class="bottone pieno">Join</button>
+        </form>
+        <div class="esito-waitlist" id="esito-hero">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
+        <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/en/privacy.html">Privacy</a>.</p>
+      </div>
+      
+      <p class="garanzie"><span>Early access</span><span>No spam</span><span>Your data stays yours</span></p>
+    </div>
+  </section>
+
+  <section class="vetrina">
+    <div class="gabbia">
+      <figure class="cornice" style="margin:0">
+        <img src="/img/en/benvenuto.webp" srcset="/img/en/benvenuto-720.webp 720w, /img/en/benvenuto.webp 1280w" sizes="(max-width: 1040px) calc(100vw - 32px), 1000px" width="1280" height="820" fetchpriority="high" alt="The Nexus window: Local, Cloud and Code at the top left, the black hole and the greeting in the middle, the message box at the bottom">
+      </figure>
+      <div class="didascalia"><span class="etichetta">Local, Cloud and Code: three buttons at the top left</span><span class="etichetta">Nexus 0.8.7 · Ollama · all local</span></div>
+    </div>
+  </section>
+
+  <section class="sezione" id="film">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Video · 40 seconds</span>
+        <h2>See it <span class="serif">in action.</span></h2>
+        <p>From the first question to the code, from your PC to the cloud and back: this is how Nexus works.</p>
+      </div>
+      <figure class="schermo entra">
+        <video id="video-nexus" width="1920" height="1080" poster="/video/nexus-poster-en.webp" muted playsinline loop preload="none" controls
+          aria-label="Nexus presentation video, no sound">
+          <source src="/video/nexus-en.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sezione" id="due-mondi">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Three ways, one app</span>
+        <h2>Local, cloud <span class="serif">and Code.</span></h2>
+        <p>Three buttons at the top of the sidebar. Local: everything stays on your PC. Cloud: huge models answer online. Code: Nexus writes code in your folder. Memory and notes are the same everywhere.</p>
+      </div>
+      <div class="celle" style="--colonne:3">
+        <article class="cella entra">
+          <div class="testa-cella"><span class="etichetta">Local</span><span class="punto" aria-hidden="true"></span></div>
+          <h3>Nothing leaves your computer.</h3>
+          <p>Nexus finds the servers you already have on its own, even on another PC at home. If they're off there's a Start button, and if they're missing, Install.</p>
+          <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
+        </article>
+        <article class="cella entra">
+          <div class="testa-cella"><span class="etichetta">Cloud</span><span class="punto" aria-hidden="true" style="background:var(--iri-a);box-shadow:0 0 12px var(--iri-a)"></span></div>
+          <h3>Huge models, when you need them.</h3>
+          <p>Connect the services you want, in the order you want. If one hits its limit Nexus moves to the next; if none answers, your PC does, and it tells you.</p>
+          <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li><li>Anthropic</li><li class="altro">+ more</li></ul>
+        </article>
+        <article class="cella entra">
+          <div class="testa-cella"><span class="etichetta">Code</span><span class="punto" aria-hidden="true" style="background:var(--iri-b);box-shadow:0 0 12px var(--iri-b)"></span></div>
+          <h3>It builds with you.</h3>
+          <p>Ask for a program, a website or a game and it creates the files in the folder you choose. When in doubt it asks you, and you decide what goes through.</p>
+          <ul class="elenco"><li>Claude Code</li><li>Ollama</li><li>OpenRouter</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" id="code">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Code · new</span>
+        <h2>Programs, websites and games. <span class="serif">Just say it.</span></h2>
+        <p>The &lt;/&gt; button next to Local and Cloud opens Code: Nexus works with Claude Code by Anthropic, the program that writes code, and runs it with models from Ollama and OpenRouter. You write in plain words, Nexus does the rest and tells you what it's doing.</p>
+      </div>
+      <div class="celle" style="--colonne:3">
+        <article class="cella entra larga">
+          <div class="testa-cella"><span class="etichetta">Questions · to-do list</span><span class="etichetta">Write · Edit · Run</span></div>
+          <h3>It asks, you decide.</h3>
+          <img src="/img/en/code.webp" srcset="/img/en/code-720.webp 720w, /img/en/code.webp 1280w" sizes="(max-width: 860px) calc(100vw - 80px), 760px" width="1280" height="820" loading="lazy" alt="The Code section of Nexus: in the chat its actions (Writing index.html, Writing gioco.js) and a question with two choices, on the right the panel with the folder and the to-do list">
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">How it works</span>
+          <ul class="incluso">
+            <li><span>Every action in plain words: "Writing…", "Editing…", "Running…".</span></li>
+            <li><span>When in doubt it asks you a question with choices to click, or you type your own.</span></li>
+            <li><span>The side panel shows what it's doing and its to-do list, ticked off as it goes.</span></li>
+            <li><span><strong>Auto</strong>: it creates and changes files on its own; <strong>Accept edits</strong>: every file edit goes through. Commands ask in the chat: Allow or Deny.</span></li>
+            <li><span>It only works in the folder you choose, with a copy before every edit. Without a folder it's a normal chat. Never admin commands.</span></li>
+            <li><span>It reads the GitHub repositories you attach. If Claude Code isn't there, Nexus installs it with one button.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="striscia" aria-hidden="true">
+    <div class="nastro">
+      <span>qwen 3.5</span><span>gemma 3</span><span>llama 3.2</span><span>deepseek</span><span>kimi k2</span><span>gemini flash</span><span>gpt-oss</span><span>qwen coder</span><span>mistral</span><span>glm</span><span>nemotron</span>
+      <span>qwen 3.5</span><span>gemma 3</span><span>llama 3.2</span><span>deepseek</span><span>kimi k2</span><span>gemini flash</span><span>gpt-oss</span><span>qwen coder</span><span>mistral</span><span>glm</span><span>nemotron</span>
+    </div>
+  </div>
+
+  <section class="sezione" id="funzioni">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">What it can do</span>
+        <h2>Made to work with <span class="serif">every day.</span></h2>
+        <p>It writes, creates pages and documents, searches online, remembers what matters and learns from its mistakes. No jargon, and always with your approval when it touches your files.</p>
+      </div>
+      <div class="celle" style="--colonne:3">
+        <article class="cella entra larga">
+          <div class="testa-cella"><span class="etichetta">Creations</span><span class="etichetta">Preview · Code · Save</span></div>
+          <h3>Pages and documents, with a preview.</h3>
+          <img src="/img/en/creazione.webp" srcset="/img/en/creazione-720.webp 720w, /img/en/creazione.webp 1280w" sizes="(max-width: 860px) calc(100vw - 80px), 760px" width="1280" height="820" loading="lazy" alt="Nexus has made a page for a pizzeria: a card in the chat, the preview of the page in the panel on the right">
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">Automatic</span>
+          <h3>It picks the model.</h3>
+          <p>It understands whether you're asking about a photo, some code or something to think through, and uses the right model, preferring the one already running so your PC stays light.</p>
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">Orbit</span>
+          <h3>Always know how much it remembers.</h3>
+          <svg class="orbita-grande" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="44" stroke="var(--linea)" stroke-width="6" />
+            <circle id="arco" cx="60" cy="60" r="44" stroke="url(#iridescenza)" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="180" transform="rotate(-90 60 60)" />
+            <circle id="pianeta" cx="60" cy="16" r="6" fill="var(--iri-b)" />
+            <text x="60" y="66" text-anchor="middle" font-family="Geist Mono, monospace" font-size="15" fill="var(--testo)" id="percento">35%</text>
+          </svg>
+          <p>The ring next to Send fills up as the chat takes up the model's memory. One click and the side panel shows what's using it.</p>
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">Memory and notes</span>
+          <h3>It remembers and learns.</h3>
+          <p>Memory sorts itself into sections, one for each thing (a school subject, a game, your phone). In its notes Nexus writes down what it found out and where it went wrong, so it doesn't repeat it.</p>
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">Projects</span>
+          <h3>Every project, its own chats.</h3>
+          <p>Projects live in the sidebar, each with its chats underneath. A name is enough; if you like, give it a folder on your PC or a repository to work on.</p>
+        </article>
+        <article class="cella entra larga">
+          <div class="testa-cella"><span class="etichetta">Chat</span><span class="etichetta">Study · work · every day</span></div>
+          <h3>Clear answers.</h3>
+          <img src="/img/en/risposta.webp" srcset="/img/en/risposta-720.webp 720w, /img/en/risposta.webp 1280w" sizes="(max-width: 860px) calc(100vw - 80px), 760px" width="1280" height="820" loading="lazy" alt="An answer from Nexus: a three-day study plan for a history exam, written by the model on the PC">
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">Connections</span>
+          <h3>GitHub, Notion and more.</h3>
+          <p>Sign in with one click and Nexus reads your repositories and your pages. Before changing anything it asks you to confirm in the chat, unless you tell it to go ahead on its own.</p>
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">Internet</span>
+          <h3>It searches and cites sources.</h3>
+          <p>One click on the globe and it searches online, reads the pages and tells you where the information came from.</p>
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">Reason · Effort</span>
+          <h3>It thinks it over when needed.</h3>
+          <p>The reasoning stays hidden: one click and you can read it. In the cloud you pick the effort, from low to extra.</p>
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">And also</span>
+          <h3>The little things.</h3>
+          <ul class="elenco"><li>Reminders</li><li>Photos and files</li><li>/ commands</li><li>Incognito</li><li>Word and PowerPoint</li><li>English or Italian</li><li>Zoom</li><li>Light and dark theme</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" id="confronto">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Compare</span>
+        <h2>The best <span class="serif">of both worlds.</span></h2>
+        <p>Browser chatbots have the biggest models, local apps have privacy. Nexus brings the two together.</p>
+      </div>
+      <div class="tabella-scorre entra">
+        <table class="confronto">
+          <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="nostro">Nexus</th><th scope="col">Browser chatbots</th><th scope="col">Local-only apps</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Works without internet</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="no">No</span></td><td data-col="Local-only apps"><span class="si">Yes</span></td></tr>
+            <tr><th scope="row">Chats stay on your PC</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="no">No</span></td><td data-col="Local-only apps"><span class="si">Yes</span></td></tr>
+            <tr><th scope="row">Huge models in the cloud</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="si">Yes</span></td><td data-col="Local-only apps"><span class="no">Usually not</span></td></tr>
+            <tr><th scope="row">If a service hits its limit, it moves to another</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="no">No</span></td><td data-col="Local-only apps"><span class="no">No</span></td></tr>
+            <tr><th scope="row">Builds programs and websites in your folder, with your OK</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="forse">Depends</span></td><td data-col="Local-only apps"><span class="no">Usually not</span></td></tr>
+            <tr><th scope="row">Picks the right model on its own</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="si">Yes</span></td><td data-col="Local-only apps"><span class="no">No</span></td></tr>
+            <tr><th scope="row">No monthly subscription</th><td class="nostro" data-col="Nexus"><span class="si">Yes, one-time purchase</span></td><td data-col="Browser chatbots"><span class="no">Not for the best models</span></td><td data-col="Local-only apps"><span class="si">Usually yes</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" id="inizia">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Getting started</span>
+        <h2>Three steps <span class="serif">and you're ready.</span></h2>
+      </div>
+      <div class="celle" style="--colonne:3">
+        <article class="cella passo entra"><span class="numero">01</span><h3>Join the waitlist.</h3><p>When a place opens up in the beta you get an email with your invite code and the link to download Nexus.</p></article>
+        <article class="cella passo entra"><span class="numero">02</span><h3>Nexus finds your models.</h3><p>If you already have Ollama, LM Studio or Jan it uses them right away; if not, it installs them and tells you which models suit your PC.</p></article>
+        <article class="cella passo entra"><span class="numero">03</span><h3>Cloud and Code, if you like.</h3><p>Paste the key of your favourite cloud service for the biggest models, and turn on Code to build programs and websites.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" id="lista-attesa">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Early access</span>
+        <h2>Get in <span class="serif">before everyone else.</span></h2>
+      </div>
+      <div class="iscrizione">
+        <div class="entra">
+          <span class="etichetta">Nexus · beta version</span>
+          <h3 style="font-size:32px; font-weight:800; margin-block: 10px 18px;">Save your spot</h3>
+          <ul class="incluso">
+            <li>A place in the private beta for Windows (Mac and Linux will come later)</li>
+            <li>Local, Cloud and Code in one app, in English or Italian</li>
+            <li>Memory, notes, projects and web search</li>
+            <li>Automatic, signed updates</li>
+            <li>No subscription, no tracking of your data</li>
+          </ul>
+          
+          <form class="waitlist-form" id="form-sezione" action="https://formspree.io/f/mjyyjkvr" method="POST" style="max-width: 100%;">
+            <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
+            <button type="submit" class="bottone pieno">Join now</button>
+          </form>
+          <div class="esito-waitlist" id="esito-sezione">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
+          <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/en/privacy.html">How we handle your data</a>.</p>
+        </div>
+        <div class="entra">
+          <span class="etichetta">Where we are</span>
+          <ol class="marcia">
+            <li class="ora"><span class="quando">Now</span><strong>Private beta · version 0.8</strong><p>Nexus is already in the hands of the first testers, by invitation. With "Give feedback" they tell us what to fix, and updates arrive on their own.</p></li>
+            <li><span class="quando">Next</span><strong>More places in the beta</strong><p>Invites are sent by email to the people on the waitlist.</p></li>
+            <li><span class="quando">Then</span><strong>Version 1.0</strong><p>For Windows and Mac too, as a one-time purchase with no subscription.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" id="domande">
+    <div class="gabbia">
+      <div class="testa-sezione entra"><span class="etichetta">FAQ</span><h2>Before you <span class="serif">sign up.</span></h2></div>
+      <div class="domande">
+        <details><summary>When can I download Nexus?</summary><p>The private beta has already started. Join the waitlist: when a place opens up you get an email with your invite code (the one starting with NEXUS-) and the download link.</p></details>
+        <details><summary>Do I need to know what a model is?</summary><p>No. Nexus is made for people who have never run an AI on their own PC: it finds the programs it needs, helps you install them and, in Automatic, picks the right model for every question.</p></details>
+        <details><summary>Do I need internet?</summary><p>No. In the Local section Nexus works offline too, with models running on your PC. You only need internet for the Cloud section, for web search and for updates.</p></details>
+        <details><summary>What is Code?</summary><p>It's the section for building programs, websites and games. Nexus uses Claude Code by Anthropic, a program that writes code, with models from Ollama (including the ones running in their cloud) or OpenRouter. If you don't have it, Nexus installs it with one button. It only works in the folder you choose, every command asks for your permission in the chat, and edits can be undone.</p></details>
+        <details><summary>What computer do I need?</summary><p>The beta needs Windows; Mac comes with version 1.0 and Linux later. With 16 GB of RAM, models up to 9 billion parameters run well. With less memory you use smaller models, or the cloud.</p></details>
+        <details><summary>Is Nexus in English?</summary><p>Yes: the interface comes in English and Italian (Settings → Customise → Language), and the models answer in the language you write in.</p></details>
+        <details><summary>How much will Nexus cost at launch?</summary><p>A few euros, once: buy it and Nexus is yours forever, updates included. No subscriptions and no ads.</p></details>
+        <details><summary>Where do my chats go?</summary><p>Into the Nexus folder on your PC. Nexus has no server of its own, doesn't see what you write and collects no statistics. In Local your messages never leave the computer; in Cloud and Code they only go to the service you chose.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="contatore" id="contatore" aria-live="polite">
+    <div class="gabbia">
+      <span class="etichetta">Waitlist</span>
+      <div class="numero-grande" id="numero-iscritti">0</div>
+      <p>people have already joined the <span class="serif">Nexus</span> waitlist. Only you are missing.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="piede">
+  <div class="gabbia">
+    <div class="piede-marchio">
+      <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
+      <p>The AI on your PC. Local when you want, cloud when you need it.</p>
+    </div>
+    <nav class="piede-voci" aria-label="Footer">
+      <a href="#lista-attesa">Waitlist</a>
+      <a href="#domande">FAQ</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="/" hreflang="it" lang="it">Italiano</a>
+    </nav>
+    <div class="contatto">
+      <span class="etichetta">Write to us</span>
+      <span class="indirizzo" id="indirizzo">team.nexus.ia@gmail.com</span>
+      <button type="button" class="copia" id="copia" aria-describedby="indirizzo">Copy</button>
+    </div>
+    <span class="etichetta piede-fondo">© 2026 Nexus · made in Italy</span>
+  </div>
+</footer>
+
+<script src="/nexus.js" defer></script> 
+</body>
+</html>
