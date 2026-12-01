@@ -1,4 +1,4 @@
-// Gli effetti del sito di Nexus: la demo "Provalo qui", il tour che resta fermo mentre scorri,
+// Gli effetti del sito di Nexus: la demo "Provalo qui",
 // le mini-animazioni, la luce che segue il cursore e la versione dell'app. Tutto parte solo quando si vede, e chi
 // preferisce meno movimento vede una versione ferma. I testi cambiano con <html lang>.
 (() => {
@@ -123,18 +123,6 @@
     campo.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); manda(campo.value); } });
     cambia("locale"); sezione = "locale"; demo.dataset.vista = "locale";
     conv.innerHTML = ""; bolla("demo-saluto", `<span>${pulisci(D.ciao)}</span>`); mostraProposte();
-  }
-
-  // ============================================================
-  //  TOUR: lo schermo resta fermo, i passi scorrono e cambiano la schermata.
-  // ============================================================
-  const tour = document.querySelector(".tour");
-  if (tour && "IntersectionObserver" in window) {
-    const passi = [...tour.querySelectorAll(".tour-passo")], foto = [...tour.querySelectorAll(".tour-schermo img")], punti = [...tour.querySelectorAll(".tour-punti i")];
-    const attiva = (i) => { passi.forEach((p, j) => p.classList.toggle("attivo", j === i)); foto.forEach((f, j) => f.classList.toggle("attiva", j === i)); punti.forEach((p, j) => p.classList.toggle("attivo", j === i)); };
-    const io = new IntersectionObserver((voci) => voci.forEach((v) => { if (v.isIntersecting) attiva(passi.indexOf(v.target)); }), { rootMargin: "-45% 0px -45% 0px" });
-    passi.forEach((p) => io.observe(p));
-    attiva(0);
   }
 
   // ============================================================

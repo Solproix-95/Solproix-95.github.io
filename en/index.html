@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Pagina generata da sorgente/costruisci.py: non modificarla a mano. -->
 <meta name="description" content="Nexus: the AI on your PC. Local models that work even offline, cloud models when you need them, and Code to build programs, websites and games. Join the beta.">
 <title>Nexus AI — The AI on your PC</title>
 <link rel="canonical" href="https://solproix-95.github.io/en/">
@@ -18,17 +19,18 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
+<meta property="og:site_name" content="Nexus">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png">
+<link rel="apple-touch-icon" href="/img/logo.png">
 <meta name="theme-color" content="#07070a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
-<link rel="apple-touch-icon" href="/img/logo.png">
 <link rel="preload" href="/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font/geist.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:site_name" content="Nexus">
 <script>
-  // the chosen theme applies before the page shows, so there is no light → dark flash
+  // il tema scelto si applica prima che la pagina compaia (niente lampo chiaro → scuro); "movimento" accende le animazioni
   try { const t = localStorage.getItem("nexus-tema"); if (t) document.documentElement.dataset.theme = t; } catch {}
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("movimento");
 </script>
 <link rel="stylesheet" href="/stile.css">
 </head>
@@ -46,7 +48,7 @@
   <div class="gabbia">
     <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
     <nav class="voci" aria-label="Sections">
-      <a href="#prova">Try it</a><a href="#tour">How it works</a><a href="#code">Code</a><a href="#funzioni">Features</a><a href="#confronto">Compare</a><a href="#lista-attesa">Waitlist</a><a href="#domande">FAQ</a>
+      <a href="#prova">Try it</a><a href="#app">How it works</a><a href="#code">Code</a><a href="#funzioni">Features</a><a href="#confronto">Compare</a><a href="#lista-attesa">Waitlist</a><a href="#domande">FAQ</a>
     </nav>
     <a class="lingua" href="/" hreflang="it" lang="it" title="Versione italiana">IT</a>
     <button class="tema" id="tema" type="button" aria-label="Change theme">
@@ -58,13 +60,12 @@
 </header>
 
 <main id="inizio">
-  <section class="apertura">
+  <section class="apertura" data-scena="apertura">
     <canvas id="disco" aria-hidden="true"></canvas>
     <div class="gabbia">
       <span class="etichetta">Private beta · for Windows · v<span id="versione">0.8.8</span></span>
-      <h1><span class="parola">Your AI.</span><span class="serif parola" style="animation-delay:.12s">On your PC.</span></h1>
+      <h1 class="titolo-apertura"><span class="riga">Your AI.</span><span class="riga serif">On your PC.</span></h1>
       <p class="sotto">Nexus runs AI models on your own computer, even without internet. When you need more power, switch to the cloud in one click, and with Code it builds programs, websites and games for you.</p>
-      
       <div class="azioni">
         <form class="waitlist-form" id="form-hero" action="https://formspree.io/f/mjyyjkvr" method="POST">
           <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
@@ -73,8 +74,66 @@
         <div class="esito-waitlist" id="esito-hero">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
         <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/en/privacy.html">Privacy</a>.</p>
       </div>
-      
       <p class="garanzie"><span>Early access</span><span>No spam</span><span>Your data stays yours</span></p>
+    </div>
+    <span class="scendi" aria-hidden="true">Scroll</span>
+  </section>
+
+  <section class="app-scena" id="app" data-scena="app">
+    <div class="gabbia app-testa">
+      <span class="etichetta">How it works</span>
+      <h2 class="titolo-grande">One app. <span class="serif">Three ways to use it.</span></h2>
+    </div>
+    <div class="app-palco">
+      <div class="app-finestra bordo-luce">
+          <img class="app-foto" src="/img/en/benvenuto.webp" srcset="/img/en/benvenuto-720.webp 720w, /img/en/benvenuto.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" fetchpriority="high" alt="The Nexus window just opened: Local, Cloud and Code at the top left, the black hole and the greeting">
+          <img class="app-foto" src="/img/en/risposta.webp" srcset="/img/en/risposta-720.webp 720w, /img/en/risposta.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="An answer from Nexus: a three-day study plan, written by the model on the PC">
+          <img class="app-foto" src="/img/en/creazione.webp" srcset="/img/en/creazione-720.webp 720w, /img/en/creazione.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="Nexus has made a page for a pizzeria, with the preview in the panel on the right">
+          <img class="app-foto" src="/img/en/code.webp" srcset="/img/en/code-720.webp 720w, /img/en/code.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="The Code section: its actions in the chat, a question with two choices and the to-do list on the side">
+      </div>
+      <div class="app-passi" aria-live="polite">
+          <div class="app-passo"><span class="etichetta">01 · It opens</span><h3>Ready in a moment.</h3><p>The black hole, the greeting and the message box: nothing else. Nexus has already found the models on your PC.</p></div>
+          <div class="app-passo"><span class="etichetta">02 · Ask</span><h3>Your PC answers.</h3><p>The text streams in like the chats you know, but the model runs on your computer. Even without internet.</p></div>
+          <div class="app-passo"><span class="etichetta">03 · Create</span><h3>Pages and documents, with a preview.</h3><p>Ask for a web page and on the right you see it finished, with the code to copy or save. Real Word and PowerPoint files too.</p></div>
+          <div class="app-passo"><span class="etichetta">04 · Build</span><h3>Code: programs, websites, games.</h3><p>Pick a folder and ask for a game: Code creates the files, asks you when in doubt and ticks off its list on the side.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto" data-scena="manifesto">
+    <div class="gabbia">
+      <p class="manifesto-testo">An AI that runs on your computer, speaks your language and never asks for a subscription. When you need more power it moves to the cloud. When you want to build something, it writes the code with you.</p>
+    </div>
+  </section>
+
+  <section class="modi" id="due-mondi" data-scena="modi">
+    <div class="modi-binario">
+      <div class="modi-intro">
+        <span class="etichetta">Three ways, one app</span>
+        <h2 class="titolo-grande">Local, cloud <span class="serif">and Code.</span></h2>
+        <p>Three buttons at the top of the sidebar. Memory and notes are the same everywhere.</p>
+      </div>
+        <article class="modo modo-locale">
+          <span class="modo-numero">01</span>
+          <span class="etichetta">Local</span>
+          <h3>Nothing leaves your computer.</h3>
+          <p>Nexus finds the servers you already have on its own, even on another PC at home. If they're off there's a Start button, and if they're missing, Install. It works without internet too.</p>
+          <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
+        </article>
+        <article class="modo modo-cloud">
+          <span class="modo-numero">02</span>
+          <span class="etichetta">Cloud</span>
+          <h3>Huge models, when you need them.</h3>
+          <p>Connect the services you want, in the order you want. If one hits its limit Nexus moves to the next; if none answers, your PC does, and it tells you.</p>
+          <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li></ul>
+        </article>
+        <article class="modo modo-code">
+          <span class="modo-numero">03</span>
+          <span class="etichetta">Code</span>
+          <h3>It builds with you.</h3>
+          <p>Ask for a program, a website or a game and it creates the files in the folder you choose. When in doubt it asks you, and you decide what goes through.</p>
+          <ul class="elenco"><li>Claude Code</li><li>Ollama</li><li>OpenRouter</li></ul>
+        </article>
     </div>
   </section>
 
@@ -105,98 +164,6 @@
             <div class="demo-sotto"><span>✦ <span class="demo-modello"></span></span><span class="demo-nota">Demo: ready-made answers</span><button type="submit" aria-label="Send">↑</button></div>
           </form>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione tour" id="tour">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">How it works</span>
-        <h2>A tour <span class="serif">inside Nexus.</span></h2>
-      </div>
-      <div class="tour-griglia">
-        <div class="tour-passi">
-          <article class="tour-passo">
-            <span class="etichetta">01 · It opens</span>
-            <h3>Ready in a moment.</h3>
-            <p>The black hole, the greeting and the message box: nothing else. Nexus has already found the models on your PC; the bottom left tells you who you're talking to.</p>
-            <img class="tour-foto-mobile" src="/img/en/benvenuto-720.webp" width="720" height="461" loading="lazy" alt="The Nexus window just opened: Local, Cloud and Code at the top left, the black hole and the greeting">
-          </article>
-          <article class="tour-passo">
-            <span class="etichetta">02 · Ask</span>
-            <h3>Your PC answers.</h3>
-            <p>The text streams in like the chats you know, but the model runs on your computer. It works even without internet.</p>
-            <img class="tour-foto-mobile" src="/img/en/risposta-720.webp" width="720" height="461" loading="lazy" alt="An answer from Nexus: a three-day study plan, written by the model on the PC">
-          </article>
-          <article class="tour-passo">
-            <span class="etichetta">03 · Create</span>
-            <h3>Pages and documents, with a preview.</h3>
-            <p>Ask for a web page and a card appears in the chat: on the right you see it finished, with the code to copy or save. Real Word and PowerPoint files too.</p>
-            <img class="tour-foto-mobile" src="/img/en/creazione-720.webp" width="720" height="461" loading="lazy" alt="Nexus has made a page for a pizzeria, with the preview in the panel on the right">
-          </article>
-          <article class="tour-passo">
-            <span class="etichetta">04 · Build</span>
-            <h3>Code: programs, websites, games.</h3>
-            <p>Pick a folder and ask for a game: Code creates the files, asks you a question when in doubt, and ticks off its to-do list on the side.</p>
-            <img class="tour-foto-mobile" src="/img/en/code-720.webp" width="720" height="461" loading="lazy" alt="The Code section: its actions in the chat, a question with two choices and the to-do list on the side">
-          </article>
-        </div>
-        <div class="tour-schermo" aria-hidden="true">
-          <div class="tour-cornice">
-            <img src="/img/en/benvenuto.webp" srcset="/img/en/benvenuto-720.webp 720w, /img/en/benvenuto.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" fetchpriority="high" alt="">
-            <img src="/img/en/risposta.webp" srcset="/img/en/risposta-720.webp 720w, /img/en/risposta.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" loading="lazy" alt="">
-            <img src="/img/en/creazione.webp" srcset="/img/en/creazione-720.webp 720w, /img/en/creazione.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" loading="lazy" alt="">
-            <img src="/img/en/code.webp" srcset="/img/en/code-720.webp 720w, /img/en/code.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" loading="lazy" alt="">
-          </div>
-          <div class="tour-punti"><i></i><i></i><i></i><i></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione" id="film">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Video · 40 seconds</span>
-        <h2>See it <span class="serif">in action.</span></h2>
-        <p>From the first question to the code, from your PC to the cloud and back: this is how Nexus works.</p>
-      </div>
-      <figure class="schermo entra">
-        <video id="video-nexus" width="1920" height="1080" poster="/video/nexus-poster-en.webp" muted playsinline loop preload="none" controls
-          aria-label="Nexus presentation video, no sound">
-          <source src="/video/nexus-en.mp4" type="video/mp4">
-        </video>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sezione" id="due-mondi">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Three ways, one app</span>
-        <h2>Local, cloud <span class="serif">and Code.</span></h2>
-        <p>Three buttons at the top of the sidebar. Local: everything stays on your PC. Cloud: huge models answer online. Code: Nexus writes code in your folder. Memory and notes are the same everywhere.</p>
-      </div>
-      <div class="celle" style="--colonne:3">
-        <article class="cella entra">
-          <div class="testa-cella"><span class="etichetta">Local</span><span class="punto" aria-hidden="true"></span></div>
-          <h3>Nothing leaves your computer.</h3>
-          <p>Nexus finds the servers you already have on its own, even on another PC at home. If they're off there's a Start button, and if they're missing, Install.</p>
-          <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
-        </article>
-        <article class="cella entra">
-          <div class="testa-cella"><span class="etichetta">Cloud</span><span class="punto" aria-hidden="true" style="background:var(--iri-a);box-shadow:0 0 12px var(--iri-a)"></span></div>
-          <h3>Huge models, when you need them.</h3>
-          <p>Connect the services you want, in the order you want. If one hits its limit Nexus moves to the next; if none answers, your PC does, and it tells you.</p>
-          <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li><li>Anthropic</li><li class="altro">+ more</li></ul>
-        </article>
-        <article class="cella entra">
-          <div class="testa-cella"><span class="etichetta">Code</span><span class="punto" aria-hidden="true" style="background:var(--iri-b);box-shadow:0 0 12px var(--iri-b)"></span></div>
-          <h3>It builds with you.</h3>
-          <p>Ask for a program, a website or a game and it creates the files in the folder you choose. When in doubt it asks you, and you decide what goes through.</p>
-          <ul class="elenco"><li>Claude Code</li><li>Ollama</li><li>OpenRouter</li></ul>
-        </article>
       </div>
     </div>
   </section>
@@ -316,6 +283,22 @@
           <ul class="elenco"><li>Reminders</li><li>Photos and files</li><li>/ commands</li><li>Incognito</li><li>Word and PowerPoint</li><li>English or Italian</li><li>Zoom</li><li>Light and dark theme</li></ul>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="sezione" id="film">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Video · 40 seconds</span>
+        <h2>See it <span class="serif">in action.</span></h2>
+        <p>From the first question to the code, from your PC to the cloud and back: this is how Nexus works.</p>
+      </div>
+      <figure class="schermo entra">
+        <video id="video-nexus" width="1920" height="1080" poster="/video/nexus-poster-en.webp" muted playsinline loop preload="none" controls
+          aria-label="Nexus presentation video, no sound">
+          <source src="/video/nexus-en.mp4" type="video/mp4">
+        </video>
+      </figure>
     </div>
   </section>
 
@@ -440,7 +423,12 @@
   </div>
 </footer>
 
+<script src="/lib/gsap.min.js" defer></script>
+<script src="/lib/ScrollTrigger.min.js" defer></script>
+<script src="/lib/SplitText.min.js" defer></script>
+<script src="/lib/lenis.min.js" defer></script>
 <script src="/nexus.js" defer></script>
-<script src="/effetti.js" defer></script> 
+<script src="/effetti.js" defer></script>
+<script src="/movimento.js" defer></script>
 </body>
 </html>
