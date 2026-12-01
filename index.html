@@ -46,7 +46,7 @@
   <div class="gabbia">
     <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
     <nav class="voci" aria-label="Sezioni">
-      <a href="#film">Video</a><a href="#due-mondi">Locale e cloud</a><a href="#code">Code</a><a href="#funzioni">Funzioni</a><a href="#confronto">Confronto</a><a href="#lista-attesa">Lista d'attesa</a><a href="#domande">Domande</a>
+      <a href="#prova">Provalo</a><a href="#tour">Come funziona</a><a href="#code">Code</a><a href="#funzioni">Funzioni</a><a href="#confronto">Confronto</a><a href="#lista-attesa">Lista d'attesa</a><a href="#domande">Domande</a>
     </nav>
     <a class="lingua" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
     <button class="tema" id="tema" type="button" aria-label="Cambia tema">
@@ -61,7 +61,7 @@
   <section class="apertura">
     <canvas id="disco" aria-hidden="true"></canvas>
     <div class="gabbia">
-      <span class="etichetta">Beta privata · per Windows</span>
+      <span class="etichetta">Beta privata · per Windows · v<span id="versione">0.8.8</span></span>
       <h1><span class="parola">La tua IA.</span><span class="serif parola" style="animation-delay:.12s">Sul tuo PC.</span></h1>
       <p class="sotto">Nexus fa girare i modelli sul tuo computer, anche senza internet. Quando ti serve più potenza passi al cloud con un clic, e con Code ti costruisce programmi, siti e giochi.</p>
       
@@ -78,12 +78,80 @@
     </div>
   </section>
 
-  <section class="vetrina">
+  <section class="sezione" id="prova">
     <div class="gabbia">
-      <figure class="cornice" style="margin:0">
-        <img src="/img/benvenuto.webp" srcset="/img/benvenuto-720.webp 720w, /img/benvenuto.webp 1280w" sizes="(max-width: 1040px) calc(100vw - 32px), 1000px" width="1280" height="820" fetchpriority="high" alt="La finestra di Nexus: in alto a sinistra Locale, Cloud e Code, al centro il buco nero e il saluto, in basso la casella per scrivere">
-      </figure>
-      <div class="didascalia"><span class="etichetta">Locale, Cloud e Code: tre tasti in alto a sinistra</span><span class="etichetta">Nexus 0.8 · Ollama · tutto in locale</span></div>
+      <div class="testa-sezione entra">
+        <span class="etichetta">Provalo qui</span>
+        <h2>Scrivi qualcosa <span class="serif">a Nexus.</span></h2>
+        <p>Una piccola demo nel browser: la finestra è quella dell'app, le risposte sono preparate da noi. Prova a passare da Locale a Cloud e a Code.</p>
+      </div>
+      <div class="demo entra" data-vista="locale">
+        <div class="demo-barra">
+          <div class="demo-logo">Nexus <span class="demo-beta">BETA</span></div>
+          <div class="demo-linguette" role="tablist" aria-label="Sezioni di Nexus">
+            <button type="button" role="tab" data-sezione="locale" aria-selected="true">Locale</button>
+            <button type="button" role="tab" data-sezione="cloud" aria-selected="false">Cloud</button>
+            <button type="button" role="tab" data-sezione="code" aria-selected="false">&lt;/&gt; Code</button>
+          </div>
+          <div class="demo-voce">＋ Nuova chat</div>
+          <div class="demo-voce">▭ Nuovo progetto</div>
+          <div class="demo-stato-riga"><i></i><span class="demo-stato"></span></div>
+        </div>
+        <div class="demo-chat">
+          <div class="demo-conv" aria-live="polite"></div>
+          <div class="demo-proposte"></div>
+          <form class="demo-casella">
+            <textarea rows="1" placeholder="Scrivi un messaggio…" aria-label="Messaggio per la demo di Nexus"></textarea>
+            <div class="demo-sotto"><span>✦ <span class="demo-modello"></span></span><span class="demo-nota">Demo: risposte preparate</span><button type="submit" aria-label="Invia">↑</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione tour" id="tour">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Come funziona</span>
+        <h2>Un giro <span class="serif">dentro Nexus.</span></h2>
+      </div>
+      <div class="tour-griglia">
+        <div class="tour-passi">
+          <article class="tour-passo">
+            <span class="etichetta">01 · Si apre</span>
+            <h3>Pronto in un attimo.</h3>
+            <p>Il buco nero, il saluto e la casella: nient'altro. Nexus ha già trovato i modelli sul tuo PC, in basso a sinistra c'è scritto con chi parli.</p>
+            <img class="tour-foto-mobile" src="/img/benvenuto-720.webp" width="720" height="461" loading="lazy" alt="La finestra di Nexus appena aperta: Locale, Cloud e Code in alto a sinistra, il buco nero e il saluto">
+          </article>
+          <article class="tour-passo">
+            <span class="etichetta">02 · Chiedi</span>
+            <h3>Risponde il tuo PC.</h3>
+            <p>Il testo arriva a pezzi, come nelle chat che conosci, ma il modello gira sul tuo computer. Funziona anche senza internet.</p>
+            <img class="tour-foto-mobile" src="/img/risposta-720.webp" width="720" height="461" loading="lazy" alt="Una risposta di Nexus: un piano di studio di tre giorni, scritto dal modello sul PC">
+          </article>
+          <article class="tour-passo">
+            <span class="etichetta">03 · Crea</span>
+            <h3>Pagine e documenti, con l'anteprima.</h3>
+            <p>Chiedi una pagina web e in chat arriva una scheda: a destra la vedi già fatta, con il codice da copiare o salvare. Anche Word e PowerPoint veri.</p>
+            <img class="tour-foto-mobile" src="/img/creazione-720.webp" width="720" height="461" loading="lazy" alt="Nexus ha creato la pagina di una pizzeria, con l'anteprima nel pannello a destra">
+          </article>
+          <article class="tour-passo">
+            <span class="etichetta">04 · Costruisci</span>
+            <h3>Code: programmi, siti, giochi.</h3>
+            <p>Scegli una cartella e chiedi un gioco: Code crea i file, ti fa una domanda quando ha un dubbio e a lato spunta la sua lista delle cose da fare.</p>
+            <img class="tour-foto-mobile" src="/img/code-720.webp" width="720" height="461" loading="lazy" alt="La sezione Code: le azioni in chat, una domanda con due scelte e la lista delle cose da fare a lato">
+          </article>
+        </div>
+        <div class="tour-schermo" aria-hidden="true">
+          <div class="tour-cornice">
+            <img src="/img/benvenuto.webp" srcset="/img/benvenuto-720.webp 720w, /img/benvenuto.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" fetchpriority="high" alt="">
+            <img src="/img/risposta.webp" srcset="/img/risposta-720.webp 720w, /img/risposta.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" loading="lazy" alt="">
+            <img src="/img/creazione.webp" srcset="/img/creazione-720.webp 720w, /img/creazione.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" loading="lazy" alt="">
+            <img src="/img/code.webp" srcset="/img/code-720.webp 720w, /img/code.webp 1280w" sizes="(max-width: 1240px) 58vw, 720px" width="1280" height="820" loading="lazy" alt="">
+          </div>
+          <div class="tour-punti"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -141,10 +209,14 @@
         <p>Il tasto &lt;/&gt; accanto a Locale e Cloud apre Code: Nexus lavora con Claude Code di Anthropic, il programma che scrive codice, e lo usa anche con i modelli di Ollama e di OpenRouter. Tu scrivi in italiano, Nexus fa il resto e te lo racconta.</p>
       </div>
       <div class="celle" style="--colonne:3">
-        <article class="cella entra larga">
+        <article class="cella entra larga anima-code" data-anima>
           <div class="testa-cella"><span class="etichetta">Domande · cose da fare</span><span class="etichetta">Scrivo · Modifico · Eseguo</span></div>
           <h3>Ti chiede, tu decidi.</h3>
-          <img src="/img/code.webp" srcset="/img/code-720.webp 720w, /img/code.webp 1280w" sizes="(max-width: 860px) calc(100vw - 80px), 760px" width="1280" height="820" loading="lazy" alt="La sezione Code di Nexus: in chat le azioni (Scrivo index.html, Scrivo gioco.js) e una domanda con due scelte, a destra il pannello con la cartella e la lista delle cose da fare">
+          <div class="mini mini-code" aria-hidden="true">
+            <div class="mc-azioni"><span>Scrivo index.html</span><span>Scrivo gioco.js</span><span>Eseguo: npx serve</span></div>
+            <div class="mc-domanda"><strong>Che stile vuoi per il gioco?</strong><span class="mc-scelta">Retrò</span><span class="mc-scelta">Moderno</span></div>
+            <ul class="mc-todo"><li>Creare la pagina</li><li>Scegliere i colori</li><li>Aggiungere il punteggio</li></ul>
+          </div>
         </article>
         <article class="cella entra">
           <span class="etichetta">Come funziona</span>
@@ -176,10 +248,13 @@
         <p>Scrive, crea pagine e documenti, cerca online, ricorda le cose importanti e impara dai suoi errori. Senza parole tecniche, e sempre con la tua approvazione quando tocca i tuoi file.</p>
       </div>
       <div class="celle" style="--colonne:3">
-        <article class="cella entra larga">
+        <article class="cella entra larga" data-anima>
           <div class="testa-cella"><span class="etichetta">Creazioni</span><span class="etichetta">Anteprima · Codice · Salva</span></div>
           <h3>Pagine e documenti, con l'anteprima.</h3>
-          <img src="/img/creazione.webp" srcset="/img/creazione-720.webp 720w, /img/creazione.webp 1280w" sizes="(max-width: 860px) calc(100vw - 80px), 760px" width="1280" height="820" loading="lazy" alt="Nexus ha creato la pagina di una pizzeria: in chat una scheda, a destra il pannello con l'anteprima della pagina">
+          <div class="mini mini-crea" aria-hidden="true">
+            <div class="mcr-chat"><span class="mcr-tu">Fammi la pagina della pizzeria</span><span class="mcr-scheda"><b>&lt;/&gt;</b> index.html<small>Pagina web · Apri</small></span></div>
+            <div class="mcr-pagina"><div class="mcr-testa">Pizzeria Da Gino</div><i></i><i></i><i></i><i></i><div class="mcr-file">Word · PowerPoint</div></div>
+          </div>
         </article>
         <article class="cella entra">
           <span class="etichetta">Automatico</span>
@@ -197,20 +272,28 @@
           </svg>
           <p>Il cerchio accanto a Invia si riempie man mano che la chat occupa la memoria del modello. Un clic e a lato vedi cosa la occupa.</p>
         </article>
-        <article class="cella entra">
+        <article class="cella entra" data-anima>
           <span class="etichetta">Memoria e appunti</span>
           <h3>Ricorda e impara.</h3>
-          <p>La memoria si divide da sola in sezioni, una per ogni cosa (una materia, un gioco, il tuo telefono). Negli appunti Nexus si segna cosa ha scoperto e dove ha sbagliato, per non ripeterlo.</p>
+          <div class="mini mini-mem" aria-hidden="true"><span>Scuola</span><span>Minecraft</span><span>Il mio telefono</span><span>Cucina</span><span>Viaggio a Lisbona</span></div>
+          <p>La memoria si divide da sola in sezioni, una per ogni cosa. Negli appunti Nexus si segna cosa ha scoperto e dove ha sbagliato, per non ripeterlo.</p>
         </article>
         <article class="cella entra">
           <span class="etichetta">Progetti</span>
           <h3>Ogni progetto, le sue chat.</h3>
           <p>I progetti stanno nella barra a sinistra, ognuno con le sue chat sotto. Basta un nome; se vuoi, gli dai una cartella del PC o un repository su cui lavorare.</p>
         </article>
-        <article class="cella entra larga">
-          <div class="testa-cella"><span class="etichetta">Chat</span><span class="etichetta">Studio · lavoro · tutti i giorni</span></div>
-          <h3>Risposte chiare, in italiano.</h3>
-          <img src="/img/risposta.webp" srcset="/img/risposta-720.webp 720w, /img/risposta.webp 1280w" sizes="(max-width: 860px) calc(100vw - 80px), 760px" width="1280" height="820" loading="lazy" alt="Una risposta di Nexus: un piano di studio di tre giorni per l'esame di storia, scritto dal modello sul PC">
+        <article class="cella entra larga" data-anima>
+          <div class="testa-cella"><span class="etichetta">Cloud</span><span class="etichetta">Più servizi, un'app</span></div>
+          <h3>Finiti i messaggi? Passa al prossimo.</h3>
+          <div class="mini mini-cloud" aria-hidden="true">
+            <span class="mcl g1">Gemini <small>limite raggiunto</small></span>
+            <span class="mcl-filo"><b></b></span>
+            <span class="mcl g2">Groq <small>risponde lui</small></span>
+            <span class="mcl-filo"><b></b></span>
+            <span class="mcl g3">NVIDIA <small>pronto</small></span>
+          </div>
+          <p>Colleghi i servizi che vuoi, nell'ordine che vuoi: se uno finisce i messaggi del giorno, Nexus passa da solo al prossimo. Se non risponde nessuno, risponde il PC e c'è scritto.</p>
         </article>
         <article class="cella entra">
           <span class="etichetta">Collegamenti</span>
@@ -357,6 +440,7 @@
   </div>
 </footer>
 
-<script src="/nexus.js" defer></script> 
+<script src="/nexus.js" defer></script>
+<script src="/effetti.js" defer></script> 
 </body>
 </html>

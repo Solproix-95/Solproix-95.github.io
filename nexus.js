@@ -206,61 +206,6 @@
     });
   });
 
-  const tela = document.getElementById("disco");
-  const ctx = tela.getContext("2d");
-  let caso = 11;
-  const r = () => ((caso = (caso * 16807) % 2147483647) / 2147483647);
-  const particelle = Array.from({ length: innerWidth < 700 ? 300 : 520 }, () => ({ a: r() * Math.PI * 2, d: 0.2 + r() ** 0.7 * 0.8, v: 0.18 + r() * 0.5,
-    g: 0.5 + r() * 1.7, l: 0.3 + r() * 0.7, t: r() }));
-  let mx = 0, my = 0, tx = 0, ty = 0;
-  addEventListener("pointermove", (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; });
-  const inizio = performance.now();
-  // i colori si rileggono solo durante un cambio di tema (anche quello sfumato), non a ogni fotogramma
-  let palette = [], fondo = "", rileggiFino = 0;
-  const aggiornaPalette = () => { const c = getComputedStyle(radice);
-    palette = ["--iri-a", "--iri-b", "--iri-c", "--testo"].map((k) => c.getPropertyValue(k).trim());
-    fondo = c.getPropertyValue("--notte").trim(); };
-  aggiornaPalette();
-  let visibile = true, inCorso = false;
-  const avvia = () => { if (!inCorso && visibile && !document.hidden) { inCorso = true; requestAnimationFrame(disegna); } };
-  new MutationObserver(() => { rileggiFino = performance.now() + 900; aggiornaPalette(); if (piano) requestAnimationFrame(disegna); })
-    .observe(radice, { attributes: true, attributeFilter: ["data-theme"] });
-  matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", aggiornaPalette);
-  if ("IntersectionObserver" in window) new IntersectionObserver(([v]) => { visibile = v.isIntersecting; avvia(); }).observe(tela);
-  document.addEventListener("visibilitychange", avvia);
-  function disegna(adesso) {
-    inCorso = false;
-    const dpr = Math.min(devicePixelRatio || 1, 2), w = tela.clientWidth, h = tela.clientHeight;
-    if (tela.width !== Math.round(w * dpr)) { tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    if (adesso < rileggiFino) aggiornaPalette();
-    const t = piano ? 4 : Math.max(0, (adesso - inizio) / 1000);
-    mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
-    const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
-    const cx = w / 2 + mx * 18, cy = h * 0.42 + my * 10, rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02);
-    for (const p of particelle) {
-      const ang = p.a + t * p.v * (1.25 - p.d) * 0.9 + (1 - arrivo) * 3;
-      const d = p.d * stringi;
-      const x = cx + Math.cos(ang) * rx * d, y = cy + Math.sin(ang) * ry * d;
-      const dietro = Math.sin(ang) < 0;
-      ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * p.l * (dietro ? 0.28 : 0.75) * (1.15 - p.d)));
-      ctx.fillStyle = p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
-      ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.75 : 1), 0, Math.PI * 2); ctx.fill();
-    }
-    const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro) * arrivo;
-    ctx.globalAlpha = 1;
-    const anello = ctx.createLinearGradient(cx - raggio, cy - raggio, cx + raggio, cy + raggio);
-    anello.addColorStop(0, palette[0]); anello.addColorStop(0.5, palette[1]); anello.addColorStop(1, palette[2]);
-    ctx.shadowColor = palette[1]; ctx.shadowBlur = 26 + 14 * respiro;
-    ctx.fillStyle = fondo;
-    ctx.strokeStyle = anello; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(cx, cy, raggio, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.shadowBlur = 0;
-    if (!piano) avvia();
-  }
-  if (piano) requestAnimationFrame(disegna); else avvia();
-
   const arco = document.getElementById("arco"), pianeta = document.getElementById("pianeta"), percento = document.getElementById("percento");
   let orbitaVisibile = false, orbitaInCorso = false;
   const avviaOrbita = () => { if (!orbitaInCorso && orbitaVisibile && !document.hidden) { orbitaInCorso = true; requestAnimationFrame(orbita); } };
