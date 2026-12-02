@@ -57,6 +57,6 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 - **Regole:** durate 0,8–1,2 s con `expo.out`; spostamenti piccoli (16–30 px); `scrub` solo per le schermate dell'app.
 
 ## Pagine e generatore
-`index.html` ed `en/index.html` si generano con `python3 sorgente/costruisci.py`: struttura e testi brevi stanno lì
+`index.html` (inglese) e `it/index.html` (italiano) si generano con `python3 sorgente/costruisci.py`: struttura e testi brevi stanno lì
 (`T("italiano", "english")`); solo la demo e il contatore stanno in `sorgente/sezioni/nome.it.html` e `nome.en.html`.
 Non si modificano a mano le due pagine generate.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Costruisce le pagine del sito di Nexus: index.html (italiano) ed en/index.html (inglese).
+"""Costruisce le pagine del sito di Nexus: index.html (inglese, la pagina principale) e it/index.html (italiano).
 
 Una fonte sola per tutte e due le lingue:
 - qui c'e' la struttura della pagina, con i testi accanto: T("italiano", "english");
 - in sezioni/ ci sono le sezioni lunghe di testo, un file per lingua (nome.it.html e nome.en.html).
 
 Si lancia dalla cartella del sito:   python3 sorgente/costruisci.py
-Non modificare a mano index.html ed en/index.html: si riscrivono ogni volta.
+Non modificare a mano index.html e it/index.html: si riscrivono ogni volta.
 Componenti e regole di stile sono descritti in DESIGN.md (e si vedono su /design/).
 """
 from pathlib import Path
@@ -28,15 +28,15 @@ def pagina(lang: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Pagina generata da sorgente/costruisci.py: non modificarla a mano. -->
-<meta name="description" content="{T("Nexus: l'IA sul tuo PC, in italiano. Modelli locali anche senza internet, modelli nel cloud quando serve e Code per creare programmi, siti e giochi. Iscriviti alla beta.", "Nexus: the AI on your PC. Local models that work even offline, cloud models when you need them, and Code to build programs, websites and games. Join the beta.")}">
-<title>{T("Nexus IA — L'IA sul tuo PC, in italiano", "Nexus AI — The AI on your PC")}</title>
-<link rel="canonical" href="{SITO}{T("/", "/en/")}">
-<link rel="alternate" hreflang="it" href="{SITO}/">
-<link rel="alternate" hreflang="en" href="{SITO}/en/">
+<meta name="description" content="{T("Nexus: l'IA sul tuo PC. Modelli locali anche senza internet, modelli nel cloud quando serve e Code per creare programmi, siti e giochi. Iscriviti alla beta.", "Nexus: the AI on your PC. Local models that work even offline, cloud models when you need them, and Code to build programs, websites and games. Join the beta.")}">
+<title>{T("Nexus IA — L'IA sul tuo PC", "Nexus AI — The AI on your PC")}</title>
+<link rel="canonical" href="{SITO}{T("/it/", "/")}">
+<link rel="alternate" hreflang="en" href="{SITO}/">
+<link rel="alternate" hreflang="it" href="{SITO}/it/">
 <link rel="alternate" hreflang="x-default" href="{SITO}/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{SITO}{T("/", "/en/")}">
-<meta property="og:title" content="{T("Nexus — L'IA sul tuo PC, in italiano", "Nexus — The AI on your PC")}">
+<meta property="og:url" content="{SITO}{T("/it/", "/")}">
+<meta property="og:title" content="{T("Nexus — L'IA sul tuo PC", "Nexus — The AI on your PC")}">
 <meta property="og:description" content="{T("I modelli di IA sul tuo computer, anche senza internet, quelli nel cloud quando serve e Code per creare programmi e siti. Iscriviti alla beta.", "AI models on your computer, even without internet, cloud models when you need them, and Code to build programs and websites. Join the beta.")}">
 <meta property="og:image" content="{SITO}{img}anteprima.jpg">
 <meta property="og:image:width" content="1200">
@@ -79,7 +79,7 @@ def pagina(lang: str) -> str:
     <nav class="voci" aria-label="{T("Sezioni", "Sections")}">
       {voci}
     </nav>
-    {T('<a class="lingua" href="/en/" hreflang="en" lang="en" title="English version">EN</a>', '<a class="lingua" href="/" hreflang="it" lang="it" title="Versione italiana">IT</a>')}
+    {T('<a class="lingua" href="/" hreflang="en" lang="en" title="English version">EN</a>', '<a class="lingua" href="/it/" hreflang="it" lang="it" title="Versione italiana">IT</a>')}
     <button class="tema" id="tema" type="button" aria-label="{T("Cambia tema", "Change theme")}">
       <svg class="luna" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sole" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
@@ -94,7 +94,7 @@ def pagina(lang: str) -> str:
           <button type="submit" class="bottone pieno">{testo}</button>
         </form>
         <div class="esito-waitlist" id="esito-{id_}">{T("✓ Sei dentro! Ti abbiamo mandato un'email: se non la vedi, guarda in Promozioni o Spam.", "✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.")}</div>
-        <p class="consenso">{T("Iscrivendoti ricevi email su Nexus: l'invito alla beta e le novità. Niente spam, ti cancelli quando vuoi con un clic.", "By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click.")} <a href="{T("/privacy.html", "/en/privacy.html")}">Privacy</a>.</p>'''
+        <p class="consenso">{T("Iscrivendoti ricevi email su Nexus: l'invito alla beta e le novità. Niente spam, ti cancelli quando vuoi con un clic.", "By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click.")} <a href="{T("/it/privacy.html", "/privacy.html")}">Privacy</a>.</p>'''
 
     apertura = f'''
 <main id="inizio">
@@ -353,13 +353,13 @@ def pagina(lang: str) -> str:
   <div class="gabbia">
     <div class="piede-marchio">
       <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
-      <p>{T("L'IA sul tuo PC, in italiano. Locale quando vuoi, cloud quando serve.", "The AI on your PC. Local when you want, cloud when you need it.")}</p>
+      <p>{T("L'IA sul tuo PC. Locale quando vuoi, cloud quando serve.", "The AI on your PC. Local when you want, cloud when you need it.")}</p>
     </div>
     <nav class="piede-voci" aria-label="{T("Piè di pagina", "Footer")}">
       <a href="#lista-attesa">{T("Lista d'attesa", "Waitlist")}</a>
       <a href="#domande">{T("Domande", "FAQ")}</a>
-      <a href="{T("/privacy.html", "/en/privacy.html")}">Privacy</a>
-      {T('<a href="/en/" hreflang="en" lang="en">English</a>', '<a href="/" hreflang="it" lang="it">Italiano</a>')}
+      <a href="{T("/it/privacy.html", "/privacy.html")}">Privacy</a>
+      {T('<a href="/" hreflang="en" lang="en">English</a>', '<a href="/it/" hreflang="it" lang="it">Italiano</a>')}
     </nav>
     <div class="contatto">
       <span class="etichetta">{T("Scrivici", "Write to us")}</span>
@@ -384,6 +384,7 @@ def pagina(lang: str) -> str:
 
 
 if __name__ == "__main__":
-    for lang, file in [("it", "index.html"), ("en", "en/index.html")]:
+    # l'inglese e' la pagina principale (/), l'italiano sta in /it/
+    for lang, file in [("en", "index.html"), ("it", "it/index.html")]:
         (RADICE / file).write_text(pagina(lang))
         print("scritto", file)
