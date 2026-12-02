@@ -9,10 +9,11 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
    rosa → arancio → azzurro (`--iri-a/b/c`) per le cose che contano: anelli, bordi di luce, numeri grandi.
 2. **Tipografia grande, parole semplici.** Titoli enormi in Bricolage, una parola in corsivo Instrument Serif
    per dare voce, testo in Geist, etichette in Geist Mono maiuscolo.
-3. **Il movimento racconta, non decora.** Ogni animazione mostra come funziona Nexus (l'app che si apre, le schermate,
-   i tre modi). Si muovono solo `transform` e `opacity`; chi chiede meno movimento vede tutto fermo.
-4. **Leggero.** Niente librerie caricate da altri siti, niente React: HTML, CSS e poche librerie copiate in `/lib`.
-5. **Chiaro e scuro tutti e due curati.** Ogni colore è un token che cambia con il tema.
+3. **Semplice, ben fatto.** Poche animazioni, morbide, solo dove spiegano qualcosa (le schermate dell'app che cambiano).
+   Niente effetti decorativi. Si muovono solo `transform` e `opacity`; chi chiede meno movimento vede tutto fermo.
+4. **Solo informazioni utili.** Ogni sezione spiega come funziona Nexus; niente frasi di riempimento.
+5. **Leggero.** Niente librerie caricate da altri siti, niente React: HTML, CSS e poche librerie copiate in `/lib`.
+6. **Chiaro e scuro tutti e due curati.** Ogni colore è un token che cambia con il tema.
 
 ## Token
 | Gruppo | Token | Uso |
@@ -42,23 +43,20 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 | `.elenco li` | pillole con i nomi (servizi, modelli); `.altro` tratteggiata |
 | `.incluso li` | elenco con il "+" arancio |
 | `.si` `.no` `.forse` | segni della tabella di confronto |
-| `.bordo-luce` | linea continua arcobaleno che gira attorno a una finestra |
 | `.mini` | riquadro di una mini-animazione: gira solo quando si vede (`data-anima` → `.gira`) |
 | `.demo` | la finestra finta di Nexus di "Provalo qui" |
 | `.waitlist-form` + `.esito-waitlist` + `.consenso` | il modulo della lista d'attesa |
 | `.lingua`, `.tema` | tasti IT/EN e chiaro/scuro |
 
 ## Movimento (`movimento.js`)
-- **Librerie:** GSAP 3.13 con ScrollTrigger e SplitText, Lenis per lo scorrimento morbido. Copiate in `/lib`.
-- **Scene** (attributo `data-scena`): `apertura` (titolo lettera per lettera, poi si allontana), `app` (la finestra si
-  raddrizza in 3D e, ferma, scorre le schermate), `manifesto` (parole che si accendono), `modi` (Locale/Cloud/Code in
-  orizzontale, solo da 861 px in su).
+- **Librerie:** GSAP 3.13 con ScrollTrigger, Lenis per lo scorrimento morbido. Copiate in `/lib`.
+- **Scene** (attributo `data-scena`): `apertura` (il titolo compare, poi si allontana scorrendo) e `app` (la finestra resta
+  ferma e scorre le quattro schermate, con la spiegazione sotto). I riquadri `.celle` entrano a gruppi.
 - **Accensione:** la classe `movimento` su `<html>` (messa subito, se non è chiesto meno movimento) e `gsap-pronto`
-  (quando GSAP è caricato). Senza, le scene sono fermi elenchi leggibili.
-- **Regole:** durate 0,8–1,2 s con `expo.out` per le entrate; `scrub` per quello che segue lo scorrimento; mai animare
-  `width`, `height` o `filter` durante lo scorrimento.
+  (quando GSAP è caricato). Senza, le scene sono elenchi fermi e leggibili.
+- **Regole:** durate 0,8–1,2 s con `expo.out`; spostamenti piccoli (16–30 px); `scrub` solo per le schermate dell'app.
 
 ## Pagine e generatore
 `index.html` ed `en/index.html` si generano con `python3 sorgente/costruisci.py`: struttura e testi brevi stanno lì
-(`T("italiano", "english")`), le sezioni lunghe in `sorgente/sezioni/nome.it.html` e `nome.en.html`.
+(`T("italiano", "english")`); solo la demo e il contatore stanno in `sorgente/sezioni/nome.it.html` e `nome.en.html`.
 Non si modificano a mano le due pagine generate.

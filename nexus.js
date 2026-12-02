@@ -261,41 +261,6 @@
   }
   if (piano) requestAnimationFrame(disegna); else avvia();
 
-  const arco = document.getElementById("arco"), pianeta = document.getElementById("pianeta"), percento = document.getElementById("percento");
-  let orbitaVisibile = false, orbitaInCorso = false;
-  const avviaOrbita = () => { if (!orbitaInCorso && orbitaVisibile && !document.hidden) { orbitaInCorso = true; requestAnimationFrame(orbita); } };
-  function orbita(adesso) {
-    orbitaInCorso = false;
-    const f = piano ? 0.35 : 0.12 + 0.6 * (0.5 - 0.5 * Math.cos(adesso / 2600));
-    arco.setAttribute("stroke-dashoffset", (276.5 * (1 - f)).toFixed(1));
-    const ang = -Math.PI / 2 + f * Math.PI * 2;
-    pianeta.setAttribute("cx", (60 + 44 * Math.cos(ang)).toFixed(1)); pianeta.setAttribute("cy", (60 + 44 * Math.sin(ang)).toFixed(1));
-    percento.textContent = `${Math.round(f * 100)}%`;
-    if (!piano) avviaOrbita();
-  }
-  if (piano || !("IntersectionObserver" in window)) { orbitaVisibile = true; requestAnimationFrame(orbita); }
-  else {
-    new IntersectionObserver(([v]) => { orbitaVisibile = v.isIntersecting; avviaOrbita(); }).observe(arco.ownerSVGElement);
-    document.addEventListener("visibilitychange", avviaOrbita);
-  }
-
-  // Video: parte da solo (muto) quando entra nello schermo e si ferma quando esce.
-  // Se chi visita preferisce meno animazioni, resta fermo finché non preme play.
-  const video = document.getElementById("video-nexus");
-  if (video && !piano && "IntersectionObserver" in window) {
-    let toccato = false;
-    video.addEventListener("pause", () => { if (!video.dataset.auto) toccato = true; delete video.dataset.auto; });
-    new IntersectionObserver(([v]) => {
-      if (v.isIntersecting && !toccato) video.play().catch(() => {});
-      else if (!v.isIntersecting && !video.paused) { video.dataset.auto = "1"; video.pause(); }
-    }, { threshold: 0.45 }).observe(video);
-  }
-
-  document.querySelectorAll(".cella").forEach((c) => c.addEventListener("pointermove", (e) => {
-    const b = c.getBoundingClientRect();
-    c.style.setProperty("--x", `${e.clientX - b.left}px`); c.style.setProperty("--y", `${e.clientY - b.top}px`);
-  }));
-
   if (!piano && "IntersectionObserver" in window) {
     const sotto = [...document.querySelectorAll(".entra")].filter((el) => el.getBoundingClientRect().top > innerHeight);
     radice.classList.add("pronto");

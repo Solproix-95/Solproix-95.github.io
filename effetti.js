@@ -131,25 +131,6 @@
   document.querySelectorAll("[data-anima]").forEach((el) => quandoVisibile(el, (v) => el.classList.toggle("gira", v && !piano), "-10% 0px"));
 
   // ============================================================
-  //  LUCE CHE SEGUE IL CURSORE e BOTTONI MAGNETICI (solo con il mouse)
-  // ============================================================
-  if (fine && !piano) {
-    const luce = document.createElement("div"); luce.className = "luce-cursore"; luce.setAttribute("aria-hidden", "true"); document.body.append(luce);
-    let lx = innerWidth / 2, ly = innerHeight / 2, cx = lx, cy = ly, va = false;
-    addEventListener("pointermove", (e) => { lx = e.clientX; ly = e.clientY; if (!va) { va = true; requestAnimationFrame(segui); } }, { passive: true });
-    function segui() {
-      cx += (lx - cx) * 0.18; cy += (ly - cy) * 0.18;
-      luce.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      va = Math.abs(lx - cx) + Math.abs(ly - cy) > 0.5; if (va) requestAnimationFrame(segui);
-    }
-    document.querySelectorAll(".bottone.pieno, .lingua, .tema").forEach((b) => {
-      b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect();
-        b.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 8}px ${((e.clientY - r.top) / r.height - 0.5) * 6}px`; });
-      b.addEventListener("pointerleave", () => { b.style.translate = ""; });
-    });
-  }
-
-  // ============================================================
   //  VERSIONE DELL'APP: letta dall'ultima release su GitHub (con quella scritta nella pagina come riserva)
   // ============================================================
   const versione = document.getElementById("versione");

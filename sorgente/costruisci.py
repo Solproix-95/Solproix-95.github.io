@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.8.8"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.1"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 def pagina(lang: str) -> str:
@@ -101,13 +101,12 @@ def pagina(lang: str) -> str:
   <section class="apertura" data-scena="apertura">
     <canvas id="disco" aria-hidden="true"></canvas>
     <div class="gabbia">
-      <span class="etichetta">{T("Beta privata · per Windows", "Private beta · for Windows")} · v<span id="versione">{VERSIONE}</span></span>
+      <span class="etichetta">{T("Beta privata", "Private beta")} · Windows · Mac · Linux · v<span id="versione">{VERSIONE}</span></span>
       <h1 class="titolo-apertura"><span class="riga">{T("La tua IA.", "Your AI.")}</span><span class="riga serif">{T("Sul tuo PC.", "On your PC.")}</span></h1>
-      <p class="sotto">{T("Nexus fa girare i modelli sul tuo computer, anche senza internet. Quando ti serve più potenza passi al cloud con un clic, e con Code ti costruisce programmi, siti e giochi.", "Nexus runs AI models on your own computer, even without internet. When you need more power, switch to the cloud in one click, and with Code it builds programs, websites and games for you.")}</p>
+      <p class="sotto">{T("Un'app per usare l'intelligenza artificiale sul tuo computer, anche senza internet. Quando serve più potenza passa al cloud; con Code scrive programmi e siti per te.", "An app to use AI on your own computer, even without internet. When you need more power it moves to the cloud; with Code it writes programs and websites for you.")}</p>
       <div class="azioni">
         {modulo("hero", T("Unisciti", "Join"))}
       </div>
-      <p class="garanzie"><span>{T("Accesso anticipato", "Early access")}</span><span>{T("Niente spam", "No spam")}</span><span>{T("I tuoi dati restano tuoi", "Your data stays yours")}</span></p>
     </div>
     <span class="scendi" aria-hidden="true">{T("Scorri", "Scroll")}</span>
   </section>
@@ -115,13 +114,13 @@ def pagina(lang: str) -> str:
 
     passi = [
         ("benvenuto", T("01 · Si apre", "01 · It opens"), T("Pronto in un attimo.", "Ready in a moment."),
-         T("Il buco nero, il saluto e la casella: nient'altro. Nexus ha già trovato i modelli sul tuo PC.", "The black hole, the greeting and the message box: nothing else. Nexus has already found the models on your PC.")),
+         T("Al primo avvio Nexus cerca i programmi dei modelli (Ollama, LM Studio, Jan): se mancano li installa, poi ti consiglia i modelli adatti al tuo PC.", "On first launch Nexus looks for model programs (Ollama, LM Studio, Jan): if they're missing it installs them, then suggests the models that suit your PC.")),
         ("risposta", T("02 · Chiedi", "02 · Ask"), T("Risponde il tuo PC.", "Your PC answers."),
-         T("Il testo arriva a pezzi, come nelle chat che conosci, ma il modello gira sul tuo computer. Anche senza internet.", "The text streams in like the chats you know, but the model runs on your computer. Even without internet.")),
+         T("Scrivi come in qualsiasi chat. In Automatico Nexus sceglie il modello adatto alla domanda; risponde il tuo computer, anche offline.", "Write as in any chat. In Automatic, Nexus picks the right model for the question; your computer answers, even offline.")),
         ("creazione", T("03 · Crea", "03 · Create"), T("Pagine e documenti, con l'anteprima.", "Pages and documents, with a preview."),
-         T("Chiedi una pagina web e a destra la vedi già fatta, con il codice da copiare o salvare. Anche Word e PowerPoint veri.", "Ask for a web page and on the right you see it finished, with the code to copy or save. Real Word and PowerPoint files too.")),
+         T("Pagine web, documenti Word e presentazioni PowerPoint: li vedi a destra e li salvi con un clic.", "Web pages, Word documents and PowerPoint decks: you see them on the right and save them in one click.")),
         ("code", T("04 · Costruisci", "04 · Build"), T("Code: programmi, siti, giochi.", "Code: programs, websites, games."),
-         T("Scegli una cartella e chiedi un gioco: Code crea i file, ti chiede quando ha un dubbio e a lato spunta la sua lista.", "Pick a folder and ask for a game: Code creates the files, asks you when in doubt and ticks off its list on the side.")),
+         T("Scegli una cartella e descrivi cosa vuoi: Code crea i file e mostra a lato cosa sta facendo. Prima di qualcosa che non si annulla, ti chiede.", "Pick a folder and describe what you want: Code creates the files and shows on the side what it's doing. Before anything that can't be undone, it asks you.")),
     ]
     alt = {
         "benvenuto": T("La finestra di Nexus appena aperta: Locale, Cloud e Code in alto a sinistra, il buco nero e il saluto", "The Nexus window just opened: Local, Cloud and Code at the top left, the black hole and the greeting"),
@@ -140,7 +139,7 @@ def pagina(lang: str) -> str:
       <h2 class="titolo-grande">{T('Un\'app. <span class="serif">Tre modi di usarla.</span>', 'One app. <span class="serif">Three ways to use it.</span>')}</h2>
     </div>
     <div class="app-palco">
-      <div class="app-finestra bordo-luce">{foto}
+      <div class="app-finestra">{foto}
       </div>
       <div class="app-passi" aria-live="polite">{didascalie}
       </div>
@@ -148,22 +147,12 @@ def pagina(lang: str) -> str:
   </section>
 '''
 
-    manifesto = f'''
-  <section class="manifesto" data-scena="manifesto">
-    <div class="gabbia">
-      <p class="manifesto-testo">{T(
-        "Un'IA che gira sul tuo computer, parla la tua lingua e non ti chiede un abbonamento. Quando serve più potenza passa al cloud. Quando vuoi costruire qualcosa, scrive il codice con te.",
-        "An AI that runs on your computer, speaks your language and never asks for a subscription. When you need more power it moves to the cloud. When you want to build something, it writes the code with you.")}</p>
-    </div>
-  </section>
-'''
-
     modi_dati = [
         ("locale", T("Locale", "Local"), T("Niente esce dal computer.", "Nothing leaves your computer."),
-         T("Nexus trova da solo i server che hai già, anche su un altro PC di casa. Se sono spenti c'è il tasto Accendi, e se mancano Installa. Funziona anche senza internet.", "Nexus finds the servers you already have on its own, even on another PC at home. If they're off there's a Start button, and if they're missing, Install. It works without internet too."),
+         T("I modelli girano sul tuo computer: niente esce, anche senza internet. Scarichi un modello scrivendone il nome; Nexus ti avvisa se è troppo grande per il tuo PC e ti mostra quanto spazio occupa.", "Models run on your computer: nothing leaves it, even offline. Download a model by typing its name; Nexus warns you if it's too big for your PC and shows how much space it takes."),
          ["Ollama", "LM Studio", "Jan", "llama.cpp", "vLLM", "KoboldCpp"]),
         ("cloud", "Cloud", T("Modelli enormi, quando servono.", "Huge models, when you need them."),
-         T("Colleghi i servizi che vuoi, nell'ordine che vuoi. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno risponde il PC, e c'è scritto.", "Connect the services you want, in the order you want. If one hits its limit Nexus moves to the next; if none answers, your PC does, and it tells you."),
+         T("Incolli la chiave di un servizio (NVIDIA, Groq e Gemini hanno un piano base). Se uno raggiunge il limite Nexus passa al prossimo; se non risponde nessuno, risponde il PC e c'è scritto.", "Paste a service's key (NVIDIA, Groq and Gemini have a basic plan). If one hits its limit Nexus moves to the next; if none answers, your PC does, and it tells you."),
          ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "OpenAI"]),
         ("code", "Code", T("Costruisce con te.", "It builds with you."),
          T("Gli chiedi un programma, un sito o un gioco e lui crea i file nella cartella che scegli tu. Se ha un dubbio ti chiede, e tu decidi cosa passa.", "Ask for a program, a website or a game and it creates the files in the folder you choose. When in doubt it asks you, and you decide what goes through."),
@@ -189,15 +178,173 @@ def pagina(lang: str) -> str:
   </section>
 '''
 
-    modelli = "".join(f"<span>{m}</span>" for m in ["qwen 3.5", "gemma 3", "llama 3.2", "deepseek", "kimi k2", "gemini flash", "gpt-oss", "qwen coder", "mistral", "glm", "nemotron"])
-    striscia = f'''
-  <div class="striscia" aria-hidden="true">
-    <div class="nastro">
-      {modelli}
-      {modelli}
+
+    code = f"""
+  <section class="sezione" id="code">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">Code</span>
+        <h2>{T('Programmi e siti, <span class="serif">detti a parole.</span>', 'Programs and websites, <span class="serif">just say it.</span>')}</h2>
+        <p>{T("Code usa Claude Code di Anthropic, il programma che scrive codice, con i modelli di Ollama (anche sul tuo PC) o di OpenRouter. Se non ce l'hai, Nexus lo installa con un tasto.", "Code uses Claude Code by Anthropic, the program that writes code, with models from Ollama (even on your PC) or OpenRouter. If you don't have it, Nexus installs it with one button.")}</p>
+      </div>
+      <div class="celle" style="--colonne:3">
+        <article class="cella entra larga anima-code" data-anima>
+          <div class="testa-cella"><span class="etichetta">{T("Come lavora", "How it works")}</span></div>
+          <div class="mini mini-code" aria-hidden="true">
+            <div class="mc-azioni"><span>{T("Scrivo index.html", "Writing index.html")}</span><span>{T("Scrivo gioco.js", "Writing game.js")}</span><span>{T("Eseguo: npx serve", "Running: npx serve")}</span></div>
+            <div class="mc-domanda"><strong>{T("Che stile vuoi per il gioco?", "What style do you want for the game?")}</strong><span class="mc-scelta">{T("Retrò", "Retro")}</span><span class="mc-scelta">{T("Moderno", "Modern")}</span></div>
+            <ul class="mc-todo"><li>{T("Creare la pagina", "Create the page")}</li><li>{T("Scegliere i colori", "Choose the colours")}</li><li>{T("Aggiungere il punteggio", "Add the score")}</li></ul>
+          </div>
+        </article>
+        <article class="cella entra">
+          <span class="etichetta">{T("Le regole", "The rules")}</span>
+          <ul class="incluso">
+            <li><span>{T("Lavora solo nella cartella che scegli. Senza cartella è una chat normale.", "It only works in the folder you choose. Without a folder it's a normal chat.")}</span></li>
+            <li><span>{T("<strong>Auto</strong>: fa da solo e chiede solo prima di ciò che non si annulla. <strong>Accetta modifiche</strong>: cambia i file, ma ogni comando chiede.", "<strong>Auto</strong>: works on its own and only asks before things that can't be undone. <strong>Accept edits</strong>: changes files, but every command asks.")}</span></li>
+            <li><span>{T("Salva una copia prima di ogni modifica. Mai comandi da amministratore.", "It saves a copy before every edit. Never admin commands.")}</span></li>
+            <li><span>{T("Legge i file e i repository di GitHub che alleghi.", "It reads the files and GitHub repositories you attach.")}</span></li>
+          </ul>
+        </article>
+      </div>
     </div>
-  </div>
-'''
+  </section>
+"""
+
+    celle = [
+        ("larga", T("Creazioni", "Creations"), T("Pagine e documenti, già pronti.", "Pages and documents, ready to use."), None, "crea"),
+        ("", T("Automatico", "Automatic"), T("Sceglie lui il modello.", "It picks the model."),
+         T("Capisce se chiedi di una foto, di codice o di qualcosa da ragionare e usa il modello adatto, preferendo quello già acceso.", "It understands whether you're asking about a photo, code or something to think through, and uses the right model, preferring the one already running."), None),
+        ("", T("Modelli sul PC", "Models on your PC"), T("Scarichi, vedi, elimini.", "Download, see, delete."),
+         T("In Impostazioni vedi i modelli scaricati e quanto pesano. Ne aggiungi uno scrivendo il nome; se è troppo grande per il PC o per il disco, Nexus te lo dice prima.", "In Settings you see your downloaded models and their size. Add one by typing its name; if it's too big for your PC or your disk, Nexus tells you first."), None),
+        ("", T("Memoria e appunti", "Memory and notes"), T("Ricorda e impara.", "It remembers and learns."),
+         T("La memoria tiene ciò che vuoi che sappia di te, divisa in sezioni. Negli appunti Nexus si segna gli errori da non ripetere.", "Memory keeps what you want it to know about you, sorted into sections. In its notes Nexus writes down mistakes not to repeat."), None),
+        ("", T("Progetti", "Projects"), T("Ogni progetto, le sue chat.", "Every project, its own chats."),
+         T("Raggruppano le chat nella barra a sinistra. Se gli dai una cartella o un repository di GitHub, Nexus lavora lì, con il tuo permesso.", "They group chats in the sidebar. Give one a folder or a GitHub repository and Nexus works there, with your permission."), None),
+        ("", T("Collegamenti", "Connections"), T("GitHub, Notion e altri.", "GitHub, Notion and more."),
+         T("Accedi con un clic e Nexus legge i tuoi repository e le tue pagine. Prima di cambiare qualcosa te lo fa confermare.", "Sign in with one click and Nexus reads your repositories and pages. Before changing anything it asks you to confirm."), None),
+        ("", "Internet", T("Cerca e cita le fonti.", "It searches and cites sources."),
+         T("Con il globo acceso cerca online, legge le pagine e ti dice da dove ha preso le informazioni.", "With the globe on it searches online, reads the pages and tells you where the information came from."), None),
+        ("", T("Chat lunghe", "Long chats"), T("Non perde il filo.", "It doesn't lose the thread."),
+         T("Anche nelle chat lunghissime il modello rilegge da solo l'inizio quando serve, pure quelli piccoli sul PC.", "Even in very long chats the model rereads the beginning on its own when needed, small models on your PC included."), None),
+    ]
+    crea = f"""<div class="mini mini-crea" aria-hidden="true">
+            <div class="mcr-chat"><span class="mcr-tu">{T("Fammi la pagina della pizzeria", "Make the pizzeria's page")}</span><span class="mcr-scheda"><b>&lt;/&gt;</b> index.html<small>{T("Pagina web · Apri", "Web page · Open")}</small></span></div>
+            <div class="mcr-pagina"><div class="mcr-testa">{T("Pizzeria Da Gino", "Gino's Pizzeria")}</div><i></i><i></i><i></i><i></i><div class="mcr-file">Word · PowerPoint</div></div>
+          </div>"""
+    def cella(larga, et, h, p, anima):
+        if anima == "crea":
+            return f"""
+        <article class="cella entra larga" data-anima>
+          <span class="etichetta">{et}</span>
+          <h3>{h}</h3>
+          {crea}
+        </article>"""
+        return f"""
+        <article class="cella entra">
+          <span class="etichetta">{et}</span>
+          <h3>{h}</h3>
+          <p>{p}</p>
+        </article>"""
+    funzioni = f"""
+  <section class="sezione" id="funzioni">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">{T("Cosa sa fare", "What it can do")}</span>
+        <h2>{T('Le cose <span class="serif">da sapere.</span>', 'What you <span class="serif">need to know.</span>')}</h2>
+      </div>
+      <div class="celle" style="--colonne:3">{"".join(cella(*c) for c in celle)}
+      </div>
+    </div>
+  </section>
+"""
+
+    righe = [
+        (T("Funziona senza internet", "Works without internet"), ("si", T("Sì", "Yes")), ("no", "No"), ("si", T("Sì", "Yes"))),
+        (T("Le chat restano sul tuo PC", "Chats stay on your PC"), ("si", T("Sì", "Yes")), ("no", "No"), ("si", T("Sì", "Yes"))),
+        (T("Modelli enormi nel cloud", "Huge models in the cloud"), ("si", T("Sì", "Yes")), ("si", T("Sì", "Yes")), ("no", T("Di solito no", "Usually not"))),
+        (T("Crea programmi e siti nella tua cartella", "Builds programs and websites in your folder"), ("si", T("Sì", "Yes")), ("forse", T("Dipende", "Depends")), ("no", T("Di solito no", "Usually not"))),
+        (T("Senza abbonamento mensile", "No monthly subscription"), ("si", T("Sì, acquisto singolo", "Yes, one-time purchase")), ("no", T("Non per i modelli migliori", "Not for the best models")), ("si", T("Di solito sì", "Usually yes"))),
+    ]
+    colonne = ["Nexus", T("Chatbot nel browser", "Browser chatbots"), T("App solo locali", "Local-only apps")]
+    def cella_tab(i, c):
+        cls = ' class="nostro"' if i == 0 else ""
+        return f'<td{cls} data-col="{colonne[i]}"><span class="{c[0]}">{c[1]}</span></td>'
+    tr = "".join("\n            <tr><th scope=\"row\">" + r[0] + "</th>" + "".join(cella_tab(i, c) for i, c in enumerate(r[1:])) + "</tr>" for r in righe)
+    confronto = f"""
+  <section class="sezione" id="confronto">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">{T("Confronto", "Compare")}</span>
+        <h2>{T('Il meglio <span class="serif">dei due mondi.</span>', 'The best <span class="serif">of both worlds.</span>')}</h2>
+      </div>
+      <div class="tabella-scorre entra">
+        <table class="confronto">
+          <thead><tr><th scope="col"><span class="sr">{T("Caratteristica", "Feature")}</span></th><th scope="col" class="nostro">Nexus</th><th scope="col">{colonne[1]}</th><th scope="col">{colonne[2]}</th></tr></thead>
+          <tbody>{tr}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+"""
+
+    inizia = f"""
+  <section class="sezione" id="inizia">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">{T("Come si comincia", "Getting started")}</span>
+        <h2>{T('Tre passi.', 'Three steps.')}</h2>
+      </div>
+      <div class="celle" style="--colonne:3">
+        <article class="cella passo entra"><span class="numero">01</span><h3>{T("Iscriviti alla lista.", "Join the waitlist.")}</h3><p>{T("Ti arriva un'email con il codice d'invito (inizia con NEXUS-) e il link per scaricare Nexus.", "You get an email with your invite code (it starts with NEXUS-) and the download link.")}</p></article>
+        <article class="cella passo entra"><span class="numero">02</span><h3>{T("Installa e scegli un modello.", "Install and pick a model.")}</h3><p>{T("Nexus trova o installa Ollama, LM Studio o Jan e ti propone i modelli che il tuo PC regge.", "Nexus finds or installs Ollama, LM Studio or Jan and suggests the models your PC can handle.")}</p></article>
+        <article class="cella passo entra"><span class="numero">03</span><h3>{T("Se vuoi, cloud e Code.", "Cloud and Code, if you like.")}</h3><p>{T("Incolla la chiave di un servizio cloud per i modelli più grandi, e accendi Code per creare programmi e siti.", "Paste a cloud service key for the biggest models, and turn on Code to build programs and websites.")}</p></article>
+      </div>
+    </div>
+  </section>
+"""
+
+    lista = f"""
+  <section class="sezione" id="lista-attesa">
+    <div class="gabbia">
+      <div class="testa-sezione entra">
+        <span class="etichetta">{T("Lista d'attesa", "Waitlist")}</span>
+        <h2>{T('Entra <span class="serif">nella beta.</span>', 'Join <span class="serif">the beta.</span>')}</h2>
+      </div>
+      <div class="iscrizione">
+        <div class="entra">
+          {modulo("sezione", T("Unisciti", "Join"))}
+        </div>
+        <div class="entra">
+          <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
+          <ol class="marcia">
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9", "Private beta · version 0.9")}</strong><p>{T("Per Windows, Mac (Intel e Apple) e Linux, su invito. Gli aggiornamenti arrivano da soli.", "For Windows, Mac (Intel and Apple) and Linux, by invitation. Updates install themselves.")}</p></li>
+            <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+"""
+
+    domande_dati = [
+        (T("Quando potrò scaricare Nexus?", "When can I download Nexus?"), T("La beta privata è già partita: iscriviti e ti arriva un'email con il codice d'invito e il link per scaricarla.", "The private beta has already started: sign up and you'll get an email with your invite code and the download link.")),
+        (T("Che computer serve?", "What computer do I need?"), T("Windows, Mac (Intel o Apple) o Linux. Con 16 GB di RAM girano bene modelli fino a 9 miliardi di parametri; con meno si usano modelli più piccoli, oppure il cloud. Nexus ti dice quali vanno bene.", "Windows, Mac (Intel or Apple) or Linux. With 16 GB of RAM, models up to 9 billion parameters run well; with less you use smaller models, or the cloud. Nexus tells you which ones fit.")),
+        (T("Serve internet?", "Do I need internet?"), T("No, in Locale Nexus funziona anche offline. Internet serve per il Cloud, per cercare online, per scaricare i modelli e per gli aggiornamenti.", "No, in Local Nexus works offline. You need internet for Cloud, web search, downloading models and updates.")),
+        (T("Dove finiscono le mie chat?", "Where do my chats go?"), T("Nella cartella di Nexus sul tuo PC. Nexus non ha un server suo e non raccoglie statistiche. In Locale i messaggi non lasciano il computer; in Cloud e in Code vanno solo al servizio che hai scelto.", "Into the Nexus folder on your PC. Nexus has no server of its own and collects no statistics. In Local your messages never leave the computer; in Cloud and Code they only go to the service you chose.")),
+        (T("C'è in inglese?", "Is it in Italian too?"), T("Sì: l'interfaccia è in italiano e in inglese, e i modelli rispondono nella lingua in cui scrivi.", "Yes: the interface is in English and Italian, and the models answer in the language you write in.")),
+        (T("Quanto costerà?", "How much will it cost?"), T("Pochi euro, una volta sola, con gli aggiornamenti compresi. Niente abbonamenti e niente pubblicità.", "A few euros, once, with updates included. No subscriptions and no ads.")),
+    ]
+    voci_domande = "".join("\n        <details><summary>" + d + "</summary><p>" + r + "</p></details>" for d, r in domande_dati)
+    domande = f"""
+  <section class="sezione" id="domande">
+    <div class="gabbia">
+      <div class="testa-sezione entra"><span class="etichetta">{T("Domande", "FAQ")}</span><h2>{T('Domande <span class="serif">frequenti.</span>', 'Frequently <span class="serif">asked.</span>')}</h2></div>
+      <div class="domande">{voci_domande}
+      </div>
+    </div>
+  </section>
+"""
 
     piede = f'''
 </main>
@@ -225,7 +372,6 @@ def pagina(lang: str) -> str:
 
 <script src="/lib/gsap.min.js" defer></script>
 <script src="/lib/ScrollTrigger.min.js" defer></script>
-<script src="/lib/SplitText.min.js" defer></script>
 <script src="/lib/lenis.min.js" defer></script>
 <script src="/nexus.js" defer></script>
 <script src="/effetti.js" defer></script>
@@ -233,9 +379,7 @@ def pagina(lang: str) -> str:
 </body>
 </html>
 '''
-    corpo = (apertura + app + manifesto + modi + "\n" + sez("prova") + "\n" + sez("code") + striscia + "\n"
-             + sez("funzioni") + "\n" + sez("film") + "\n" + sez("confronto") + "\n" + sez("inizia") + "\n"
-             + sez("lista-attesa") + "\n" + sez("domande") + sez("contatore"))
+    corpo = apertura + app + modi + "\n" + sez("prova") + code + funzioni + confronto + inizia + lista + domande + "\n" + sez("contatore")
     return testa + testata + corpo + piede
 
 
