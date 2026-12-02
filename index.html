@@ -34,19 +34,29 @@
 </script>
 <link rel="stylesheet" href="/stile.css">
 <style id="nx-upgrade">
-/* === NEXUS UPGRADE — additivo: font, colori e grafica esistenti restano intatti === */
-.nx-progress{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--iri-a),var(--iri-b),var(--iri-c));transform:scaleX(0);transform-origin:left;z-index:10000;transition:transform .15s linear;}
-.nx-grad-text{background:linear-gradient(135deg,var(--iri-a),var(--iri-b),var(--iri-c));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 220%;animation:nx-iris 7s ease infinite;display:inline-block;}
-@keyframes nx-iris{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.nx-magnetic{position:relative;will-change:transform;cursor:pointer;}
-header.nx-solid{background:var(--pannello);border-bottom:1px solid var(--linea);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
-a.nx-attivo{color:var(--iri-c);}
-.nx-tilt{display:block;will-change:transform;}
-.nx-typo span{opacity:0;display:inline-block;}
+/* === NEXUS UPGRADE — additivo: font, colori e grafica esistenti restano identici === */
+/* Titolo hero con arcobaleno statico (senza nessuna striscia animata) */
+.nx-titolo-hero{background:linear-gradient(135deg,var(--iri-a),var(--iri-b),var(--iri-c));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;}
+
+/* Link di sezione: sottolineatura arcobaleno all'hover e quando sei in quella sezione */
+.nx-nav-link{position:relative;text-decoration:none;color:var(--testo);}
+.nx-nav-link::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:3px;background:linear-gradient(90deg,var(--iri-a),var(--iri-b),var(--iri-c));transform:scaleX(0);transform-origin:left;transition:transform .3s var(--morbido);border-radius:2px;}
+.nx-nav-link:hover::after,.nx-nav-link.nx-attivo::after{transform:scaleX(1);}
+.nx-nav-link.nx-attivo{color:var(--iri-c);}
+
+/* Card delle sezioni: si sollevano dolcemente al passaggio del mouse */
+.nx-carta{transition:transform .35s var(--morbido),box-shadow .35s var(--morbido);}
+.nx-carta:hover{transform:translateY(-6px);box-shadow:0 24px 48px -14px rgba(255,95,134,0.30),0 10px 20px -6px rgba(111,211,255,0.20);}
+
+/* Bottoni Join: leggero glow arcobaleno al passaggio del mouse */
+.nx-bottone{position:relative;transition:transform .2s var(--morbido),box-shadow .2s var(--morbido);}
+.nx-bottone:hover{transform:translateY(-2px);box-shadow:0 0 26px -7px rgba(111,211,255,0.50),0 0 52px -14px rgba(255,180,106,0.30);}
+
+/* Testata che si fa solida e vellutata scorrendo */
+header.nx-fisso{background:var(--pannello);border-bottom:1px solid var(--linea);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
 </style>
 </head>
 <body>
-<div class="nx-progress" id="nx-progress"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -60,14 +70,14 @@ a.nx-attivo{color:var(--iri-c);}
   <div class="gabbia">
     <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
     <nav class="voci" aria-label="Sections">
-      <a href="#inizio">Home</a><a href="#prova">Try it</a><a href="#app">How it works</a><a href="#code">Code</a><a href="#funzioni">Features</a><a href="#confronto">Compare</a><a href="#lista-attesa">Waitlist</a><a href="#domande">FAQ</a>
+      <a class="nx-nav-link" href="#inizio">Home</a><a class="nx-nav-link" href="#prova">Try it</a><a class="nx-nav-link" href="#app">How it works</a><a class="nx-nav-link" href="#code">Code</a><a class="nx-nav-link" href="#funzioni">Features</a><a class="nx-nav-link" href="#confronto">Compare</a><a class="nx-nav-link" href="#lista-attesa">Waitlist</a><a class="nx-nav-link" href="#domande">FAQ</a>
     </nav>
     <a class="lingua" href="/it/" hreflang="it" lang="it" title="Versione italiana">IT</a>
     <button class="tema" id="tema" type="button" aria-label="Change theme">
       <svg class="luna" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sole" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
     </button>
-    <a class="bottone pieno piccolo nx-magnetic" href="#lista-attesa">Join</a>
+    <a class="bottone pieno piccolo nx-bottone" href="#lista-attesa">Join</a>
   </div>
 </header>
 
@@ -76,12 +86,12 @@ a.nx-attivo{color:var(--iri-c);}
     <canvas id="disco" aria-hidden="true"></canvas>
     <div class="gabbia">
       <span class="etichetta">Private beta · Windows · Mac · Linux · v<span id="versione">0.9.1</span></span>
-      <h1 class="titolo-apertura"><span class="riga nx-grad-text">Your AI.</span><span class="riga serif nx-grad-text">On your PC.</span></h1>
-      <p class="sotto" id="nx-sotto">An app to use AI on your own computer, even without internet. When you need more power it moves to the cloud; with Code it writes programs and websites for you.</p>
+      <h1 class="titolo-apertura"><span class="riga nx-titolo-hero">Your AI.</span><span class="riga serif nx-titolo-hero">On your PC.</span></h1>
+      <p class="sotto">An app to use AI on your own computer, even without internet. When you need more power it moves to the cloud; with Code it writes programs and websites for you.</p>
       <div class="azioni">
         <form class="waitlist-form" id="form-hero" action="https://formspree.io/f/mjyyjkvr" method="POST">
           <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
-          <button type="submit" class="bottone pieno nx-magnetic">Join</button>
+          <button type="submit" class="bottone pieno nx-bottone">Join</button>
         </form>
         <div class="esito-waitlist" id="esito-hero">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
         <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/privacy.html">Privacy</a>.</p>
@@ -97,10 +107,10 @@ a.nx-attivo{color:var(--iri-c);}
     </div>
     <div class="app-palco">
       <div class="app-finestra">
-          <img class="app-foto nx-tilt" src="/img/en/benvenuto.webp" srcset="/img/en/benvenuto-720.webp 720w, /img/en/benvenuto.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" fetchpriority="high" alt="The Nexus window just opened: Local, Cloud and Code at the top left, the black hole and the greeting">
-          <img class="app-foto nx-tilt" src="/img/en/risposta.webp" srcset="/img/en/risposta-720.webp 720w, /img/en/risposta.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="An answer from Nexus: a three-day study plan, written by the model on the PC">
-          <img class="app-foto nx-tilt" src="/img/en/creazione.webp" srcset="/img/en/creazione-720.webp 720w, /img/en/creazione.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="Nexus has made a page for a pizzeria, with the preview in the panel on the right">
-          <img class="app-foto nx-tilt" src="/img/en/code.webp" srcset="/img/en/code-720.webp 720w, /img/en/code.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="The Code section: its actions in the chat, a question with two choices and the to-do list on the side">
+          <img class="app-foto" src="/img/en/benvenuto.webp" srcset="/img/en/benvenuto-720.webp 720w, /img/en/benvenuto.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" fetchpriority="high" alt="The Nexus window just opened: Local, Cloud and Code at the top left, the black hole and the greeting">
+          <img class="app-foto" src="/img/en/risposta.webp" srcset="/img/en/risposta-720.webp 720w, /img/en/risposta.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="An answer from Nexus: a three-day study plan, written by the model on the PC">
+          <img class="app-foto" src="/img/en/creazione.webp" srcset="/img/en/creazione-720.webp 720w, /img/en/creazione.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="Nexus has made a page for a pizzeria, with the preview in the panel on the right">
+          <img class="app-foto" src="/img/en/code.webp" srcset="/img/en/code-720.webp 720w, /img/en/code.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="The Code section: its actions in the chat, a question with two choices and the to-do list on the side">
       </div>
       <div class="app-passi" aria-live="polite">
           <div class="app-passo"><span class="etichetta">01 · It opens</span><h3>Ready in a moment.</h3><p>On first launch Nexus looks for model programs (Ollama, LM Studio, Jan): if they're missing it installs them, then suggests the models that suit your PC.</p></div>
@@ -181,7 +191,7 @@ a.nx-attivo{color:var(--iri-c);}
         <p>Code uses Claude Code by Anthropic, the program that writes code, with models from Ollama (even on your PC) or OpenRouter. If you don't have it, Nexus installs it with one button.</p>
       </div>
       <div class="celle" style="--colonne:3">
-        <article class="cella entra larga anima-code" data-anima>
+        <article class="cella entra larga anima-code nx-carta" data-anima>
           <div class="testa-cella"><span class="etichetta">How it works</span></div>
           <div class="mini mini-code" aria-hidden="true">
             <div class="mc-azioni"><span>Writing index.html</span><span>Writing game.js</span><span>Running: npx serve</span></div>
@@ -189,7 +199,7 @@ a.nx-attivo{color:var(--iri-c);}
             <ul class="mc-todo"><li>Create the page</li><li>Choose the colours</li><li>Add the score</li></ul>
           </div>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">The rules</span>
           <ul class="incluso">
             <li><span>It only works in the folder you choose. Without a folder it's a normal chat.</span></li>
@@ -209,7 +219,7 @@ a.nx-attivo{color:var(--iri-c);}
         <h2>What you <span class="serif">need to know.</span></h2>
       </div>
       <div class="celle" style="--colonne:3">
-        <article class="cella entra larga" data-anima>
+        <article class="cella entra larga nx-carta" data-anima>
           <span class="etichetta">Creations</span>
           <h3>Pages and documents, ready to use.</h3>
           <div class="mini mini-crea" aria-hidden="true">
@@ -217,37 +227,37 @@ a.nx-attivo{color:var(--iri-c);}
             <div class="mcr-pagina"><div class="mcr-testa">Gino's Pizzeria</div><i></i><i></i><i></i><i></i><div class="mcr-file">Word · PowerPoint</div></div>
           </div>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">Automatic</span>
           <h3>It picks the model.</h3>
           <p>It understands whether you're asking about a photo, code or something to think through, and uses the right model, preferring the one already running.</p>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">Models on your PC</span>
           <h3>Download, see, delete.</h3>
           <p>In Settings you see your downloaded models and their size. Add one by typing its name; if it's too big for your PC or your disk, Nexus tells you first.</p>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">Memory and notes</span>
           <h3>It remembers and learns.</h3>
           <p>Memory keeps what you want it to know about you, sorted into sections. In its notes Nexus writes down mistakes not to repeat.</p>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">Projects</span>
           <h3>Every project, its own chats.</h3>
           <p>They group chats in the sidebar. Give one a folder or a GitHub repository and Nexus works there, with your permission.</p>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">Connections</span>
           <h3>GitHub, Notion and more.</h3>
           <p>Sign in with one click and Nexus reads your repositories and pages. Before changing anything it asks you to confirm.</p>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">Internet</span>
           <h3>It searches and cites sources.</h3>
           <p>With the globe on it searches online, reads the pages and tells you where the information came from.</p>
         </article>
-        <article class="cella entra">
+        <article class="cella entra nx-carta">
           <span class="etichetta">Long chats</span>
           <h3>It doesn't lose the thread.</h3>
           <p>Even in very long chats the model rereads the beginning on its own when needed, small models on your PC included.</p>
@@ -284,9 +294,9 @@ a.nx-attivo{color:var(--iri-c);}
         <h2>Three steps.</h2>
       </div>
       <div class="celle" style="--colonne:3">
-        <article class="cella passo entra"><span class="numero">01</span><h3>Join the waitlist.</h3><p>You get an email with your invite code (it starts with NEXUS-) and the download link.</p></article>
-        <article class="cella passo entra"><span class="numero">02</span><h3>Install and pick a model.</h3><p>Nexus finds or installs Ollama, LM Studio or Jan and suggests the models your PC can handle.</p></article>
-        <article class="cella passo entra"><span class="numero">03</span><h3>Cloud and Code, if you like.</h3><p>Paste a cloud service key for the biggest models, and turn on Code to build programs and websites.</p></article>
+        <article class="cella passo entra nx-carta"><span class="numero">01</span><h3>Join the waitlist.</h3><p>You get an email with your invite code (it starts with NEXUS-) and the download link.</p></article>
+        <article class="cella passo entra nx-carta"><span class="numero">02</span><h3>Install and pick a model.</h3><p>Nexus finds or installs Ollama, LM Studio or Jan and suggests the models your PC can handle.</p></article>
+        <article class="cella passo entra nx-carta"><span class="numero">03</span><h3>Cloud and Code, if you like.</h3><p>Paste a cloud service key for the biggest models, and turn on Code to build programs and websites.</p></article>
       </div>
     </div>
   </section>
@@ -301,7 +311,7 @@ a.nx-attivo{color:var(--iri-c);}
         <div class="entra">
           <form class="waitlist-form" id="form-sezione" action="https://formspree.io/f/mjyyjkvr" method="POST">
           <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
-          <button type="submit" class="bottone pieno nx-magnetic">Join</button>
+          <button type="submit" class="bottone pieno nx-bottone">Join</button>
         </form>
         <div class="esito-waitlist" id="esito-sezione">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
         <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/privacy.html">Privacy</a>.</p>
@@ -371,95 +381,56 @@ a.nx-attivo{color:var(--iri-c);}
 <script>
 (function(){
   'use strict';
-  var ridotta = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bar = document.getElementById('nx-progress');
-  if (bar) window.addEventListener('scroll',function(){
-    var max = document.documentElement.scrollHeight - window.innerHeight || 1;
-    bar.style.transform = 'scaleX(' + Math.min(Math.max(window.scrollY / max, 0), 1) + ')';
-  },{passive:true});
 
+  // Testata solida e vellutata quando scendi
   var header = document.querySelector('.testata');
-  if (header) window.addEventListener('scroll',function(){
-    header.classList.toggle('nx-solid', window.scrollY > 70);
-  },{passive:true});
+  if (header) {
+    window.addEventListener('scroll', function(){
+      header.classList.toggle('nx-fisso', window.scrollY > 60);
+    }, {passive: true});
+  }
 
-  var sezioni = ['inizio','app','due-mondi','prova','code','funzioni','confronto','inizia','lista-attesa','domande'];
+  // Link di navigazione evidenziato in base alla sezione in vista
+  var ids = ['inizio','app','due-mondi','prova','code','funzioni','confronto','inizia','lista-attesa','domande'];
   var obs = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if (!e.target.id) return;
       var link = document.querySelector('.testata .voci a[href="#' + e.target.id + '"]');
       if (link) link.classList.toggle('nx-attivo', e.isIntersecting);
     });
-  },{threshold:0.3});
-  sezioni.forEach(function(id){ var el = document.getElementById(id); if (el) obs.observe(el); });
+  }, {threshold: 0.3});
+  ids.forEach(function(id){ var el = document.getElementById(id); if (el) obs.observe(el); });
 
-  if (!ridotta) {
-    document.querySelectorAll('.nx-magnetic').forEach(function(btn){
-      btn.addEventListener('mousemove',function(e){
-        var r = btn.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) * 0.4;
-        var y = (e.clientY - r.top - r.height / 2) * 0.4;
-        btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      });
-      btn.addEventListener('mouseleave',function(){ btn.style.transform = ''; });
-    });
-
-    document.querySelectorAll('.nx-tilt').forEach(function(img){
-      img.addEventListener('mousemove',function(e){
-        var r = img.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-        var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-        img.style.transform = 'rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 5) + 'deg) scale(1.025)';
-      });
-      img.addEventListener('mouseleave',function(){ img.style.transform = ''; });
-    });
-
-    var sotto = document.getElementById('nx-sotto');
-    if (sotto && !sessionStorage.getItem('nx-typo')) {
-      var txt = sotto.textContent;
-      sotto.innerHTML = '';
-      txt.split('').forEach(function(ch,i){
-        var s = document.createElement('span');
-        s.textContent = ch === ' ' ? '\u00a0' : ch;
-        s.style.opacity = '0';
-        s.style.transition = 'opacity 0.06s ease ' + (i * 22) + 'ms';
-        sotto.appendChild(s);
-      });
-      sessionStorage.setItem('nx-typo','1');
-      requestAnimationFrame(function(){
-        sotto.querySelectorAll('span').forEach(function(s){ s.style.opacity = '1'; });
-      });
-    }
-  }
-
+  // Contatore waitlist che conta da solo quando entra in vista
   var num = document.getElementById('numero-iscritti');
   if (num) {
     var conta = function(){
       var target = parseInt(num.textContent.replace(/\D/g,''),10) || 0;
       if (target > 0) {
-        var start = 0, dur = 1500, t0 = performance.now();
+        var start = 0, dur = 1400, t0 = performance.now();
         function frame(t){
-          var p = Math.min(1,(t - t0) / dur);
+          var p = Math.min(1, (t - t0) / dur);
           num.textContent = Math.floor(start + (target - start) * p);
           if (p < 1) requestAnimationFrame(frame); else num.textContent = target;
         }
         requestAnimationFrame(frame);
       }
     };
-    var mobs = new MutationObserver(conta);
-    mobs.observe(num,{characterData:true,childList:true,subtree:true});
     var cobs = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) { conta(); cobs.unobserve(e.target); } });
-    },{threshold:0.4});
+    }, {threshold: 0.4});
     cobs.observe(num.parentElement);
   }
 
+  // Feedback "Copiato!" sul tasto email
   var copia = document.getElementById('copia');
-  if (copia) copia.addEventListener('click',function(){
-    var orig = copia.textContent;
-    copia.textContent = 'Copiato!';
-    setTimeout(function(){ copia.textContent = orig; },1100);
-  });
+  if (copia) {
+    copia.addEventListener('click', function(){
+      var orig = copia.textContent;
+      copia.textContent = 'Copiato!';
+      setTimeout(function(){ copia.textContent = orig; }, 1000);
+    });
+  }
 })();
 </script>
 </body>
