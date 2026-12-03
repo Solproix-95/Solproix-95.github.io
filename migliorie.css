@@ -1,6 +1,28 @@
-/* Migliorie visive del sito di Nexus: piccole aggiunte al design system (ripple sui bottoni,
-   luce sulle card dei tre modi). È un miglioramento progressivo: caricato da migliorie.js,
-   se manca il sito resta identico a prima. Regole base in stile.css, principi in DESIGN.md. */
+/* Migliorie visive del sito di Nexus: aggiunte al design system ispirate alle tendenze
+   2026 (barra di avanzamento della lettura, tipografia cinetica, micro-interazioni).
+   Colori e font restano quelli di stile.css (principi in DESIGN.md). È un miglioramento
+   progressivo: caricato da migliorie.js, se manca il sito resta identico a prima. */
+
+/* ---------- barra di avanzamento della lettura (filetto iridescente in alto) ---------- */
+.avanzamento {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 999;
+  background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c));
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+/* nei browser nuovi il CSS da solo la lega allo scorrimento della pagina */
+@supports (animation-timeline: scroll()) {
+  .avanzamento { animation: avanza linear both; animation-timeline: scroll(root block); }
+  @keyframes avanza { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* ---------- titoli delle sezioni: le parole entrano una alla volta ---------- */
+.parola { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.parola-dentro { display: inline-block; transform: translateY(115%); }
+.titolo-vivo .parola-dentro {
+  animation: parolaSu 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes parolaSu { to { transform: translateY(0); } }
 
 /* ---------- bottoni: luce che segue il cursore + alone al passaggio ---------- */
 .bottone { position: relative; overflow: hidden; }
@@ -15,6 +37,19 @@
 .bottone.pieno:hover {
   box-shadow: 0 0 22px -4px color-mix(in srgb, var(--iri-b), transparent 45%), 0 10px 30px -12px var(--iri-b);
 }
+
+/* ---------- card delle funzioni: luce che segue il puntatore ---------- */
+.cella { position: relative; }
+.cella-luce {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--iri-b), transparent 86%), transparent 65%);
+  transition: opacity 0.45s ease;
+}
+.cella:hover .cella-luce { opacity: 1; }
+
+/* ---------- la demo si inclina leggermente verso il cursore ---------- */
+.demo { transition: transform 0.25s ease-out; }
 
 /* ---------- card dei tre modi: linea iridescente in alto + sollevamento ---------- */
 .modo { position: relative; transition: box-shadow 0.5s ease, transform 0.5s var(--morbido, ease); }
@@ -32,6 +67,8 @@
 
 /* chi preferisce meno movimento: solo i colori, niente movimenti */
 @media (prefers-reduced-motion: reduce) {
-  .modo, .modo::before, .bottone::after { transition: none; }
+  .modo, .modo::before, .bottone::after, .cella-luce, .demo { transition: none; }
   .modo:is(:hover, :focus-within) { transform: none; }
+  .parola-dentro { transform: none; animation: none; }
+  .avanzamento { animation: none; transform: scaleX(1); }
 }
