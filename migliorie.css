@@ -1,0 +1,37 @@
+/* Migliorie visive del sito di Nexus: piccole aggiunte al design system (ripple sui bottoni,
+   luce sulle card dei tre modi). È un miglioramento progressivo: caricato da migliorie.js,
+   se manca il sito resta identico a prima. Regole base in stile.css, principi in DESIGN.md. */
+
+/* ---------- bottoni: luce che segue il cursore + alone al passaggio ---------- */
+.bottone { position: relative; overflow: hidden; }
+.bottone::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--iri-b), transparent 55%), transparent 65%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.bottone:hover::after { opacity: 1; }
+.bottone:active::after { opacity: 0.9; transition: opacity 0.1s ease; }
+.bottone.pieno:hover {
+  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--iri-b), transparent 45%), 0 10px 30px -12px var(--iri-b);
+}
+
+/* ---------- card dei tre modi: linea iridescente in alto + sollevamento ---------- */
+.modo { position: relative; transition: box-shadow 0.5s ease, transform 0.5s var(--morbido, ease); }
+.modo::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--morbido, ease);
+}
+.modo:is(:hover, :focus-within) {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px -32px color-mix(in srgb, var(--iri-b), transparent 25%),
+    0 0 0 1px color-mix(in srgb, var(--iri-b), transparent 70%);
+}
+.modo:is(:hover, :focus-within)::before { transform: scaleX(1); }
+
+/* chi preferisce meno movimento: solo i colori, niente movimenti */
+@media (prefers-reduced-motion: reduce) {
+  .modo, .modo::before, .bottone::after { transition: none; }
+  .modo:is(:hover, :focus-within) { transform: none; }
+}
