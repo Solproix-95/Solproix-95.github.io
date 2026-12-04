@@ -48,7 +48,7 @@
   <div class="gabbia">
     <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
     <nav class="voci" aria-label="Sezioni">
-      <a href="#prova">Provalo</a><a href="#app">Come funziona</a><a href="#code">Code</a><a href="#funzioni">Funzioni</a><a href="#confronto">Confronto</a><a href="#lista-attesa">Lista d'attesa</a><a href="#domande">Domande</a>
+      <a href="#app">Come funziona</a><a href="#funzioni">Funzioni</a><a href="#domande">Domande</a>
     </nav>
     <a class="lingua" href="/" hreflang="en" lang="en" title="Versione inglese">IT</a>
     <button class="tema" id="tema" type="button" aria-label="Cambia tema">
@@ -75,7 +75,6 @@
         <p class="consenso">Iscrivendoti ricevi email su Nexus: l'invito alla beta e le novità. Niente spam, ti cancelli quando vuoi con un clic. <a href="/it/privacy.html">Privacy</a>.</p>
       </div>
     </div>
-    <span class="scendi" aria-hidden="true">Scorri</span>
   </section>
 
   <section class="app-scena" id="app" data-scena="app">
@@ -104,89 +103,28 @@
       <div class="modi-intro">
         <span class="etichetta">Tre modi, un'app</span>
         <h2 class="titolo-grande">Locale, cloud <span class="serif">e Code.</span></h2>
-        <p>Tre tasti in cima alla barra. Memoria e appunti sono gli stessi dappertutto.</p>
       </div>
         <article class="modo modo-locale">
           <span class="modo-numero">01</span>
           <span class="etichetta">Locale</span>
           <h3>Niente esce dal computer.</h3>
-          <p>I modelli girano sul tuo computer: niente esce, anche senza internet. Scarichi un modello scrivendone il nome; Nexus ti avvisa se è troppo grande per il tuo PC e ti mostra quanto spazio occupa.</p>
+          <p>I modelli girano sul computer, anche offline. Li scarichi scrivendo il nome; Nexus avvisa se sono troppo grandi per il tuo PC.</p>
           <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
         </article>
         <article class="modo modo-cloud">
           <span class="modo-numero">02</span>
           <span class="etichetta">Cloud</span>
           <h3>Modelli enormi, quando servono.</h3>
-          <p>Incolli la chiave di un servizio (NVIDIA, Groq e Gemini hanno un piano base). Se uno raggiunge il limite Nexus passa al prossimo; se non risponde nessuno, risponde il PC e c'è scritto.</p>
+          <p>Incolli la chiave di un servizio. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno, risponde il PC.</p>
           <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li></ul>
         </article>
         <article class="modo modo-code">
           <span class="modo-numero">03</span>
           <span class="etichetta">Code</span>
-          <h3>Costruisce con te.</h3>
-          <p>Gli chiedi un programma, un sito o un gioco e lui crea i file nella cartella che scegli tu. Se ha un dubbio ti chiede, e tu decidi cosa passa.</p>
+          <h3>Scrive programmi e siti.</h3>
+          <p>Descrivi un programma, un sito o un gioco: crea i file nella cartella che scegli, salva una copia prima di ogni modifica e chiede prima di ciò che non si annulla.</p>
           <ul class="elenco"><li>Claude Code</li><li>Ollama</li><li>OpenRouter</li></ul>
         </article>
-    </div>
-  </section>
-
-  <section class="sezione" id="prova">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Provalo qui</span>
-        <h2>Scrivi qualcosa <span class="serif">a Nexus.</span></h2>
-        <p>Una piccola demo nel browser: la finestra è quella dell'app, le risposte sono preparate da noi. Prova a passare da Locale a Cloud e a Code.</p>
-      </div>
-      <div class="demo entra" data-vista="locale">
-        <div class="demo-barra">
-          <div class="demo-logo">Nexus <span class="demo-beta">BETA</span></div>
-          <div class="demo-linguette" role="tablist" aria-label="Sezioni di Nexus">
-            <button type="button" role="tab" data-sezione="locale" aria-selected="true">Locale</button>
-            <button type="button" role="tab" data-sezione="cloud" aria-selected="false">Cloud</button>
-            <button type="button" role="tab" data-sezione="code" aria-selected="false">&lt;/&gt; Code</button>
-          </div>
-          <div class="demo-voce">＋ Nuova chat</div>
-          <div class="demo-voce">▭ Nuovo progetto</div>
-          <div class="demo-stato-riga"><i></i><span class="demo-stato"></span></div>
-        </div>
-        <div class="demo-chat">
-          <div class="demo-conv" aria-live="polite"></div>
-          <div class="demo-proposte"></div>
-          <form class="demo-casella">
-            <textarea rows="1" placeholder="Scrivi un messaggio…" aria-label="Messaggio per la demo di Nexus"></textarea>
-            <div class="demo-sotto"><span>✦ <span class="demo-modello"></span></span><span class="demo-nota">Demo: risposte preparate</span><button type="submit" aria-label="Invia">↑</button></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione" id="code">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Code</span>
-        <h2>Programmi e siti, <span class="serif">detti a parole.</span></h2>
-        <p>Code usa Claude Code di Anthropic, il programma che scrive codice, con i modelli di Ollama (anche sul tuo PC) o di OpenRouter. Se non ce l'hai, Nexus lo installa con un tasto.</p>
-      </div>
-      <div class="celle" style="--colonne:3">
-        <article class="cella entra larga anima-code" data-anima>
-          <div class="testa-cella"><span class="etichetta">Come lavora</span></div>
-          <div class="mini mini-code" aria-hidden="true">
-            <div class="mc-azioni"><span>Scrivo index.html</span><span>Scrivo gioco.js</span><span>Eseguo: npx serve</span></div>
-            <div class="mc-domanda"><strong>Che stile vuoi per il gioco?</strong><span class="mc-scelta">Retrò</span><span class="mc-scelta">Moderno</span></div>
-            <ul class="mc-todo"><li>Creare la pagina</li><li>Scegliere i colori</li><li>Aggiungere il punteggio</li></ul>
-          </div>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Le regole</span>
-          <ul class="incluso">
-            <li><span>Lavora solo nella cartella che scegli. Senza cartella è una chat normale.</span></li>
-            <li><span><strong>Auto</strong>: fa da solo e chiede solo prima di ciò che non si annulla. <strong>Accetta modifiche</strong>: cambia i file, ma ogni comando chiede.</span></li>
-            <li><span>Salva una copia prima di ogni modifica. Mai comandi da amministratore.</span></li>
-            <li><span>Legge i file e i repository di GitHub che alleghi.</span></li>
-          </ul>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -196,51 +134,14 @@
         <span class="etichetta">Cosa sa fare</span>
         <h2>Le cose <span class="serif">da sapere.</span></h2>
       </div>
-      <div class="celle" style="--colonne:3">
-        <article class="cella entra larga" data-anima>
-          <span class="etichetta">Creazioni</span>
-          <h3>Pagine e documenti, già pronti.</h3>
-          <div class="mini mini-crea" aria-hidden="true">
-            <div class="mcr-chat"><span class="mcr-tu">Fammi la pagina della pizzeria</span><span class="mcr-scheda"><b>&lt;/&gt;</b> index.html<small>Pagina web · Apri</small></span></div>
-            <div class="mcr-pagina"><div class="mcr-testa">Pizzeria Da Gino</div><i></i><i></i><i></i><i></i><div class="mcr-file">Word · PowerPoint</div></div>
-          </div>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Automatico</span>
-          <h3>Sceglie lui il modello.</h3>
-          <p>Capisce se chiedi di una foto, di codice o di qualcosa da ragionare e usa il modello adatto, preferendo quello già acceso.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Modelli sul PC</span>
-          <h3>Scarichi, vedi, elimini.</h3>
-          <p>In Impostazioni vedi i modelli scaricati e quanto pesano. Ne aggiungi uno scrivendo il nome; se è troppo grande per il PC o per il disco, Nexus te lo dice prima.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Memoria e appunti</span>
-          <h3>Ricorda e impara.</h3>
-          <p>La memoria tiene ciò che vuoi che sappia di te, divisa in sezioni. Negli appunti Nexus si segna gli errori da non ripetere.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Progetti</span>
-          <h3>Ogni progetto, le sue chat.</h3>
-          <p>Raggruppano le chat nella barra a sinistra. Se gli dai una cartella o un repository di GitHub, Nexus lavora lì, con il tuo permesso.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Collegamenti</span>
-          <h3>GitHub, Notion e altri.</h3>
-          <p>Accedi con un clic e Nexus legge i tuoi repository e le tue pagine. Prima di cambiare qualcosa te lo fa confermare.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Internet</span>
-          <h3>Cerca e cita le fonti.</h3>
-          <p>Con il globo acceso cerca online, legge le pagine e ti dice da dove ha preso le informazioni.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Chat lunghe</span>
-          <h3>Non perde il filo.</h3>
-          <p>Anche nelle chat lunghissime il modello rilegge da solo l'inizio quando serve, pure quelli piccoli sul PC.</p>
-        </article>
-      </div>
+      <dl class="lista-funzioni entra">
+          <div><dt>Sceglie il modello</dt><dd>In Automatico usa il modello adatto alla domanda (foto, codice, ragionamento), preferendo quello già acceso.</dd></div>
+          <div><dt>Gestisce i modelli sul PC</dt><dd>Vedi quelli scaricati e quanto pesano, li elimini, ne aggiungi uno scrivendo il nome.</dd></div>
+          <div><dt>Ricorda e impara</dt><dd>La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.</dd></div>
+          <div><dt>Progetti</dt><dd>Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.</dd></div>
+          <div><dt>Internet e collegamenti</dt><dd>Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.</dd></div>
+          <div><dt>Chat lunghe</dt><dd>Il modello rilegge da solo l'inizio della chat quando serve, anche quelli piccoli.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -265,20 +166,6 @@
     </div>
   </section>
 
-  <section class="sezione" id="inizia">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Come si comincia</span>
-        <h2>Tre passi.</h2>
-      </div>
-      <div class="celle" style="--colonne:3">
-        <article class="cella passo entra"><span class="numero">01</span><h3>Iscriviti alla lista.</h3><p>Ti arriva un'email con il codice d'invito (inizia con NEXUS-) e il link per scaricare Nexus.</p></article>
-        <article class="cella passo entra"><span class="numero">02</span><h3>Installa e scegli un modello.</h3><p>Nexus trova o installa Ollama, LM Studio o Jan e ti propone i modelli che il tuo PC regge.</p></article>
-        <article class="cella passo entra"><span class="numero">03</span><h3>Se vuoi, cloud e Code.</h3><p>Incolla la chiave di un servizio cloud per i modelli più grandi, e accendi Code per creare programmi e siti.</p></article>
-      </div>
-    </div>
-  </section>
-
   <section class="sezione" id="lista-attesa">
     <div class="gabbia">
       <div class="testa-sezione entra">
@@ -297,7 +184,7 @@
         <div class="entra">
           <span class="etichetta">A che punto siamo</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">Adesso</span><strong>Beta privata · versione 0.9</strong><p>Per Windows, Mac (Intel e Apple) e Linux, su invito. Gli aggiornamenti arrivano da soli.</p></li>
+            <li class="ora"><span class="quando">Adesso</span><strong>Beta privata · versione 0.9</strong><p>Per Windows, Mac (Intel e Apple) e Linux. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.</p></li>
             <li><span class="quando">Poi</span><strong>Versione 1.0</strong><p>Un acquisto singolo di pochi euro, senza abbonamento.</p></li>
           </ol>
         </div>
@@ -354,7 +241,6 @@
 <script src="/lib/ScrollTrigger.min.js" defer></script>
 <script src="/lib/lenis.min.js" defer></script>
 <script src="/nexus.js" defer></script>
-<script src="/effetti.js" defer></script>
 <script src="/movimento.js" defer></script>
 </body>
 </html>

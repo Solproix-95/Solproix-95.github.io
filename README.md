@@ -4,12 +4,12 @@ Your personal local and cloud IA gestor
 Il sito di Nexus, in italiano e in inglese.
 
 - **Le pagine principali si generano**: `python3 sorgente/costruisci.py` scrive `index.html` (inglese, la principale) e `it/index.html` (italiano)
-  (tutti i testi nel generatore; solo la demo e il contatore in `sorgente/sezioni/`). Non modificarle a mano.
+  (tutti i testi nel generatore; solo il contatore in `sorgente/sezioni/`). Non modificarle a mano.
 - **Design system**: `DESIGN.md` (token, componenti, movimento) e la pagina `/design/` che li mostra dal vivo.
-- `stile.css`: token → componenti → sezioni. `nexus.js` (modulo, tema, disco), `effetti.js` (demo, mini-animazioni,
-  versione), `movimento.js` (le poche animazioni legate allo scorrimento).
+- `stile.css`: token → componenti → sezioni. `nexus.js` (modulo, tema, disco, versione), `movimento.js` (le poche animazioni legate allo scorrimento).
 - `lib/`: GSAP 3.13 con ScrollTrigger (licenza gratuita di GreenSock) e Lenis (MIT), copiati qui:
   nessuna richiesta a siti esterni.
+- `migliorie.js` e `migliorie.css`: effetti in più, oggi non collegati a nessuna pagina.
 - `privacy.html` (inglese), `it/privacy.html`, `404.html` (bilingue). `en/` rimanda alle pagine nuove (vecchi link).
 - `font/`, `img/` e `img/en/` (schermate dell'app vera), `video/` (il video di presentazione, oggi non in pagina, con il sorgente in `video/sorgente/`).
 - `CONTATORE.md` — come accendere il contatore degli iscritti con Firebase.

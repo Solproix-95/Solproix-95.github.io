@@ -42,9 +42,8 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 | `.celle` + `.cella` (`.larga`) | la griglia a riquadri (`--colonne: 2` o `3`); `.larga` occupa due colonne |
 | `.elenco li` | pillole con i nomi (servizi, modelli); `.altro` tratteggiata |
 | `.incluso li` | elenco con il "+" arancio |
+| `.lista-funzioni` | elenco titolo + riga, in due colonne (la sezione "Cosa sa fare") |
 | `.si` `.no` `.forse` | segni della tabella di confronto |
-| `.mini` | riquadro di una mini-animazione: gira solo quando si vede (`data-anima` → `.gira`) |
-| `.demo` | la finestra finta di Nexus di "Provalo qui" |
 | `.waitlist-form` + `.esito-waitlist` + `.consenso` | il modulo della lista d'attesa |
 | `.lingua`, `.tema` | tasti IT/EN e chiaro/scuro |
 
@@ -58,5 +57,5 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 
 ## Pagine e generatore
 `index.html` (inglese) e `it/index.html` (italiano) si generano con `python3 sorgente/costruisci.py`: struttura e testi brevi stanno lì
-(`T("italiano", "english")`); solo la demo e il contatore stanno in `sorgente/sezioni/nome.it.html` e `nome.en.html`.
+(`T("italiano", "english")`); solo il contatore sta in `sorgente/sezioni/nome.it.html` e `nome.en.html`.
 Non si modificano a mano le due pagine generate.

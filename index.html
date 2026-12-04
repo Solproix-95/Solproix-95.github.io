@@ -48,7 +48,7 @@
   <div class="gabbia">
     <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
     <nav class="voci" aria-label="Sections">
-      <a href="#prova">Try it</a><a href="#app">How it works</a><a href="#code">Code</a><a href="#funzioni">Features</a><a href="#confronto">Compare</a><a href="#lista-attesa">Waitlist</a><a href="#domande">FAQ</a>
+      <a href="#app">How it works</a><a href="#funzioni">Features</a><a href="#domande">FAQ</a>
     </nav>
     <a class="lingua" href="/it/" hreflang="it" lang="it" title="Versione italiana">EN</a>
     <button class="tema" id="tema" type="button" aria-label="Change theme">
@@ -75,7 +75,6 @@
         <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/privacy.html">Privacy</a>.</p>
       </div>
     </div>
-    <span class="scendi" aria-hidden="true">Scroll</span>
   </section>
 
   <section class="app-scena" id="app" data-scena="app">
@@ -104,89 +103,28 @@
       <div class="modi-intro">
         <span class="etichetta">Three ways, one app</span>
         <h2 class="titolo-grande">Local, cloud <span class="serif">and Code.</span></h2>
-        <p>Three buttons at the top of the sidebar. Memory and notes are the same everywhere.</p>
       </div>
         <article class="modo modo-locale">
           <span class="modo-numero">01</span>
           <span class="etichetta">Local</span>
           <h3>Nothing leaves your computer.</h3>
-          <p>Models run on your computer: nothing leaves it, even offline. Download a model by typing its name; Nexus warns you if it's too big for your PC and shows how much space it takes.</p>
+          <p>Models run on your computer, even offline. Download one by typing its name; Nexus warns you if it's too big for your PC.</p>
           <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
         </article>
         <article class="modo modo-cloud">
           <span class="modo-numero">02</span>
           <span class="etichetta">Cloud</span>
           <h3>Huge models, when you need them.</h3>
-          <p>Paste a service's key (NVIDIA, Groq and Gemini have a basic plan). If one hits its limit Nexus moves to the next; if none answers, your PC does, and it tells you.</p>
+          <p>Paste a service's key. If one hits its limit Nexus moves to the next; if none answers, your PC does.</p>
           <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li></ul>
         </article>
         <article class="modo modo-code">
           <span class="modo-numero">03</span>
           <span class="etichetta">Code</span>
-          <h3>It builds with you.</h3>
-          <p>Ask for a program, a website or a game and it creates the files in the folder you choose. When in doubt it asks you, and you decide what goes through.</p>
+          <h3>It writes programs and websites.</h3>
+          <p>Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit and asks before anything that can't be undone.</p>
           <ul class="elenco"><li>Claude Code</li><li>Ollama</li><li>OpenRouter</li></ul>
         </article>
-    </div>
-  </section>
-
-  <section class="sezione" id="prova">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Try it here</span>
-        <h2>Say something <span class="serif">to Nexus.</span></h2>
-        <p>A little demo in your browser: the window is the app's, the answers are ready-made by us. Try switching between Local, Cloud and Code.</p>
-      </div>
-      <div class="demo entra" data-vista="locale">
-        <div class="demo-barra">
-          <div class="demo-logo">Nexus <span class="demo-beta">BETA</span></div>
-          <div class="demo-linguette" role="tablist" aria-label="Nexus sections">
-            <button type="button" role="tab" data-sezione="locale" aria-selected="true">Local</button>
-            <button type="button" role="tab" data-sezione="cloud" aria-selected="false">Cloud</button>
-            <button type="button" role="tab" data-sezione="code" aria-selected="false">&lt;/&gt; Code</button>
-          </div>
-          <div class="demo-voce">＋ New chat</div>
-          <div class="demo-voce">▭ New project</div>
-          <div class="demo-stato-riga"><i></i><span class="demo-stato"></span></div>
-        </div>
-        <div class="demo-chat">
-          <div class="demo-conv" aria-live="polite"></div>
-          <div class="demo-proposte"></div>
-          <form class="demo-casella">
-            <textarea rows="1" placeholder="Write a message…" aria-label="Message for the Nexus demo"></textarea>
-            <div class="demo-sotto"><span>✦ <span class="demo-modello"></span></span><span class="demo-nota">Demo: ready-made answers</span><button type="submit" aria-label="Send">↑</button></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione" id="code">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Code</span>
-        <h2>Programs and websites, <span class="serif">just say it.</span></h2>
-        <p>Code uses Claude Code by Anthropic, the program that writes code, with models from Ollama (even on your PC) or OpenRouter. If you don't have it, Nexus installs it with one button.</p>
-      </div>
-      <div class="celle" style="--colonne:3">
-        <article class="cella entra larga anima-code" data-anima>
-          <div class="testa-cella"><span class="etichetta">How it works</span></div>
-          <div class="mini mini-code" aria-hidden="true">
-            <div class="mc-azioni"><span>Writing index.html</span><span>Writing game.js</span><span>Running: npx serve</span></div>
-            <div class="mc-domanda"><strong>What style do you want for the game?</strong><span class="mc-scelta">Retro</span><span class="mc-scelta">Modern</span></div>
-            <ul class="mc-todo"><li>Create the page</li><li>Choose the colours</li><li>Add the score</li></ul>
-          </div>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">The rules</span>
-          <ul class="incluso">
-            <li><span>It only works in the folder you choose. Without a folder it's a normal chat.</span></li>
-            <li><span><strong>Auto</strong>: works on its own and only asks before things that can't be undone. <strong>Accept edits</strong>: changes files, but every command asks.</span></li>
-            <li><span>It saves a copy before every edit. Never admin commands.</span></li>
-            <li><span>It reads the files and GitHub repositories you attach.</span></li>
-          </ul>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -196,51 +134,14 @@
         <span class="etichetta">What it can do</span>
         <h2>What you <span class="serif">need to know.</span></h2>
       </div>
-      <div class="celle" style="--colonne:3">
-        <article class="cella entra larga" data-anima>
-          <span class="etichetta">Creations</span>
-          <h3>Pages and documents, ready to use.</h3>
-          <div class="mini mini-crea" aria-hidden="true">
-            <div class="mcr-chat"><span class="mcr-tu">Make the pizzeria's page</span><span class="mcr-scheda"><b>&lt;/&gt;</b> index.html<small>Web page · Open</small></span></div>
-            <div class="mcr-pagina"><div class="mcr-testa">Gino's Pizzeria</div><i></i><i></i><i></i><i></i><div class="mcr-file">Word · PowerPoint</div></div>
-          </div>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Automatic</span>
-          <h3>It picks the model.</h3>
-          <p>It understands whether you're asking about a photo, code or something to think through, and uses the right model, preferring the one already running.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Models on your PC</span>
-          <h3>Download, see, delete.</h3>
-          <p>In Settings you see your downloaded models and their size. Add one by typing its name; if it's too big for your PC or your disk, Nexus tells you first.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Memory and notes</span>
-          <h3>It remembers and learns.</h3>
-          <p>Memory keeps what you want it to know about you, sorted into sections. In its notes Nexus writes down mistakes not to repeat.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Projects</span>
-          <h3>Every project, its own chats.</h3>
-          <p>They group chats in the sidebar. Give one a folder or a GitHub repository and Nexus works there, with your permission.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Connections</span>
-          <h3>GitHub, Notion and more.</h3>
-          <p>Sign in with one click and Nexus reads your repositories and pages. Before changing anything it asks you to confirm.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Internet</span>
-          <h3>It searches and cites sources.</h3>
-          <p>With the globe on it searches online, reads the pages and tells you where the information came from.</p>
-        </article>
-        <article class="cella entra">
-          <span class="etichetta">Long chats</span>
-          <h3>It doesn't lose the thread.</h3>
-          <p>Even in very long chats the model rereads the beginning on its own when needed, small models on your PC included.</p>
-        </article>
-      </div>
+      <dl class="lista-funzioni entra">
+          <div><dt>It picks the model</dt><dd>In Automatic it uses the right model for the question (photo, code, reasoning), preferring the one already running.</dd></div>
+          <div><dt>It manages models on your PC</dt><dd>See your downloaded models and their size, delete them, add one by typing its name.</dd></div>
+          <div><dt>It remembers and learns</dt><dd>Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.</dd></div>
+          <div><dt>Projects</dt><dd>They group chats; with a folder or a GitHub repository, Nexus works there with your permission.</dd></div>
+          <div><dt>Web and connections</dt><dd>It searches the web citing sources, and reads GitHub and Notion once you sign in.</dd></div>
+          <div><dt>Long chats</dt><dd>The model rereads the start of the chat on its own when needed, small ones too.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -265,20 +166,6 @@
     </div>
   </section>
 
-  <section class="sezione" id="inizia">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Getting started</span>
-        <h2>Three steps.</h2>
-      </div>
-      <div class="celle" style="--colonne:3">
-        <article class="cella passo entra"><span class="numero">01</span><h3>Join the waitlist.</h3><p>You get an email with your invite code (it starts with NEXUS-) and the download link.</p></article>
-        <article class="cella passo entra"><span class="numero">02</span><h3>Install and pick a model.</h3><p>Nexus finds or installs Ollama, LM Studio or Jan and suggests the models your PC can handle.</p></article>
-        <article class="cella passo entra"><span class="numero">03</span><h3>Cloud and Code, if you like.</h3><p>Paste a cloud service key for the biggest models, and turn on Code to build programs and websites.</p></article>
-      </div>
-    </div>
-  </section>
-
   <section class="sezione" id="lista-attesa">
     <div class="gabbia">
       <div class="testa-sezione entra">
@@ -297,7 +184,7 @@
         <div class="entra">
           <span class="etichetta">Where we are</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">Now</span><strong>Private beta · version 0.9</strong><p>For Windows, Mac (Intel and Apple) and Linux, by invitation. Updates install themselves.</p></li>
+            <li class="ora"><span class="quando">Now</span><strong>Private beta · version 0.9</strong><p>For Windows, Mac (Intel and Apple) and Linux. You get an email with your invite code and the download link; updates install themselves.</p></li>
             <li><span class="quando">Then</span><strong>Version 1.0</strong><p>A one-time purchase of a few euros, no subscription.</p></li>
           </ol>
         </div>
@@ -354,7 +241,6 @@
 <script src="/lib/ScrollTrigger.min.js" defer></script>
 <script src="/lib/lenis.min.js" defer></script>
 <script src="/nexus.js" defer></script>
-<script src="/effetti.js" defer></script>
 <script src="/movimento.js" defer></script>
 </body>
 </html>

@@ -313,4 +313,15 @@
       anim.onfinish = () => { if (!apri) { d.open = false; delete d.dataset.chiudendo; } d.style.overflow = ""; anim = null; };
     });
   });
+
+  // Versione dell'app: letta dall'ultima release su GitHub (con quella scritta nella pagina come riserva)
+  const versione = document.getElementById("versione");
+  if (versione) {
+    const metti = (v) => { if (/^\d+\.\d+(\.\d+)?$/.test(v)) versione.textContent = v; };
+    let salvata = null; try { salvata = sessionStorage.getItem("nexus-versione"); } catch {}
+    if (salvata) metti(salvata);
+    else fetch("https://api.github.com/repos/sasvi31-1-1/nexus-ai/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : null)).then((d) => { const v = String(d?.tag_name ?? "").replace(/^[^\d]*/, ""); metti(v); try { sessionStorage.setItem("nexus-versione", v); } catch {} })
+      .catch(() => {});
+  }
 })();
