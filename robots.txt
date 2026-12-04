@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /video/sorgente/
+Disallow: /anteprima/
 
 Sitemap: https://solproix-95.github.io/sitemap.xml

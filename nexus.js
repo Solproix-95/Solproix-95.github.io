@@ -207,6 +207,7 @@
   });
 
   const tela = document.getElementById("disco");
+  if (tela) {
   const ctx = tela.getContext("2d");
   let caso = 11;
   const r = () => ((caso = (caso * 16807) % 2147483647) / 2147483647);
@@ -260,6 +261,8 @@
     if (!piano) avvia();
   }
   if (piano) requestAnimationFrame(disegna); else avvia();
+
+  }
 
   if (!piano && "IntersectionObserver" in window) {
     const sotto = [...document.querySelectorAll(".entra")].filter((el) => el.getBoundingClientRect().top > innerHeight);
