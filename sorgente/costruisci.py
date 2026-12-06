@@ -22,6 +22,21 @@ def pagina(lang: str) -> str:
     img = "/img/en/" if EN else "/img/"
     sez = lambda nome: (RADICE / "sorgente" / "sezioni" / f"{nome}.{lang}.html").read_text()
 
+    # dati strutturati per Google: dicono che "Nexus IA" / "Nexus AI" e' questa app (e non un altro Nexus)
+    import json
+    dati_strutturati = json.dumps([
+        {"@context": "https://schema.org", "@type": "SoftwareApplication",
+         "name": "Nexus", "alternateName": ["Nexus IA", "Nexus AI"],
+         "url": SITO + T("/it/", "/"), "inLanguage": lang,
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Linux",
+         "softwareVersion": VERSIONE,
+         "description": T("App per usare l'intelligenza artificiale sul proprio computer, anche senza internet, con i modelli nel cloud quando serve e Code per creare programmi e siti.",
+                          "App to use AI on your own computer, even without internet, with cloud models when needed and Code to build programs and websites."),
+         "image": SITO + img + "anteprima.jpg",
+         "author": {"@type": "Organization", "name": "Nexus", "email": "team.nexus.ia@gmail.com"}},
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "Nexus IA", "alternateName": ["Nexus AI", "Nexus"],
+         "url": SITO + "/"},
+    ], ensure_ascii=False).replace("</", "<\\/")
     testa = f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -45,6 +60,7 @@ def pagina(lang: str) -> str:
 <meta property="og:locale:alternate" content="{T("en_GB", "it_IT")}">
 <meta property="og:site_name" content="Nexus">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{dati_strutturati}</script>
 <link rel="icon" href="/img/logo.png">
 <link rel="apple-touch-icon" href="/img/logo.png">
 <meta name="theme-color" content="#07070a" media="(prefers-color-scheme: dark)">
