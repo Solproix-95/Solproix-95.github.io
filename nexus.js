@@ -212,7 +212,7 @@
   let caso = 11;
   const r = () => ((caso = (caso * 16807) % 2147483647) / 2147483647);
   const particelle = Array.from({ length: innerWidth < 700 ? 300 : 520 }, () => ({ a: r() * Math.PI * 2, d: 0.2 + r() ** 0.7 * 0.8, v: 0.18 + r() * 0.5,
-    g: 0.5 + r() * 1.7, l: 0.3 + r() * 0.7, t: r() }));
+    g: 0.5 + r() * 1.7, l: 0.3 + r() * 0.7, t: r(), x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0 }));
   let mx = 0, my = 0, tx = 0, ty = 0;
   // il puntatore: sposta un po' tutto il disco e allontana le particelle vicine
   let px = -9999, py = -9999;
@@ -221,6 +221,32 @@
   // "risucchio" (0 → 1) lo scrive movimento.js mentre scorri la prima schermata: il disco gira piu' veloce,
   // si gira verso di te, le particelle cadono dentro e il cerchio cresce fino a coprire lo schermo
   let giro = 0, prima = 0;
+
+  // giocare col disco (solo nella prima schermata, non sul modulo e sui link):
+  // - clic veloce: un'onda d'urto spara via le palline dal punto del clic, poi tornano al loro posto;
+  // - tieni premuto: il buco nero le aspira e si gonfia; lasci, ed esplodono fuori;
+  // - scrivendo l'email il disco accelera; quando premi il tasto fa un lampo e le risucchia (ti "prende" nella lista)
+  let presa = 0, tenendo = false, giu = 0, gx = 0, gy = 0, mosso = 0, carica = 0, lampo = 0;
+  const onde = [];
+  const apertura = tela.closest(".apertura");
+  const interattivo = (el) => el.closest("input, button, a, form, label");
+  apertura?.addEventListener("pointerdown", (e) => {
+    if (piano || e.button > 0 || interattivo(e.target)) return;
+    const b = tela.getBoundingClientRect();
+    tenendo = true; giu = performance.now(); gx = e.clientX - b.left; gy = e.clientY - b.top; mosso = 0;
+  });
+  addEventListener("pointermove", (e) => { if (tenendo) mosso += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0); });
+  const lascia = () => {
+    if (!tenendo) return;
+    tenendo = false;
+    if (performance.now() - giu < 260 && mosso < 12) onde.push({ x: gx, y: gy, f: 42, centro: false });
+    else if (presa > 0.15) onde.push({ f: 10 + 26 * presa, centro: true });
+  };
+  addEventListener("pointerup", lascia);
+  addEventListener("pointercancel", () => { tenendo = false; });
+  addEventListener("scroll", () => { if (tenendo && performance.now() - giu < 300) tenendo = false; }, { passive: true });
+  document.querySelectorAll(".apertura .campo-email").forEach((c) => c.addEventListener("input", () => { carica = Math.min(1, carica + 0.18); }));
+  document.querySelectorAll(".apertura form").forEach((f) => f.addEventListener("submit", () => { lampo = 1; }));
   const inizio = performance.now();
   // i colori si rileggono solo durante un cambio di tema (anche quello sfumato), non a ogni fotogramma
   let palette = [], fondo = "", rileggiFino = 0;
@@ -244,30 +270,47 @@
     if (adesso < rileggiFino) aggiornaPalette();
     const t = piano ? 4 : Math.max(0, (adesso - inizio) / 1000);
     const s = piano ? 0 : Math.min(1, Math.max(0, window.__risucchio || 0)), s3 = s * s * s;
-    giro += Math.min(0.05, Math.max(0, t - prima)) * (1 + 9 * s * s); prima = t;
+    const tenuto = tenendo && adesso - giu > 160;
+    presa += ((tenuto ? 1 : 0) - presa) * (tenuto ? 0.035 : 0.2);
+    carica *= 0.985; lampo *= 0.965;
+    const aspira = Math.max(presa, lampo * 0.9);
+    giro += Math.min(0.05, Math.max(0, t - prima)) * (1 + 9 * s * s + 6 * aspira + 4 * carica); prima = t;
     mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
     const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
     const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
     const vicino = 130;
     const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
     ctx.globalCompositeOperation = scuro ? "lighter" : "source-over";
+    // le onde d'urto: una spinta alle palline, piu' forte vicino al punto di partenza
+    for (const o of onde.splice(0)) {
+      const ox = o.centro ? cx : o.x, oy = o.centro ? cy : o.y, raggioOnda = o.centro ? 9999 : 520;
+      for (const p of particelle) {
+        const dx = p.x - ox, dy = p.y - oy, dist = Math.hypot(dx, dy) || 1;
+        if (dist > raggioOnda) continue;
+        const f = o.centro ? o.f * (0.6 + p.t * 0.8) : o.f * (1 - dist / raggioOnda) ** 1.4;
+        p.vx += (dx / dist) * f; p.vy += (dy / dist) * f;
+      }
+    }
     for (const p of particelle) {
       const ang = p.a + (piano ? t : giro) * p.v * (1.25 - p.d) * 0.9 + (1 - arrivo) * 3;
-      const d = p.d * stringi * (1 - 0.7 * s);
+      const d = p.d * stringi * (1 - 0.7 * s) * (1 - 0.7 * aspira);
       let x = cx + Math.cos(ang) * rx * d, y = cy + Math.sin(ang) * ry * d;
       const dx = x - px, dy = y - py, q = dx * dx + dy * dy;
       if (q < vicino * vicino && q > 0.01) { const dist = Math.sqrt(q), f = (1 - dist / vicino) ** 2 * 46; x += (dx / dist) * f; y += (dy / dist) * f; }
+      // la molla che riporta ogni pallina sul disco dopo una spinta
+      p.vx = (p.vx - p.ox * 0.035) * 0.9; p.vy = (p.vy - p.oy * 0.035) * 0.9; p.ox += p.vx; p.oy += p.vy;
+      x += p.ox; y += p.oy; p.x = x; p.y = y;
       const dietro = Math.sin(ang) < 0;
       ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * (0.35 + p.l * 0.65) * (dietro ? 0.5 : 1) * (1.35 - p.d * 0.7)));
       ctx.fillStyle = p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
       ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.9 : 1.25), 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
-    const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro) * arrivo + s3 * Math.hypot(w, h);
+    const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro + 16 * presa + 12 * lampo + 4 * carica) * arrivo + s3 * Math.hypot(w, h);
     ctx.globalAlpha = 1;
     const anello = ctx.createLinearGradient(cx - raggio, cy - raggio, cx + raggio, cy + raggio);
     anello.addColorStop(0, palette[0]); anello.addColorStop(0.5, palette[1]); anello.addColorStop(1, palette[2]);
-    ctx.shadowColor = palette[1]; ctx.shadowBlur = 26 + 14 * respiro;
+    ctx.shadowColor = palette[1]; ctx.shadowBlur = 26 + 14 * respiro + 30 * presa + 60 * lampo + 20 * carica;
     ctx.fillStyle = fondo;
     ctx.strokeStyle = anello; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(cx, cy, raggio, 0, Math.PI * 2); ctx.fill(); ctx.stroke();

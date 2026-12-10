@@ -149,6 +149,8 @@ p { margin: 0; }
 /* ---------- apertura ---------- */
 .apertura { position: relative; border-bottom: 1px solid var(--linea); overflow: hidden; }
 #disco { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.movimento .apertura { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.apertura input { -webkit-user-select: text; user-select: text; }
 .apertura .gabbia { position: relative; display: grid; gap: 26px; justify-items: center; text-align: center; padding-block: 120px 72px; }
 .apertura h1 { font-size: clamp(46px, 8.4vw, 112px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
 .apertura h1 .serif { font-size: 1.05em; display: block; }
