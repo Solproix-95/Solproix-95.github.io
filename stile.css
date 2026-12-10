@@ -439,3 +439,7 @@ html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pront
 /* ---------- la prima schermata resta ferma e il resto della pagina le scorre sopra (niente schermata vuota dopo il risucchio) ---------- */
 .gsap-pronto main > * { position: relative; z-index: 1; background: var(--notte); }
 .gsap-pronto main > .pin-spacer:has(> .apertura), .gsap-pronto main > .apertura { z-index: 0; }
+
+/* ---------- testi non selezionabili (cliccando per le palline non si evidenzia niente); le caselle restano scrivibili ---------- */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
