@@ -331,10 +331,11 @@
     document.body.append(strato);
     const c2 = strato.getContext("2d");
     const scintille = [];
-    let gira = false;
+    let gira = false, ultimoScroll = scrollY;
     const muovi = () => { if (!gira && scintille.length) { gira = true; requestAnimationFrame(passo); } };
     document.addEventListener("click", (e) => {
       if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
+      if (!scintille.length) ultimoScroll = scrollY;
       const quante = 8 + Math.floor(Math.random() * 5);
       for (let i = 0; i < quante && scintille.length < 160; i++) {
         const ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 5;
@@ -380,6 +381,9 @@
       // si torna a casa quando la prima schermata e' quasi tutta sullo schermo
       // si torna a casa solo quando la prima schermata e' di nuovo tutta li' (il buco nero non e' piu' gonfio)
       const casa = (window.__risucchio || 0) < 0.3;
+      // quando risali, le palline sullo schermo salgono con te (restano dove le vedi, con un piccolo ritardo che fa da scia);
+      // quando scendi restano dove le hai create
+      const su = Math.min(0, scrollY - ultimoScroll); ultimoScroll = scrollY;
       if (casa) chiamaTutte(adesso, h);
       for (let i = scintille.length - 1; i >= 0; i--) {
         const p = scintille[i];
@@ -392,9 +396,13 @@
           const dx = tx - p.sx, dy = ty - p.sy, l = Math.hypot(dx, dy) || 1, arco = Math.sin(Math.PI * e) * Math.min(120, l * 0.25);
           sx = p.sx + dx * e + (-dy / l) * arco; sy = p.sy + dy * e + (dx / l) * arco;
         } else {
-          // ferme dove sono nate, con un piccolo galleggiare
+          // ferme dove sono nate, con un piccolo galleggiare (o che salgono con te)
+          const visibile = p.y - scrollY - su > -40 && p.y - scrollY - su < h + 40;
+          // agganciate allo schermo finche' sali: se ti fermi si fermano; la scia e' solo un piccolo ritardo che si riassorbe
+          if (su && visibile) { p.y += su; p.scia = Math.min(60, (p.scia || 0) - su * (0.15 + p.g * 0.08)); }
+          p.scia = (p.scia || 0) * 0.86;
           p.vx *= 0.92; p.vy *= 0.92; p.x += p.vx; p.y += p.vy;
-          sx = p.x + Math.sin(adesso / 900 + p.fase) * 3; sy = p.y - scrollY + Math.cos(adesso / 1100 + p.fase) * 3;
+          sx = p.x + Math.sin(adesso / 900 + p.fase) * 3; sy = p.y - scrollY + p.scia + Math.cos(adesso / 1100 + p.fase) * 3;
         }
         if (sy < -20 || sy > h + 20) continue;
         c2.globalAlpha = 0.85;
