@@ -402,8 +402,8 @@ html:not(.gsap-pronto) .app-foto:nth-child(3) { order: 5; } html:not(.gsap-pront
 html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pronto) .app-passo:nth-child(4) { order: 8; }
 
 /* ---------- nastro: parole giganti che scorrono ---------- */
-.nastro { overflow: hidden; padding-block: var(--s-6); border-bottom: 1px solid var(--linea); display: grid; gap: 6px; user-select: none; }
-.nastro-riga { white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 9vw, 140px); line-height: 1; letter-spacing: -0.04em; }
+.nastro { overflow: hidden; padding-block: var(--s-4); border-bottom: 1px solid var(--linea); display: grid; gap: 6px; user-select: none; }
+.nastro-riga { white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 4.6vw, 64px); line-height: 1.1; letter-spacing: -0.04em; }
 .nastro-riga.serif { font-weight: 400; letter-spacing: -0.01em; }
 .nastro-pista { display: inline-flex; align-items: center; will-change: transform; }
 .nastro-pista span { padding-inline: 0.25em; }
