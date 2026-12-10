@@ -126,15 +126,19 @@ p { margin: 0; }
 .campo-email::placeholder { color: var(--tenue); }
 .consenso { font-size: 12.5px; color: var(--tenue); margin: 10px 0 0; max-width: 460px; line-height: 1.5; }
 #form-sezione ~ .consenso { max-width: 100%; }
-.esito-waitlist { font-family: var(--mono); font-size: 13px; color: var(--arancio-testo); margin-top: 6px; display: none; }
+.esito-waitlist { font-family: var(--mono); font-size: 13px; color: var(--tenue); margin-top: 6px; display: none; }
 
 
 /* ---------- stato iscritto + contatore ---------- */
-.bottone.iscritto { background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)); background-size: 200% 100%; color: #0b0b0e;
-  cursor: default; pointer-events: none; animation: lucePulsa 2.4s ease-in-out infinite, scorriGradiente 6s linear infinite; }
-@keyframes lucePulsa { 0%, 100% { box-shadow: 0 0 14px -2px var(--iri-b), 0 0 28px -8px var(--iri-c); } 50% { box-shadow: 0 0 26px 2px var(--iri-b), 0 0 52px -2px var(--iri-c); } }
-@keyframes scorriGradiente { to { background-position: 200% 0; } }
-.campo-email:disabled { opacity: 0.75; cursor: default; border-color: var(--iri-b); }
+.bottone.iscritto { background: var(--pannello); color: var(--testo); border-color: transparent; position: relative; white-space: nowrap;
+  cursor: default; pointer-events: none; }
+/* la scia: una luce arcobaleno che gira attorno al tasto, con un alone morbido */
+.bottone.iscritto::before, .bottone.iscritto::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--giro), transparent 0 55%, var(--iri-a) 70%, var(--iri-b) 82%, var(--iri-c) 94%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: giraLuce 2.6s linear infinite; }
+.bottone.iscritto::after { inset: -4px; padding: 4px; filter: blur(8px); opacity: 0.7; }
+.campo-email:disabled { opacity: 0.75; cursor: default; }
 .esito-waitlist.visibile { display: block; animation: sali 0.6s var(--morbido) both; }
 .contatore { text-align: center; padding-block: 96px 104px; display: none; }
 .contatore.pronto { display: block; }
