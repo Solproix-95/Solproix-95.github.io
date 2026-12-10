@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Pagina generata da sorgente/costruisci.py: non modificarla a mano. -->
-<meta name="description" content="Nexus: the AI on your PC. Local models that work even offline, cloud models when you need them, Code to build programs, websites and games, and Craft to create documents, spreadsheets, presentations and images with AI. Join the beta.">
-<title>Nexus AI — The AI on your PC</title>
+<meta name="description" content="Nexus: the AI on your PC. Local models that work offline, cloud models when you need them, Code to build programs, Craft to create documents with AI. Join the beta.">
+<title>Nexus — The AI on your PC</title>
 <link rel="canonical" href="https://solproix-95.github.io/">
 <link rel="alternate" hreflang="en" href="https://solproix-95.github.io/">
 <link rel="alternate" hreflang="it" href="https://solproix-95.github.io/it/">
@@ -13,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://solproix-95.github.io/">
 <meta property="og:title" content="Nexus — The AI on your PC">
-<meta property="og:description" content="AI models on your computer, even without internet, cloud models when you need them, Code to build programs and websites, and Craft to create documents and images with AI. Join the beta.">
+<meta property="og:description" content="Your AI, on your PC. Local, Cloud, Code, Craft — one app.">
 <meta property="og:image" content="https://solproix-95.github.io/img/en/anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,26 +20,46 @@
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:site_name" content="Nexus">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Nexus", "alternateName": ["Nexus IA", "Nexus AI"], "url": "https://solproix-95.github.io/", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.9.3", "description": "App to use AI on your own computer, even without internet, with cloud models when needed, Code to build programs and websites, and Craft to create documents and images with AI.", "image": "https://solproix-95.github.io/img/en/anteprima.jpg", "author": {"@type": "Organization", "name": "Nexus", "email": "team.nexus.ia@gmail.com"}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Nexus IA", "alternateName": ["Nexus AI", "Nexus"], "url": "https://solproix-95.github.io/"}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nexus","alternateName":["Nexus IA","Nexus AI"],"url":"https://solproix-95.github.io/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.9.3","description":"App to use AI on your own computer, even without internet, with cloud models when needed, Code to build programs and websites, and Craft to create documents and images with AI.","image":"https://solproix-95.github.io/img/en/anteprima.jpg","author":{"@type":"Organization","name":"Nexus","email":"team.nexus.ia@gmail.com"}},{"@context":"https://schema.org","@type":"WebSite","name":"Nexus IA","alternateName":["Nexus AI","Nexus"],"url":"https://solproix-95.github.io/"}]</script>
 <link rel="icon" href="/img/logo.png">
 <link rel="apple-touch-icon" href="/img/logo.png">
 <meta name="theme-color" content="#07070a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
 <link rel="preload" href="/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  // il tema scelto si applica prima che la pagina compaia (niente lampo chiaro → scuro); "movimento" accende le animazioni
+  // Theme applied before paint (no flash)
   try { const t = localStorage.getItem("nexus-tema"); if (t) document.documentElement.dataset.theme = t; } catch {}
+  // Motion preference
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("movimento");
 </script>
 <link rel="stylesheet" href="/stile.css">
+<link rel="stylesheet" href="/styles.css">        <!-- NUOVO: estende il design system -->
 </head>
 <body>
 
+<!-- SVG gradients per nucleo (inline, zero richieste) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="iridescenza" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--iri-a)" /><stop offset="0.5" stop-color="var(--iri-b)" /><stop offset="1" stop-color="var(--iri-c)" />
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--core-inner)" stop-opacity="1"/>
+      <stop offset="60%" stop-color="var(--core-outer)" stop-opacity=".6"/>
+      <stop offset="100%" stop-color="var(--core-outer)" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Gradienti per ogni modalità -->
+    <linearGradient id="gradLocal" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00d4aa"/><stop offset="100%" stop-color="#00ffd5"/>
+    </linearGradient>
+    <linearGradient id="gradCloud" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#7c4dff"/>
+    </linearGradient>
+    <linearGradient id="gradCode" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb46a"/><stop offset="100%" stop-color="#ff8c00"/>
+    </linearGradient>
+    <linearGradient id="gradCraft" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff5f86"/><stop offset="100%" stop-color="#ff9f43"/>
     </linearGradient>
   </defs>
 </svg>
@@ -49,7 +68,10 @@
   <div class="gabbia">
     <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
     <nav class="voci" aria-label="Sections">
-      <a href="#app">How it works</a><a href="#funzioni">Features</a><a href="#confronto">Compare</a><a href="#domande">FAQ</a>
+      <a href="#control-room">Control Room</a>
+      <a href="#funzioni">Features</a>
+      <a href="#confronto">Compare</a>
+      <a href="#domande">FAQ</a>
     </nav>
     <a class="lingua" href="/it/" hreflang="it" lang="it" title="Versione italiana">EN</a>
     <button class="tema" id="tema" type="button" aria-label="Change theme">
@@ -61,173 +83,241 @@
 </header>
 
 <main id="inizio">
-  <section class="apertura" data-scena="apertura">
-    <canvas id="disco" aria-hidden="true"></canvas>
-    <div class="gabbia">
-      <span class="etichetta">Private beta · Windows · Mac · Linux · v<span id="versione">0.9.3</span></span>
-      <h1 class="titolo-apertura"><span class="riga">Your AI.</span><span class="riga serif">On your PC.</span></h1>
-      <p class="sotto">An app to use AI on your own computer, even without internet. When you need more power it moves to the cloud; with Code it writes programs and websites for you; with Craft it creates documents, spreadsheets, presentations and images alongside you.</p>
-      <div class="azioni">
-        <form class="waitlist-form" id="form-hero" action="https://formspree.io/f/mjyyjkvr" method="POST">
-          <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
-          <button type="submit" class="bottone pieno">Join</button>
-        </form>
-        <div class="esito-waitlist" id="esito-hero">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
-        <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/privacy.html">Privacy</a>.</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="app-scena" id="app" data-scena="app">
-    <div class="gabbia app-testa">
-      <span class="etichetta">How it works</span>
-      <h2 class="titolo-grande">One app. <span class="serif">Four ways to use it.</span></h2>
+<!-- ============================================================
+     CONTROL ROOM — Above the fold, interactive nucleus
+     ============================================================ -->
+<section id="control-room" class="control-room" data-scena="control-room" aria-labelledby="cr-title">
+  <div class="gabbia">
+    <!-- Nucleo centrale -->
+    <div class="cr-nucleo-wrap" role="img" aria-label="Nexus core — interactive visualization of the active mode">
+      <!-- Canvas per particelle animate (JS) -->
+      <canvas id="cr-canvas" class="cr-canvas" aria-hidden="true"></canvas>
+      <!-- Fallback SVG statico (no-JS / reduced-motion) -->
+      <svg class="cr-svg-fallback" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="60" fill="url(#coreGlow)" filter="url(#softBlur)"/>
+        <circle cx="100" cy="100" r="48" fill="none" stroke="url(#gradLocal)" stroke-width="2" opacity=".6"/>
+        <defs>
+          <filter id="softBlur"><feGaussianBlur stdDeviation="8"/></filter>
+        </defs>
+      </svg>
+      <!-- Puntatore cursore (desktop only) -->
+      <div class="cr-cursor" aria-hidden="true"><div class="cr-cursor-ring"></div></div>
     </div>
-    <div class="app-palco">
-      <div class="app-finestra">
-          <img class="app-foto" src="/img/en/benvenuto.webp" srcset="/img/en/benvenuto-720.webp 720w, /img/en/benvenuto.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" fetchpriority="high" alt="The Nexus window just opened: Local, Cloud, Code and Craft at the top left, the black hole and the greeting">
-          <img class="app-foto" src="/img/en/risposta.webp" srcset="/img/en/risposta-720.webp 720w, /img/en/risposta.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="An answer from Nexus: a three-day study plan, written by the model on the PC">
-          <img class="app-foto" src="/img/en/creazione.webp" srcset="/img/en/creazione-720.webp 720w, /img/en/creazione.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="Nexus has made a page for a pizzeria, with the preview in the panel on the right">
-          <img class="app-foto" src="/img/en/code.webp" srcset="/img/en/code-720.webp 720w, /img/en/code.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="The Code section: its actions in the chat, a question with two choices and the to-do list on the side">
-      </div>
-      <div class="app-passi" aria-live="polite">
-          <div class="app-passo"><span class="etichetta">01 · It opens</span><h3>Ready in a moment.</h3><p>On first launch Nexus looks for model programs (Ollama, LM Studio, Jan): if they're missing it installs them, then suggests the models that suit your PC.</p></div>
-          <div class="app-passo"><span class="etichetta">02 · Ask</span><h3>Your PC answers.</h3><p>Write as in any chat. In Automatic, Nexus picks the right model for the question; your computer answers, even offline.</p></div>
-          <div class="app-passo"><span class="etichetta">03 · Create</span><h3>Pages and documents, with a preview.</h3><p>Web pages, Word documents and PowerPoint decks: you see them on the right and save them in one click.</p></div>
-          <div class="app-passo"><span class="etichetta">04 · Build</span><h3>Code: programs, websites, games.</h3><p>Pick a folder and describe what you want: Code creates the files and shows on the side what it's doing. Before anything that can't be undone, it asks you.</p></div>
-          <div class="app-passo"><span class="etichetta">05 · Craft</span><h3>Documents, spreadsheets, presentations, images.</h3><p>Open or create Word, Excel, PowerPoint, PDF and code files. AI writes inside them, you see every change, and every edit can be undone. Photo lets you draw, layer images and ask AI to create or edit them.</p></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="modi" id="due-mondi" data-scena="modi">
-    <div class="modi-binario">
-      <div class="modi-intro">
-        <span class="etichetta">Four ways, one app</span>
-        <h2 class="titolo-grande">Local, cloud, Code <span class="serif">and Craft.</span></h2>
-      </div>
-        <article class="modo modo-locale">
-          <span class="modo-numero">01</span>
-          <span class="etichetta">Local</span>
-          <h3>Nothing leaves your computer.</h3>
-          <p>Models run on your computer, even offline. Download one by typing its name; Nexus warns you if it's too big for your PC.</p>
-          <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
-        </article>
-        <article class="modo modo-cloud">
-          <span class="modo-numero">02</span>
-          <span class="etichetta">Cloud</span>
-          <h3>Huge models, when you need them.</h3>
-          <p>Paste a service's key. If one hits its limit Nexus moves to the next; if none answers, your PC does. Works with all major providers.</p>
-          <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li><li>xAI</li><li>Anthropic</li></ul>
-        </article>
-        <article class="modo modo-code">
-          <span class="modo-numero">03</span>
-          <span class="etichetta">Code</span>
-          <h3>It writes programs and websites.</h3>
-          <p>Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit and asks before anything that can't be undone.</p>
-          <ul class="elenco"><li>Claude Code</li><li>Ollama</li><li>OpenRouter</li><li>Anthropic</li></ul>
-        </article>
-        <article class="modo modo-craft">
-          <span class="modo-numero">04</span>
-          <span class="etichetta">Craft</span>
-          <h3>Your files, written with AI.</h3>
-          <p>Word with headings and lists, Excel with formulas, PowerPoint with presenter view, PDFs to read and query, code like VS Code. AI writes live in the file, every change is undoable. Photo: draw, layer images, ask AI to create or edit with masking.</p>
-          <ul class="elenco"><li>Word · Excel · PowerPoint</li><li>PDF · Code (VS Code-like)</li><li>Photo (AI images)</li></ul>
-        </article>
+    <!-- Titolo + tagline dinamica -->
+    <div class="cr-header">
+      <span class="etichetta">Control Room</span>
+      <h1 id="cr-title" class="titolo-apertura">
+        <span class="riga">Your AI.</span>
+        <span class="riga serif">On your PC.</span>
+      </h1>
+      <p id="cr-tagline" class="cr-tagline" aria-live="polite">
+        <span data-mode="default">One app. Four ways. You choose.</span>
+        <span data-mode="local" hidden>Offline. Private. Yours.</span>
+        <span data-mode="cloud" hidden>Infinite power. When you need it.</span>
+        <span data-mode="code" hidden>Writes programs. Not promises.</span>
+        <span data-mode="craft" hidden>Living documents. AI inside.</span>
+      </p>
     </div>
-  </section>
 
-  <section class="sezione" id="funzioni">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">What it can do</span>
-        <h2>What you <span class="serif">need to know.</span></h2>
-      </div>
-      <dl class="lista-funzioni entra">
-          <div><dt>It picks the model</dt><dd>In Automatic it uses the right model for the question (photo, code, reasoning), preferring the one already running.</dd></div>
-          <div><dt>It manages models on your PC</dt><dd>See your downloaded models and their size, delete them, add one by typing its name (e.g. "DeepSeek R1 14b").</dd></div>
-          <div><dt>It remembers and learns</dt><dd>Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.</dd></div>
-          <div><dt>Projects</dt><dd>They group chats; with a folder or a GitHub repository, Nexus works there with your permission.</dd></div>
-          <div><dt>Web and connections</dt><dd>It searches the web citing sources, and reads GitHub and Notion once you sign in. No extra setup needed.</dd></div>
-          <div><dt>Long chats</dt><dd>The model rereads the start of the chat on its own when needed, small models too.</dd></div>
-          <div><dt>Personality and length</dt><dd>Choose Friendly, Professional, Playful, Patient professor, or Direct; set response length (Short = 3-4 sentences). Works even with small models.</dd></div>
-          <div><dt>Mac &amp; Linux native</dt><dd>Native Mac app with traffic-light buttons, auto-updates on Mac too. Linux supported.</dd></div>
-          <div><dt>Craft: files with AI inside</dt><dd>Word, Excel, PowerPoint, PDF, code editor (VS Code-like), Photo (AI images with layers/masking). AI writes live in the file, every change undoable, AI panel shows what it did.</dd></div>
-      </dl>
+    <!-- Tab list: 4 modalità -->
+    <div class="cr-tabs" role="tablist" aria-label="Nexus modes">
+      <button role="tab" id="tab-local" aria-selected="false" aria-controls="panel-local" data-mode="local" tabindex="-1" class="cr-tab">
+        <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/><polyline points="4 9 12 17 20 9"/></svg>
+        <span class="cr-tab-label">Local</span>
+        <span class="cr-tab-desc" hidden>Models run on your machine, offline</span>
+      </button>
+      <button role="tab" id="tab-cloud" aria-selected="false" aria-controls="panel-cloud" data-mode="cloud" tabindex="-1" class="cr-tab">
+        <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <span class="cr-tab-label">Cloud</span>
+        <span class="cr-tab-desc" hidden>Huge models, on demand</span>
+      </button>
+      <button role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-mode="code" tabindex="-1" class="cr-tab">
+        <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span class="cr-tab-label">Code</span>
+        <span class="cr-tab-desc" hidden>Builds programs, sites, games</span>
+      </button>
+      <button role="tab" id="tab-craft" aria-selected="false" aria-controls="panel-craft" data-mode="craft" tabindex="-1" class="cr-tab">
+        <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+        <span class="cr-tab-label">Craft</span>
+        <span class="cr-tab-desc" hidden>Documents, sheets, slides, images</span>
+      </button>
     </div>
-  </section>
 
-  <section class="sezione" id="confronto">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Compare</span>
-        <h2>The best <span class="serif">of both worlds.</span></h2>
+    <!-- Pannelli contenuto per ogni modalità (accessibili, SEO-friendly) -->
+    <div class="cr-panels" aria-live="polite">
+      <div role="tabpanel" id="panel-local" aria-labelledby="tab-local" hidden>
+        <h2 class="cr-panel-title">Local <span class="serif">first.</span></h2>
+        <p>Models run on your computer, even without internet. Download any Ollama model by name — Nexus warns if it's too large. Your chats never leave the machine.</p>
+        <ul class="cr-panel-list"><li>Ollama · LM Studio · Jan</li><li>llama.cpp · vLLM · KoboldCpp</li><li>Automatic model selection</li></ul>
       </div>
-      <div class="tabella-scorre entra">
-        <table class="confronto">
-          <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="nostro">Nexus</th><th scope="col">Browser chatbots</th><th scope="col">Local-only apps</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Works without internet</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="no">No</span></td><td data-col="Local-only apps"><span class="si">Yes</span></td></tr>
-            <tr><th scope="row">Chats stay on your PC</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="no">No</span></td><td data-col="Local-only apps"><span class="si">Yes</span></td></tr>
-            <tr><th scope="row">Huge models in the cloud</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="si">Yes</span></td><td data-col="Local-only apps"><span class="no">Usually not</span></td></tr>
-            <tr><th scope="row">Builds programs and websites in your folder</th><td class="nostro" data-col="Nexus"><span class="si">Yes</span></td><td data-col="Browser chatbots"><span class="forse">Depends</span></td><td data-col="Local-only apps"><span class="no">Usually not</span></td></tr>
-            <tr><th scope="row">Creates Word, Excel, PowerPoint, images with AI</th><td class="nostro" data-col="Nexus"><span class="si">Yes (Craft)</span></td><td data-col="Browser chatbots"><span class="no">No</span></td><td data-col="Local-only apps"><span class="no">No</span></td></tr>
-            <tr><th scope="row">No monthly subscription</th><td class="nostro" data-col="Nexus"><span class="si">Yes, one-time purchase</span></td><td data-col="Browser chatbots"><span class="no">Not for the best models</span></td><td data-col="Local-only apps"><span class="si">Usually yes</span></td></tr>
-          </tbody>
-        </table>
+      <div role="tabpanel" id="panel-cloud" aria-labelledby="tab-cloud" hidden>
+        <h2 class="cr-panel-title">Cloud <span class="serif">scale.</span></h2>
+        <p>Paste any provider key. If one hits its limit, Nexus fails over to the next. If all cloud fails, your local model answers. Works with 10+ providers.</p>
+        <ul class="cr-panel-list"><li>NVIDIA · Groq · Gemini</li><li>Mistral · OpenRouter · DeepSeek</li><li>OpenAI · xAI · Anthropic</li></ul>
+      </div>
+      <div role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+        <h2 class="cr-panel-title">Code <span class="serif">builds.</span></h2>
+        <p>Pick a folder, describe what you want. Code creates files, shows every action in the side panel, saves a backup before each edit, and asks before irreversible actions.</p>
+        <ul class="cr-panel-list"><li>Claude Code · Ollama · OpenRouter</li><li>VS Code feel: themes, shortcuts, Run</li><li>"Fix with AI" on errors</li></ul>
+      </div>
+      <div role="tabpanel" id="panel-craft" aria-labelledby="tab-craft" hidden>
+        <h2 class="cr-panel-title">Craft <span class="serif">creates.</span></h2>
+        <p>Word with real styles/tables, Excel with formulas, PowerPoint with Presenter mode, PDF reader, code editor (VS Code-like), Photo (AI images with layers/masking). AI writes live in the file, every change undoable.</p>
+        <ul class="cr-panel-list"><li>Word · Excel · PowerPoint</li><li>PDF · Code editor · Photo</li><li>AI panel shows every action</li></ul>
       </div>
     </div>
-  </section>
 
-  <section class="sezione" id="lista-attesa">
-    <div class="gabbia">
-      <div class="testa-sezione entra">
-        <span class="etichetta">Waitlist</span>
-        <h2>Join <span class="serif">the beta.</span></h2>
-      </div>
-      <div class="iscrizione">
-        <div class="entra">
-          <form class="waitlist-form" id="form-sezione" action="https://formspree.io/f/mjyyjkvr" method="POST">
+    <!-- CTA -->
+    <div class="cr-cta">
+      <a class="bottone pieno" href="#lista-attesa">Join the beta</a>
+      <a class="bottone vuoto" href="#funzioni">See all features</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESTO DELLE SEZIONI (invariato nella struttura, solo ID aggiornati)
+     ============================================================ -->
+<section class="app-scena" id="app" data-scena="app">
+  <div class="gabbia app-testa">
+    <span class="etichetta">How it works</span>
+    <h2 class="titolo-grande">One app. <span class="serif">Four ways to use it.</span></h2>
+  </div>
+  <div class="app-palco">
+    <div class="app-finestra">
+      <img class="app-foto" src="/img/en/benvenuto.webp" srcset="/img/en/benvenuto-720.webp 720w, /img/en/benvenuto.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" fetchpriority="high" alt="Nexus window: Local, Cloud, Code, Craft tabs top-left">
+      <img class="app-foto" src="/img/en/risposta.webp" srcset="/img/en/risposta-720.webp 720w, /img/en/risposta.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="Nexus answer: 3-day study plan from local model">
+      <img class="app-foto" src="/img/en/creazione.webp" srcset="/img/en/creazione-720.webp 720w, /img/en/creazione.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="Nexus created a pizzeria page with preview panel">
+      <img class="app-foto" src="/img/en/code.webp" srcset="/img/en/code-720.webp 720w, /img/en/code.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" loading="lazy" alt="Code section: chat actions, question with choices, todo list">
+    </div>
+    <div class="app-passi" aria-live="polite">
+      <div class="app-passo"><span class="etichetta">01 · It opens</span><h3>Ready in a moment.</h3><p>On first launch Nexus finds model runners (Ollama, LM Studio, Jan), installs if missing, suggests models for your hardware.</p></div>
+      <div class="app-passo"><span class="etichetta">02 · Ask</span><h3>Your PC answers.</h3><p>Write naturally. In Automatic, Nexus picks the right model; your computer replies, even offline.</p></div>
+      <div class="app-passo"><span class="etichetta">03 · Create</span><h3>Pages &amp; docs, with preview.</h3><p>Web pages, Word, PowerPoint — see them on the right, save in one click.</p></div>
+      <div class="app-passo"><span class="etichetta">04 · Build</span><h3>Code: programs, sites, games.</h3><p>Choose a folder, describe the project. Code writes files, shows actions, asks before destructive ops.</p></div>
+      <div class="app-passo"><span class="etichetta">05 · Craft</span><h3>Documents, sheets, slides, images.</h3><p>Open/create Word, Excel, PowerPoint, PDF, code. AI writes inside, every edit undoable. Photo: draw, layer, generate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="modi" id="due-mondi" data-scena="modi">
+  <div class="modi-binario">
+    <div class="modi-intro">
+      <span class="etichetta">Four ways, one app</span>
+      <h2 class="titolo-grande">Local, cloud, Code <span class="serif">and Craft.</span></h2>
+    </div>
+    <article class="modo modo-locale">
+      <span class="modo-numero">01</span><span class="etichetta">Local</span>
+      <h3>Nothing leaves your computer.</h3>
+      <p>Models run locally, offline. Download by typing a name; Nexus warns if too big.</p>
+      <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
+    </article>
+    <article class="modo modo-cloud">
+      <span class="modo-numero">02</span><span class="etichetta">Cloud</span>
+      <h3>Huge models, when you need them.</h3>
+      <p>Paste a key. Auto failover between providers. Local fallback if all cloud down.</p>
+      <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li><li>xAI</li><li>Anthropic</li></ul>
+    </article>
+    <article class="modo modo-code">
+      <span class="modo-numero">03</span><span class="etichetta">Code</span>
+      <h3>It writes programs and websites.</h3>
+      <p>Describe a project. Code creates files, shows side panel, backs up before edits, asks before irreversible actions.</p>
+      <ul class="elenco"><li>Claude Code</li><li>Ollama</li><li>OpenRouter</li><li>Anthropic</li></ul>
+    </article>
+    <article class="modo modo-craft">
+      <span class="modo-numero">04</span><span class="etichetta">Craft</span>
+      <h3>Your files, written with AI.</h3>
+      <p>Word/Excel/PowerPoint/PDF/code/Photo. AI writes live, every change undoable, AI panel tracks actions.</p>
+      <ul class="elenco"><li>Word · Excel · PowerPoint</li><li>PDF · Code (VS Code-like)</li><li>Photo (AI images)</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="sezione" id="funzioni">
+  <div class="gabbia">
+    <div class="testa-sezione entra"><span class="etichetta">What it can do</span><h2>What you <span class="serif">need to know.</span></h2></div>
+    <dl class="lista-funzioni entra">
+      <div><dt>It picks the model</dt><dd>Automatic uses the right model (photo, code, reasoning), prefers already-running one.</dd></div>
+      <div><dt>It manages models on your PC</dt><dd>See downloaded models + size, delete, add by name (e.g. "DeepSeek R1 14b").</dd></div>
+      <div><dt>It remembers and learns</dt><dd>Memory = what you want it to know; notes = mistakes not to repeat.</dd></div>
+      <div><dt>Projects</dt><dd>Group chats; with folder or GitHub repo, Nexus works there with permission.</dd></div>
+      <div><dt>Web &amp; connections</dt><dd>Searches web citing sources, reads GitHub/Notion after sign-in. Zero config.</dd></div>
+      <div><dt>Long chats</dt><dd>Model re-reads chat start when needed, even small models.</dd></div>
+      <div><dt>Personality &amp; length</dt><dd>Friendly/Professional/Playful/Patient/Direct; Short = 3–4 sentences. Works on small models.</dd></div>
+      <div><dt>Mac &amp; Linux native</dt><dd>Native Mac app (traffic lights), auto-updates on Mac too. Linux supported.</dd></div>
+      <div><dt>Craft: files with AI inside</dt><dd>Word, Excel, PowerPoint, PDF, code editor, Photo. AI writes live, every change undoable, AI panel shows actions.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sezione" id="confronto">
+  <div class="gabbia">
+    <div class="testa-sezione entra"><span class="etichetta">Compare</span><h2>The best <span class="serif">of both worlds.</span></h2></div>
+    <div class="tabella-scorre entra">
+      <table class="confronto">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="nostro">Nexus</th><th scope="col">Browser chatbots</th><th scope="col">Local-only apps</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Works without internet</th><td class="nostro"><span class="si">Yes</span></td><td><span class="no">No</span></td><td><span class="si">Yes</span></td></tr>
+          <tr><th scope="row">Chats stay on your PC</th><td class="nostro"><span class="si">Yes</span></td><td><span class="no">No</span></td><td><span class="si">Yes</span></td></tr>
+          <tr><th scope="row">H
+          <tr><th scope="row">Huge models in the cloud</th><td class="nostro"><span class="si">Yes</span></td><td><span class="si">Yes</span></td><td><span class="no">Usually not</span></td></tr>
+          <tr><th scope="row">Builds programs &amp; sites in your folder</th><td class="nostro"><span class="si">Yes</span></td><td><span class="forse">Depends</span></td><td><span class="no">Usually not</span></td></tr>
+          <tr><th scope="row">Creates Word, Excel, PowerPoint, images with AI</th><td class="nostro"><span class="si">Yes (Craft)</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+          <tr><th scope="row">No monthly subscription</th><td class="nostro"><span class="si">Yes, one-time purchase</span></td><td><span class="no">Not for the best models</span></td><td><span class="si">Usually yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="lista-attesa">
+  <div class="gabbia">
+    <div class="testa-sezione entra"><span class="etichetta">Waitlist</span><h2>Join <span class="serif">the beta.</span></h2></div>
+    <div class="iscrizione">
+      <div class="entra">
+        <form class="waitlist-form" id="form-sezione" action="https://formspree.io/f/mjyyjkvr" method="POST">
           <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
           <button type="submit" class="bottone pieno">Join</button>
         </form>
         <div class="esito-waitlist" id="esito-sezione">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
         <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/privacy.html">Privacy</a>.</p>
-        </div>
-        <div class="entra">
-          <span class="etichetta">Where we are</span>
-          <ol class="marcia">
-            <li class="ora"><span class="quando">Now</span><strong>Private beta · version 0.9</strong><p>For Windows, Mac (Intel and Apple) and Linux. You get an email with your invite code and the download link; updates install themselves.</p></li>
-            <li><span class="quando">Then</span><strong>Version 1.0</strong><p>A one-time purchase of a few euros, no subscription.</p></li>
-          </ol>
-        </div>
+      </div>
+      <div class="entra">
+        <span class="etichetta">Where we are</span>
+        <ol class="marcia">
+          <li class="ora"><span class="quando">Now</span><strong>Private beta · version 0.9</strong><p>For Windows, Mac (Intel &amp; Apple) and Linux. You get an email with your invite code and the download link; updates install themselves.</p></li>
+          <li><span class="quando">Then</span><strong>Version 1.0</strong><p>A one-time purchase of a few euros, no subscription.</p></li>
+        </ol>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sezione" id="domande">
-    <div class="gabbia">
-      <div class="testa-sezione entra"><span class="etichetta">FAQ</span><h2>Frequently <span class="serif">asked.</span></h2></div>
-      <div class="domande">
-        <details><summary>When can I download Nexus?</summary><p>The private beta has already started: sign up and you'll get an email with your invite code and the download link.</p></details>
-        <details><summary>What computer do I need?</summary><p>Windows, Mac (Intel or Apple) or Linux. With 16 GB of RAM, models up to 9 billion parameters run well; with less you use smaller models, or the cloud. Nexus tells you which ones fit.</p></details>
-        <details><summary>Do I need internet?</summary><p>No, in Local Nexus works offline. You need internet for Cloud, web search, downloading models and updates.</p></details>
-        <details><summary>Where do my chats go?</summary><p>Into the Nexus folder on your PC. Nexus has no server of its own and collects no statistics. In Local your messages never leave the computer; in Cloud and Code they only go to the service you chose.</p></details>
-        <details><summary>Is it in Italian too?</summary><p>Yes: the interface is in English and Italian, and the models answer in the language you write in.</p></details>
-        <details><summary>How much will it cost?</summary><p>A few euros, once, with updates included. No subscriptions and no ads.</p></details>
-        <details><summary>What is Craft?</summary><p>Craft is a dedicated section for working on files with AI: Word, Excel, PowerPoint, PDF, code and images. AI writes directly in the file, every change is undoable, and you see the AI's actions in a side panel.</p></details>
-        <details><summary>Does Code work with Anthropic models?</summary><p>Yes: Code now works with all cloud services you've added keys for (Anthropic, OpenAI, xAI, NVIDIA, Groq, Gemini, Mistral, DeepSeek, OpenRouter…), not just OpenRouter. When one hits its limit, Nexus switches to the next.</p></details>
-      </div>
+<section class="sezione" id="domande">
+  <div class="gabbia">
+    <div class="testa-sezione entra"><span class="etichetta">FAQ</span><h2>Frequently <span class="serif">asked.</span></h2></div>
+    <div class="domande">
+      <details><summary>When can I download Nexus?</summary><p>The private beta has already started: sign up and you'll get an email with your invite code and the download link.</p></details>
+      <details><summary>What computer do I need?</summary><p>Windows, Mac (Intel or Apple) or Linux. With 16 GB RAM, models up to 9B parameters run well; with less, use smaller models or cloud. Nexus tells you which fit.</p></details>
+      <details><summary>Do I need internet?</summary><p>No — Local works offline. Internet needed for Cloud, web search, model downloads, updates.</p></details>
+      <details><summary>Where do my chats go?</summary><p>Into the Nexus folder on your PC. No Nexus server, no stats. Local = never leaves machine; Cloud/Code = only to chosen service.</p></details>
+      <details><summary>Is it in Italian too?</summary><p>Yes: UI in English &amp; Italian; models answer in your language.</p></details>
+      <details><summary>How much will it cost?</summary><p>A few euros once, updates included. No subscriptions, no ads.</p></details>
+      <details><summary>What is Craft?</summary><p>A dedicated section for files with AI: Word, Excel, PowerPoint, PDF, code, images. AI writes live in the file, every change undoable, AI panel shows actions.</p></details>
+      <details><summary>Does Code work with Anthropic models?</summary><p>Yes: Code works with all cloud keys you've added (Anthropic, OpenAI, xAI, NVIDIA, Groq, Gemini, Mistral, DeepSeek, OpenRouter…), not just OpenRouter. Auto failover when one hits limit.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="contatore" id="contatore" aria-live="polite">
-    <div class="gabbia">
-      <span class="etichetta">Waitlist</span>
-      <div class="numero-grande" id="numero-iscritti">0</div>
-      <p>people have already joined the <span class="serif">Nexus</span> waitlist. Only you are missing.</p>
-    </div>
-  </section>
+<section class="contatore" id="contatore" aria-live="polite">
+  <div class="gabbia">
+    <span class="etichetta">Waitlist</span>
+    <div class="numero-grande" id="numero-iscritti">0</div>
+    <p>people have already joined the <span class="serif">Nexus</span> waitlist. Only you are missing.</p>
+  </div>
+</section>
 
 </main>
 
@@ -257,5 +347,6 @@
 <script src="/lib/lenis.min.js" defer></script>
 <script src="/nexus.js" defer></script>
 <script src="/movimento.js" defer></script>
+<script src="/script.js" defer></script>        <!-- NUOVO: Control Room logic -->
 </body>
 </html>
