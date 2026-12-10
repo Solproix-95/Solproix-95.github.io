@@ -331,7 +331,7 @@
     document.body.append(strato);
     const c2 = strato.getContext("2d");
     const scintille = [];
-    let gira = false, ultimoScroll = scrollY;
+    let gira = false, ultimoScroll = scrollY, scia = 0;
     const muovi = () => { if (!gira && scintille.length) { gira = true; requestAnimationFrame(passo); } };
     document.addEventListener("click", (e) => {
       if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
@@ -340,7 +340,7 @@
       for (let i = 0; i < quante && scintille.length < 160; i++) {
         const ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 5;
         scintille.push({ x: e.clientX, y: e.clientY + scrollY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
-          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, chiamata: false, attesa: 0 });
+          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, raggio: Math.sqrt(Math.random()) });
       }
       muovi();
     });
@@ -360,16 +360,22 @@
       return q;
     }
     // tutte insieme partono in fila: per colore, e dentro lo stesso colore prima le piu' vicine
-    function chiamaTutte(adesso, h) {
-      const fuori = scintille.filter((p) => !p.chiamata);
-      if (!fuori.length) return;
-      fuori.forEach((p) => { p.sx = p.x; p.sy = Math.max(-40, Math.min(h + 40, p.y - scrollY)); p.dist = Math.hypot(p.sx - centroX, p.sy - centroY); });
-      fuori.sort((a, b) => a.c - b.c || a.dist - b.dist);
-      const passoMs = Math.min(45, 2200 / fuori.length), quanti = [0, 0, 0, 0], totali = [0, 0, 0, 0];
-      fuori.forEach((p) => totali[p.c]++);
-      fuori.forEach((p, i) => { p.chiamata = true; p.parte = adesso + i * passoMs; p.posto = postoSulDisco(p.c, quanti[p.c]++, totali[p.c]); });
-    }
+    // le palline hanno tre momenti: ferme nella pagina dove le hai create; "sciame" quando risali (si radunano sullo
+    // schermo e viaggiano con te, ferme se ti fermi); "casa" quando torni alla prima schermata (lo sciame vola compatto
+    // al buco nero) e da li' ognuna si apre verso il suo posto sul disco, vicino a quelle del suo colore
     const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const inSchermo = (p, h) => { p.sx = p.x; p.sy = Math.max(-160, Math.min(h + 160, p.y - scrollY)); p.svx = 0; p.svy = 0; };
+    function portaACasa(adesso, h) {
+      const via = scintille.filter((p) => p.modo !== "casa" && p.modo !== "disco");
+      if (!via.length) return;
+      via.forEach((p) => { if (p.modo !== "sciame") inSchermo(p, h); });
+      via.sort((a, b) => a.c - b.c || a.fase - b.fase);
+      const quanti = [0, 0, 0, 0], totali = [0, 0, 0, 0];
+      via.forEach((p) => totali[p.c]++);
+      via.forEach((p) => { p.modo = "casa"; p.da = adesso; p.posto = postoSulDisco(p.c, quanti[p.c]++, totali[p.c]); });
+    }
+    // ogni pallina tira verso un punto (con una molla morbida): cosi' la strada e' sempre fluida
+    const tira = (p, tx, ty, forza, attrito) => { p.svx = (p.svx + (tx - p.sx) * forza) * attrito; p.svy = (p.svy + (ty - p.sy) * forza) * attrito; p.sx += p.svx; p.sy += p.svy; };
     function passo(adesso) {
       gira = false;
       const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
@@ -378,31 +384,36 @@
       c2.clearRect(0, 0, w, h);
       const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
       c2.globalCompositeOperation = scuro ? "lighter" : "source-over";
-      // si torna a casa quando la prima schermata e' quasi tutta sullo schermo
-      // si torna a casa solo quando la prima schermata e' di nuovo tutta li' (il buco nero non e' piu' gonfio)
+      // a casa quando la prima schermata e' tornata (il buco nero non e' piu' gonfio)
       const casa = (window.__risucchio || 0) < 0.3;
-      // quando risali, le palline sullo schermo salgono con te (restano dove le vedi, con un piccolo ritardo che fa da scia);
-      // quando scendi restano dove le hai create
-      const su = Math.min(0, scrollY - ultimoScroll); ultimoScroll = scrollY;
-      if (casa) chiamaTutte(adesso, h);
+      const mosso = scrollY - ultimoScroll; ultimoScroll = scrollY;
+      scia = Math.max(-90, Math.min(90, scia * 0.88 + (mosso < 0 ? -mosso * 0.25 : 0)));
+      if (casa) portaACasa(adesso, h);
+      // il centro dello sciame sullo schermo: in basso al centro, un po' indietro (la scia) mentre sali
+      const cx = w * 0.5, cy = h * 0.66 + scia;
       for (let i = scintille.length - 1; i >= 0; i--) {
         const p = scintille[i];
         let sx, sy;
-        if (p.chiamata) {
-          // una curva morbida dal punto di partenza al suo posto sul disco (che intanto gira); arrivata, diventa una pallina del disco
-          const t = Math.max(0, Math.min(1, (adesso - p.parte) / 1100)), e = curva(t), q = p.posto;
-          const tx = telaX + q.x, ty = telaY + q.y;
+        if (!p.modo && mosso < 0) { p.modo = "sciame"; inSchermo(p, h); }
+        else if (p.modo === "sciame" && mosso > 0) { p.modo = undefined; p.x = p.sx; p.y = p.sy + scrollY; }
+        if (p.modo === "sciame") {
+          const r = 24 + p.raggio * 110, a = p.fase;
+          tira(p, cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.55, 0.012, 0.9);
+          sx = p.sx; sy = p.sy;
+        } else if (p.modo === "casa") {
+          // lo sciame stringe e vola al buco nero; arrivata (o dopo un po'), la pallina parte verso il suo posto sul disco
+          const r = 8 + p.raggio * 40, a = p.fase + (adesso - p.da) / 700;
+          tira(p, centroX + Math.cos(a) * r, centroY + Math.sin(a) * r * 0.6, 0.018, 0.87);
+          if (Math.hypot(p.sx - centroX, p.sy - centroY) < 60 || adesso - p.da > 2600) { p.modo = "disco"; p.parte = adesso; p.ax = p.sx; p.ay = p.sy; }
+          sx = p.sx; sy = p.sy;
+        } else if (p.modo === "disco") {
+          const t = Math.min(1, (adesso - p.parte) / 900), e = curva(t), q = p.posto;
           if (t >= 1) { q.attesa = 0; scintille.splice(i, 1); continue; }
-          const dx = tx - p.sx, dy = ty - p.sy, l = Math.hypot(dx, dy) || 1, arco = Math.sin(Math.PI * e) * Math.min(120, l * 0.25);
-          sx = p.sx + dx * e + (-dy / l) * arco; sy = p.sy + dy * e + (dx / l) * arco;
+          sx = p.ax + (telaX + q.x - p.ax) * e; sy = p.ay + (telaY + q.y - p.ay) * e;
         } else {
-          // ferme dove sono nate, con un piccolo galleggiare (o che salgono con te)
-          const visibile = p.y - scrollY - su > -40 && p.y - scrollY - su < h + 40;
-          // agganciate allo schermo finche' sali: se ti fermi si fermano; la scia e' solo un piccolo ritardo che si riassorbe
-          if (su && visibile) { p.y += su; p.scia = Math.min(60, (p.scia || 0) - su * (0.15 + p.g * 0.08)); }
-          p.scia = (p.scia || 0) * 0.86;
+          // ferma dove e' nata, con un piccolo galleggiare
           p.vx *= 0.92; p.vy *= 0.92; p.x += p.vx; p.y += p.vy;
-          sx = p.x + Math.sin(adesso / 900 + p.fase) * 3; sy = p.y - scrollY + p.scia + Math.cos(adesso / 1100 + p.fase) * 3;
+          sx = p.x + Math.sin(adesso / 900 + p.fase) * 3; sy = p.y - scrollY + Math.cos(adesso / 1100 + p.fase) * 3;
         }
         if (sy < -20 || sy > h + 20) continue;
         c2.globalAlpha = 0.85;
