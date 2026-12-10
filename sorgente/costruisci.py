@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Costruisce le pagine del sito di Nexus: index.html (inglese) e it/index.html (italiano)."""
+"""Costruisce le pagine del sito di Nexus: index.html (inglese, la pagina principale) e it/index.html (italiano)."""
 from pathlib import Path
+import json
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
@@ -12,7 +13,6 @@ def pagina(lang: str) -> str:
     img = "/img/en/" if EN else "/img/"
     sez = lambda nome: (RADICE / "sorgente" / "sezioni" / f"{nome}.{lang}.html").read_text()
 
-    import json
     dati_strutturati = json.dumps([
         {"@context": "https://schema.org", "@type": "SoftwareApplication",
          "name": "Nexus", "alternateName": ["Nexus IA", "Nexus AI"],
