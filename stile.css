@@ -115,7 +115,7 @@ p { margin: 0; }
 .bottone.pieno { background: var(--tasto); color: var(--tasto-testo); }
 .bottone:hover { transform: translateY(-2px); }
 .bottone:active { transform: translateY(0) scale(0.97); }
-.bottone.pieno:hover { box-shadow: 0 10px 30px -12px var(--iri-b); }
+.bottone.pieno:hover { box-shadow: 0 10px 30px -14px var(--testo); }
 .bottone.piccolo { padding: 9px 14px; font-size: 11.5px; }
 
 /* ---------- modulo lista d'attesa ---------- */
@@ -139,8 +139,7 @@ p { margin: 0; }
 .contatore { text-align: center; padding-block: 96px 104px; display: none; }
 .contatore.pronto { display: block; }
 .contatore .numero-grande { font-family: var(--display); font-weight: 800; font-size: clamp(72px, 16vw, 200px); line-height: 1; letter-spacing: -0.04em;
-  background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--iri-b), transparent 65%)); margin-block: 14px 10px; font-variant-numeric: tabular-nums; }
+  background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-block: 14px 10px; font-variant-numeric: tabular-nums; }
 .contatore p { color: var(--tenue); font-size: 18px; max-width: 30em; margin-inline: auto; }
 
 /* ---------- apertura ---------- */
@@ -167,9 +166,9 @@ p { margin: 0; }
 .cella { position: relative; min-width: 0; border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea);
   padding: 28px; display: grid; gap: 14px; align-content: start; background: var(--pannello);
   transition: translate 0.9s var(--morbido) var(--ritardo, 0ms), background-color 0.4s ease; }
-.cella:hover { background: color-mix(in srgb, var(--pannello), var(--iri-c) 5%); }
+.cella:hover { background: color-mix(in srgb, var(--pannello), var(--testo) 3%); }
 .cella::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
-  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--iri-c) 10%, transparent), transparent 70%); }
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--testo) 5%, transparent), transparent 70%); }
 .cella:hover::after { opacity: 1; }
 .cella.larga { grid-column: span 2; }
 .cella h3 { font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
@@ -179,7 +178,7 @@ p { margin: 0; }
 .elenco { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .elenco li { font-family: var(--mono); font-size: 12.5px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 99px;
   transition: transform 0.3s var(--morbido), border-color 0.25s ease, color 0.25s ease; }
-.elenco li:hover { transform: translateY(-2px); border-color: var(--iri-c); color: var(--testo); }
+.elenco li:hover { transform: translateY(-2px); border-color: var(--tenue); color: var(--testo); }
 .elenco li.altro { color: var(--tenue); border-style: dashed; }
 .punto { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--iri-c); box-shadow: 0 0 12px var(--iri-c); }
 
@@ -192,7 +191,7 @@ p { margin: 0; }
 .iscrizione > div { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 42px; background: var(--pannello); min-width: 0; }
 .incluso { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px; }
 .incluso li { display: flex; gap: 12px; align-items: baseline; }
-.incluso li::before { content: "+"; font-family: var(--mono); color: var(--iri-b); }
+.incluso li::before { content: "+"; font-family: var(--mono); color: var(--tenue); }
 
 /* ---------- domande ---------- */
 .domande { border-top: 1px solid var(--linea); margin-bottom: 72px; }
@@ -215,12 +214,12 @@ details p { color: var(--tenue); padding: 0 4px 24px; max-width: 46em; }
 .confronto thead th { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tenue); font-weight: 500; }
 .confronto tbody th { font-weight: 500; width: 34%; }
 .confronto td { color: var(--tenue); font-size: 15px; }
-.confronto .nostro { background: color-mix(in srgb, var(--pannello), var(--iri-b) 7%); color: var(--testo); }
+.confronto .nostro { background: color-mix(in srgb, var(--pannello), var(--testo) 4%); color: var(--testo); }
 .confronto thead .nostro { color: var(--testo); font-family: var(--display); font-size: 18px; letter-spacing: -0.01em; text-transform: none; font-weight: 700; }
 .si::before, .no::before, .forse::before { display: inline-block; width: 1.3em; font-family: var(--mono); }
-.si::before { content: "✓"; color: var(--iri-c); }
+.si::before { content: "✓"; color: var(--testo); }
 .no::before { content: "–"; }
-.forse::before { content: "~"; color: var(--iri-b); }
+.forse::before { content: "~"; color: var(--tenue); }
 @media (max-width: 640px) {
   .tabella-scorre { overflow: visible; border: 0; background: none; }
   .confronto { min-width: 0; }
@@ -407,12 +406,10 @@ html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pront
 .nastro-riga.serif { font-weight: 400; letter-spacing: -0.01em; }
 .nastro-pista { display: inline-flex; align-items: center; will-change: transform; }
 .nastro-pista span { padding-inline: 0.25em; }
-.nastro-pista i { font-style: normal; font-size: 0.4em; color: var(--iri-b); }
-.nastro-riga.serif span { background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.08em; }
+.nastro-pista i { font-style: normal; font-size: 0.4em; color: var(--tenue); }
+.nastro-riga.serif span { color: var(--tenue); }
 .nastro-riga:first-child span { color: color-mix(in srgb, var(--testo), transparent 78%); }
 .nastro-riga:first-child span:nth-of-type(3n+1) { color: var(--testo); }
 
-/* ---------- titolo a lettere e titoli che si colorano scorrendo ---------- */
+/* ---------- titolo a lettere ---------- */
 .lettera { display: inline-block; }
-.gsap-pronto .titolo-grande .serif { --pieno: 0%; background-image: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)), linear-gradient(var(--testo), var(--testo));
-  background-size: var(--pieno) 100%, 100% 100%; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }

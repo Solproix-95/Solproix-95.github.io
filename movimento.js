@@ -65,10 +65,6 @@
     });
   }
 
-  // ---------- le parole in corsivo dei titoli si riempiono d'arcobaleno mentre scorri ----------
-  gsap.utils.toArray(".titolo-grande .serif").forEach((el) => gsap.to(el, { "--pieno": "100%", ease: "none",
-    scrollTrigger: { trigger: el, start: "top 85%", end: "top 40%", scrub: true } }));
-
   // ---------- l'app: resta ferma e scorre tra le schermate, con la spiegazione sotto ----------
   const scena = document.querySelector("[data-scena='app']");
   if (scena) {
