@@ -346,15 +346,29 @@
     addEventListener("scroll", muovi, { passive: true });
     // un posto nuovo sul disco, del colore della scintilla; oltre un certo numero si riusano i posti piu' vecchi
     const aggiunte = [];
-    function postoSulDisco(colore) {
+    // ogni colore ha la sua zona del disco (un quarto di giro); le scintille dello stesso colore si mettono in fila li',
+    // alla stessa distanza dei loro simili (le bianche vicino al centro, come quelle del disco)
+    function postoSulDisco(colore, k, n) {
       let q;
       if (aggiunte.length >= 260) { q = aggiunte.shift(); }
       else { q = { a: 0, d: 0, v: 0, g: 0, l: 0, t: 0, x: centroX - telaX, y: centroY - telaY, ox: 0, oy: 0, vx: 0, vy: 0 }; particelle.push(q); }
-      Object.assign(q, { a: Math.random() * Math.PI * 2, d: 0.3 + Math.random() ** 0.7 * 0.7, v: 0.18 + Math.random() * 0.5,
-        g: 0.8 + Math.random() * 1.6, l: 0.6 + Math.random() * 0.4, colore, attesa: 1 });
+      const d = colore === 3 ? 0.24 + Math.random() * 0.1 : 0.45 + Math.random() * 0.45;
+      Object.assign(q, { a: colore * Math.PI / 2 + (k / Math.max(1, n)) * Math.PI * 0.45, d, v: 0.3,
+        g: 0.8 + Math.random() * 1.4, l: 0.7 + Math.random() * 0.3, colore, attesa: 1 });
       aggiunte.push(q);
       return q;
     }
+    // tutte insieme partono in fila: per colore, e dentro lo stesso colore prima le piu' vicine
+    function chiamaTutte(adesso, h) {
+      const fuori = scintille.filter((p) => !p.chiamata);
+      if (!fuori.length) return;
+      fuori.forEach((p) => { p.sx = p.x; p.sy = Math.max(-40, Math.min(h + 40, p.y - scrollY)); p.dist = Math.hypot(p.sx - centroX, p.sy - centroY); });
+      fuori.sort((a, b) => a.c - b.c || a.dist - b.dist);
+      const passoMs = Math.min(45, 2200 / fuori.length), quanti = [0, 0, 0, 0], totali = [0, 0, 0, 0];
+      fuori.forEach((p) => totali[p.c]++);
+      fuori.forEach((p, i) => { p.chiamata = true; p.parte = adesso + i * passoMs; p.posto = postoSulDisco(p.c, quanti[p.c]++, totali[p.c]); });
+    }
+    const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
     function passo(adesso) {
       gira = false;
       const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
@@ -364,25 +378,19 @@
       const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
       c2.globalCompositeOperation = scuro ? "lighter" : "source-over";
       // si torna a casa quando la prima schermata e' quasi tutta sullo schermo
-      const casa = apertura.getBoundingClientRect().bottom > h * 0.6;
+      // si torna a casa solo quando la prima schermata e' di nuovo tutta li' (il buco nero non e' piu' gonfio)
+      const casa = (window.__risucchio || 0) < 0.02 && apertura.getBoundingClientRect().top > -h * 0.15;
+      if (casa) chiamaTutte(adesso, h);
       for (let i = scintille.length - 1; i >= 0; i--) {
         const p = scintille[i];
-        let sx = p.x, sy = p.y - scrollY;   // sullo schermo
-        if (casa && !p.chiamata) {
-          // quelle rimaste piu' giu' (o piu' su) partono dal bordo dello schermo, cosi' si vedono arrivare
-          p.chiamata = true; p.attesa = adesso + Math.random() * 450; p.posto = postoSulDisco(p.c); p.x = sx; p.y = Math.max(-30 - Math.random() * 80, Math.min(h + 30 + Math.random() * 80, sy)); p.vx *= 0.3; p.vy *= 0.3;
-        }
+        let sx, sy;
         if (p.chiamata) {
-          // vola verso il suo posto sul disco (che intanto gira), e li' diventa una pallina come le altre
-          sx = p.x; sy = p.y;
-          if (adesso > p.attesa) {
-            const q = p.posto, dx = telaX + q.x - sx, dy = telaY + q.y - sy, dist = Math.hypot(dx, dy) || 1;
-            if (dist < 10 || adesso - p.attesa > 4000) { q.attesa = 0; scintille.splice(i, 1); continue; }
-            const f = Math.min(5, 1.6 + 200 / dist), giro = Math.min(0.8, dist / 500);
-            p.vx += (dx / dist) * f + (-dy / dist) * giro; p.vy += (dy / dist) * f + (dx / dist) * giro;
-            p.vx *= 0.86; p.vy *= 0.86;
-          }
-          p.x += p.vx; p.y += p.vy; sx = p.x; sy = p.y;
+          // una curva morbida dal punto di partenza al suo posto sul disco (che intanto gira); arrivata, diventa una pallina del disco
+          const t = Math.max(0, Math.min(1, (adesso - p.parte) / 1100)), e = curva(t), q = p.posto;
+          const tx = telaX + q.x, ty = telaY + q.y;
+          if (t >= 1) { q.attesa = 0; scintille.splice(i, 1); continue; }
+          const dx = tx - p.sx, dy = ty - p.sy, l = Math.hypot(dx, dy) || 1, arco = Math.sin(Math.PI * e) * Math.min(120, l * 0.25);
+          sx = p.sx + dx * e + (-dy / l) * arco; sy = p.sy + dy * e + (dx / l) * arco;
         } else {
           // ferme dove sono nate, con un piccolo galleggiare
           p.vx *= 0.92; p.vy *= 0.92; p.x += p.vx; p.y += p.vy;
