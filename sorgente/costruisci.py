@@ -16,6 +16,12 @@ SITO = "https://solproix-95.github.io"
 VERSIONE = "0.9.4"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
+# impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
+import hashlib
+def v(nome: str) -> str:
+    return "/" + nome + "?v=" + hashlib.sha1((RADICE / nome).read_bytes()).hexdigest()[:8]
+
+
 def pagina(lang: str) -> str:
     EN = lang == "en"
     T = lambda it, en: en if EN else it
@@ -72,7 +78,7 @@ def pagina(lang: str) -> str:
   try {{ const t = localStorage.getItem("nexus-tema"); if (t) document.documentElement.dataset.theme = t; }} catch {{}}
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("movimento");
 </script>
-<link rel="stylesheet" href="/stile.css">
+<link rel="stylesheet" href="{v("stile.css")}">
 </head>
 <body>
 
@@ -318,8 +324,8 @@ def pagina(lang: str) -> str:
 <script src="/lib/gsap.min.js" defer></script>
 <script src="/lib/ScrollTrigger.min.js" defer></script>
 <script src="/lib/lenis.min.js" defer></script>
-<script src="/nexus.js" defer></script>
-<script src="/movimento.js" defer></script>
+<script src="{v("nexus.js")}" defer></script>
+<script src="{v("movimento.js")}" defer></script>
 </body>
 </html>
 '''
