@@ -22,18 +22,52 @@
     window.__lenis = lenis;
   }
 
-  // ---------- prima schermata: il titolo compare, poi si allontana scorrendo ----------
+  // ---------- prima schermata: il titolo entra lettera per lettera; scorrendo il disco "risucchia" tutto ----------
   const apertura = document.querySelector("[data-scena='apertura']");
   if (apertura) {
-    const righe = apertura.querySelectorAll(".titolo-apertura .riga");
+    const titolo = apertura.querySelector(".titolo-apertura");
+    titolo.setAttribute("aria-label", titolo.textContent.trim());
+    // ogni lettera in un suo <span> (le parole restano intere per andare a capo)
+    titolo.querySelectorAll(".riga").forEach((riga) => {
+      riga.setAttribute("aria-hidden", "true");
+      riga.innerHTML = riga.textContent.split(" ").map((parola) =>
+        `<span style="display:inline-block;white-space:nowrap">${[...parola].map((c) => `<span class="lettera">${c}</span>`).join("")}</span>`).join(" ");
+    });
+    const lettere = titolo.querySelectorAll(".lettera");
     const entra = () => {
-      gsap.from(righe, { yPercent: 30, autoAlpha: 0, duration: LENTA, ease: CURVA, stagger: 0.12 });
-      gsap.from(apertura.querySelectorAll(".etichetta, .sotto, .azioni"), { y: 16, autoAlpha: 0, duration: MEDIA, ease: CURVA, stagger: 0.08, delay: 0.3 });
+      gsap.from(lettere, { yPercent: 110, rotate: () => gsap.utils.random(-25, 25), autoAlpha: 0, duration: LENTA, ease: CURVA, stagger: 0.035 });
+      gsap.from(apertura.querySelectorAll(".etichetta, .sotto, .azioni"), { y: 16, autoAlpha: 0, duration: MEDIA, ease: CURVA, stagger: 0.08, delay: 0.5 });
     };
     document.fonts?.ready ? document.fonts.ready.then(entra) : entra();
-    gsap.to(apertura.querySelector(".gabbia"), { yPercent: -12, autoAlpha: 0.15, ease: "none",
-      scrollTrigger: { trigger: apertura, start: "top top", end: "bottom top", scrub: true } });
+    // la prima schermata resta ferma mentre il buco nero cresce e si mangia il testo
+    const gabbia = apertura.querySelector(".gabbia");
+    gsap.timeline({ scrollTrigger: { trigger: apertura, start: "top top", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1,
+        onUpdate: (st) => { window.__risucchio = st.progress; } } })
+      .to(gabbia, { scale: 0.2, rotate: -8, autoAlpha: 0, ease: "power2.in", duration: 0.75 }, 0)
+      .to({}, { duration: 0.25 });
   }
+
+  // ---------- il nastro: le parole giganti scorrono da sole, e piu' veloci quando scorri la pagina ----------
+  const righe = gsap.utils.toArray(".nastro-riga");
+  if (righe.length) {
+    const piste = righe.map((r) => ({ el: r.querySelector(".nastro-pista"), verso: +r.dataset.verso, x: 0 }));
+    let spinta = 0;
+    ScrollTrigger.create({ trigger: ".nastro", start: "top bottom", end: "bottom top",
+      onUpdate: (st) => { spinta = gsap.utils.clamp(-25, 25, st.getVelocity() / 120); } });
+    gsap.ticker.add((_, dt) => {
+      spinta *= 0.92;
+      for (const p of piste) {
+        const meta = p.el.scrollWidth / 2;
+        p.x += p.verso * (0.06 + Math.abs(spinta) * 0.05) * dt * (spinta < 0 ? -1 : 1);
+        if (p.x <= -meta) p.x += meta; if (p.x > 0) p.x -= meta;
+        p.el.style.transform = `translate3d(${p.x}px,0,0)`;
+      }
+    });
+  }
+
+  // ---------- le parole in corsivo dei titoli si riempiono d'arcobaleno mentre scorri ----------
+  gsap.utils.toArray(".titolo-grande .serif").forEach((el) => gsap.to(el, { "--pieno": "100%", ease: "none",
+    scrollTrigger: { trigger: el, start: "top 85%", end: "top 40%", scrub: true } }));
 
   // ---------- l'app: resta ferma e scorre tra le schermate, con la spiegazione sotto ----------
   const scena = document.querySelector("[data-scena='app']");

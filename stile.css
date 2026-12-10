@@ -400,3 +400,19 @@ html:not(.gsap-pronto) .app-foto:nth-child(1) { order: 1; } html:not(.gsap-pront
 html:not(.gsap-pronto) .app-foto:nth-child(2) { order: 3; } html:not(.gsap-pronto) .app-passo:nth-child(2) { order: 4; margin-bottom: var(--s-6); }
 html:not(.gsap-pronto) .app-foto:nth-child(3) { order: 5; } html:not(.gsap-pronto) .app-passo:nth-child(3) { order: 6; margin-bottom: var(--s-6); }
 html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pronto) .app-passo:nth-child(4) { order: 8; }
+
+/* ---------- nastro: parole giganti che scorrono ---------- */
+.nastro { overflow: hidden; padding-block: var(--s-6); border-bottom: 1px solid var(--linea); display: grid; gap: 6px; user-select: none; }
+.nastro-riga { white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 9vw, 140px); line-height: 1; letter-spacing: -0.04em; }
+.nastro-riga.serif { font-weight: 400; letter-spacing: -0.01em; }
+.nastro-pista { display: inline-flex; align-items: center; will-change: transform; }
+.nastro-pista span { padding-inline: 0.25em; }
+.nastro-pista i { font-style: normal; font-size: 0.4em; color: var(--iri-b); }
+.nastro-riga.serif span { background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.08em; }
+.nastro-riga:first-child span { color: color-mix(in srgb, var(--testo), transparent 78%); }
+.nastro-riga:first-child span:nth-of-type(3n+1) { color: var(--testo); }
+
+/* ---------- titolo a lettere e titoli che si colorano scorrendo ---------- */
+.lettera { display: inline-block; }
+.gsap-pronto .titolo-grande .serif { --pieno: 0%; background-image: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)), linear-gradient(var(--testo), var(--testo));
+  background-size: var(--pieno) 100%, 100% 100%; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }

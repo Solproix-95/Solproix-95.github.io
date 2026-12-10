@@ -323,7 +323,17 @@ def pagina(lang: str) -> str:
 </body>
 </html>
 '''
-    corpo = apertura + app + modi + funzioni + confronto + lista + domande + "\n" + sez("contatore")
+    # il nastro: due righe di parole giganti che scorrono (solo decorazione: le stesse cose sono scritte sotto)
+    nomi = ["Ollama", "LM Studio", "NVIDIA", "Groq", "Gemini", "OpenRouter", "Mistral", "DeepSeek", "Claude Code"]
+    modi4 = [T("Locale", "Local"), "Cloud", "Code", "Craft"]
+    riga_n = lambda parole: "".join(f"<span>{x}</span><i>✦</i>" for x in parole)
+    nastro = f'''
+  <div class="nastro" aria-hidden="true">
+    <div class="nastro-riga" data-verso="-1"><div class="nastro-pista">{riga_n(nomi) * 2}</div></div>
+    <div class="nastro-riga serif" data-verso="1"><div class="nastro-pista">{riga_n(modi4) * 4}</div></div>
+  </div>
+'''
+    corpo = apertura + nastro + app + modi + funzioni + confronto + lista + domande + "\n" + sez("contatore")
     return testa + testata + corpo + piede
 
 

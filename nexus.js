@@ -214,7 +214,13 @@
   const particelle = Array.from({ length: innerWidth < 700 ? 300 : 520 }, () => ({ a: r() * Math.PI * 2, d: 0.2 + r() ** 0.7 * 0.8, v: 0.18 + r() * 0.5,
     g: 0.5 + r() * 1.7, l: 0.3 + r() * 0.7, t: r() }));
   let mx = 0, my = 0, tx = 0, ty = 0;
-  addEventListener("pointermove", (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; });
+  // il puntatore: sposta un po' tutto il disco e allontana le particelle vicine
+  let px = -9999, py = -9999;
+  addEventListener("pointermove", (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2;
+    const b = tela.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; });
+  // "risucchio" (0 → 1) lo scrive movimento.js mentre scorri la prima schermata: il disco gira piu' veloce,
+  // si gira verso di te, le particelle cadono dentro e il cerchio cresce fino a coprire lo schermo
+  let giro = 0, prima = 0;
   const inizio = performance.now();
   // i colori si rileggono solo durante un cambio di tema (anche quello sfumato), non a ogni fotogramma
   let palette = [], fondo = "", rileggiFino = 0;
@@ -237,19 +243,24 @@
     ctx.clearRect(0, 0, w, h);
     if (adesso < rileggiFino) aggiornaPalette();
     const t = piano ? 4 : Math.max(0, (adesso - inizio) / 1000);
+    const s = piano ? 0 : Math.min(1, Math.max(0, window.__risucchio || 0)), s3 = s * s * s;
+    giro += Math.min(0.05, Math.max(0, t - prima)) * (1 + 9 * s * s); prima = t;
     mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
     const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
-    const cx = w / 2 + mx * 18, cy = h * 0.42 + my * 10, rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02);
+    const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
+    const vicino = 130;
     for (const p of particelle) {
-      const ang = p.a + t * p.v * (1.25 - p.d) * 0.9 + (1 - arrivo) * 3;
-      const d = p.d * stringi;
-      const x = cx + Math.cos(ang) * rx * d, y = cy + Math.sin(ang) * ry * d;
+      const ang = p.a + (piano ? t : giro) * p.v * (1.25 - p.d) * 0.9 + (1 - arrivo) * 3;
+      const d = p.d * stringi * (1 - 0.7 * s);
+      let x = cx + Math.cos(ang) * rx * d, y = cy + Math.sin(ang) * ry * d;
+      const dx = x - px, dy = y - py, q = dx * dx + dy * dy;
+      if (q < vicino * vicino && q > 0.01) { const dist = Math.sqrt(q), f = (1 - dist / vicino) ** 2 * 46; x += (dx / dist) * f; y += (dy / dist) * f; }
       const dietro = Math.sin(ang) < 0;
       ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * p.l * (dietro ? 0.28 : 0.75) * (1.15 - p.d)));
       ctx.fillStyle = p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
       ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.75 : 1), 0, Math.PI * 2); ctx.fill();
     }
-    const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro) * arrivo;
+    const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro) * arrivo + s3 * Math.hypot(w, h);
     ctx.globalAlpha = 1;
     const anello = ctx.createLinearGradient(cx - raggio, cy - raggio, cx + raggio, cy + raggio);
     anello.addColorStop(0, palette[0]); anello.addColorStop(0.5, palette[1]); anello.addColorStop(1, palette[2]);
