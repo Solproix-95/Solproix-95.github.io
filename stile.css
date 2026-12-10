@@ -401,9 +401,8 @@ html:not(.gsap-pronto) .app-foto:nth-child(2) { order: 3; } html:not(.gsap-pront
 html:not(.gsap-pronto) .app-foto:nth-child(3) { order: 5; } html:not(.gsap-pronto) .app-passo:nth-child(3) { order: 6; margin-bottom: var(--s-6); }
 html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pronto) .app-passo:nth-child(4) { order: 8; }
 
-
 /* ============================================================
-   CONTROL ROOM — L'esperienza interattiva
+   4. CONTROL ROOM — L'esperienza interattiva (NUOVO)
    ============================================================ */
 .control-room {
   position: relative;
