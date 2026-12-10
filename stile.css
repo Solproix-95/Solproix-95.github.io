@@ -435,3 +435,7 @@ html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pront
   .gsap-pronto .app-passo { justify-items: start; }
   .gsap-pronto .app-passo h3 { font-size: clamp(22px, 2vw, 30px); }
 }
+
+/* ---------- la prima schermata resta ferma e il resto della pagina le scorre sopra (niente schermata vuota dopo il risucchio) ---------- */
+.gsap-pronto main > * { position: relative; z-index: 1; background: var(--notte); }
+.gsap-pronto main > .pin-spacer:has(> .apertura), .gsap-pronto main > .apertura { z-index: 0; }

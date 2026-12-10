@@ -41,7 +41,7 @@
     document.fonts?.ready ? document.fonts.ready.then(entra) : entra();
     // la prima schermata resta ferma mentre il buco nero cresce e si mangia il testo
     const gabbia = apertura.querySelector(".gabbia");
-    gsap.timeline({ scrollTrigger: { trigger: apertura, start: "top top", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1,
+    gsap.timeline({ scrollTrigger: { trigger: apertura, start: "top top", end: "+=100%", pin: true, pinSpacing: false, scrub: 0.6,
         onUpdate: (st) => { window.__risucchio = st.progress; } } })
       .to(gabbia, { scale: 0.2, rotate: -8, autoAlpha: 0, ease: "power2.in", duration: 0.75 }, 0)
       .to({}, { duration: 0.25 });

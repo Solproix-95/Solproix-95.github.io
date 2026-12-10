@@ -379,7 +379,7 @@
       c2.globalCompositeOperation = scuro ? "lighter" : "source-over";
       // si torna a casa quando la prima schermata e' quasi tutta sullo schermo
       // si torna a casa solo quando la prima schermata e' di nuovo tutta li' (il buco nero non e' piu' gonfio)
-      const casa = (window.__risucchio || 0) < 0.02 && apertura.getBoundingClientRect().top > -h * 0.15;
+      const casa = (window.__risucchio || 0) < 0.3;
       if (casa) chiamaTutte(adesso, h);
       for (let i = scintille.length - 1; i >= 0; i--) {
         const p = scintille[i];
