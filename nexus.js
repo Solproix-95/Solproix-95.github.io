@@ -228,7 +228,7 @@
   // - scrivendo l'email il disco accelera; quando premi il tasto fa un lampo e le risucchia (ti "prende" nella lista)
   let presa = 0, tenendo = false, giu = 0, gx = 0, gy = 0, mosso = 0, carica = 0, lampo = 0;
   const onde = [];
-  let centroX = innerWidth / 2, centroY = innerHeight * 0.42;   // dove sta il buco nero sullo schermo (lo aggiorna disegna)
+  let centroX = innerWidth / 2, centroY = innerHeight * 0.42, telaX = 0, telaY = 0;   // dove sta il buco nero sullo schermo (lo aggiorna disegna)
   const apertura = tela.closest(".apertura");
   const interattivo = (el) => el.closest("input, button, a, form, label");
   apertura?.addEventListener("pointerdown", (e) => {
@@ -280,7 +280,7 @@
     const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
     const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
     const vicino = 130;
-    { const bb = tela.getBoundingClientRect(); centroX = bb.left + cx; centroY = bb.top + cy; }
+    { const bb = tela.getBoundingClientRect(); telaX = bb.left; telaY = bb.top; centroX = bb.left + cx; centroY = bb.top + cy; }
     const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
     ctx.globalCompositeOperation = scuro ? "lighter" : "source-over";
     // le onde d'urto: una spinta alle palline, piu' forte vicino al punto di partenza
@@ -302,9 +302,10 @@
       // la molla che riporta ogni pallina sul disco dopo una spinta
       p.vx = (p.vx - p.ox * 0.035) * 0.9; p.vy = (p.vy - p.oy * 0.035) * 0.9; p.ox += p.vx; p.oy += p.vy;
       x += p.ox; y += p.oy; p.x = x; p.y = y;
+      if (p.attesa) continue;   // un posto tenuto per una scintilla che sta ancora arrivando
       const dietro = Math.sin(ang) < 0;
       ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * (0.35 + p.l * 0.65) * (dietro ? 0.5 : 1) * (1.35 - p.d * 0.7)));
-      ctx.fillStyle = p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
+      ctx.fillStyle = p.colore !== undefined ? palette[p.colore] : p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
       ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.9 : 1.25), 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
@@ -334,8 +335,8 @@
     const muovi = () => { if (!gira && scintille.length) { gira = true; requestAnimationFrame(passo); } };
     document.addEventListener("click", (e) => {
       if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
-      const quante = 14 + Math.floor(Math.random() * 8);
-      for (let i = 0; i < quante && scintille.length < 400; i++) {
+      const quante = 8 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < quante && scintille.length < 160; i++) {
         const ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 5;
         scintille.push({ x: e.clientX, y: e.clientY + scrollY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
           g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, chiamata: false, attesa: 0 });
@@ -343,6 +344,17 @@
       muovi();
     });
     addEventListener("scroll", muovi, { passive: true });
+    // un posto nuovo sul disco, del colore della scintilla; oltre un certo numero si riusano i posti piu' vecchi
+    const aggiunte = [];
+    function postoSulDisco(colore) {
+      let q;
+      if (aggiunte.length >= 260) { q = aggiunte.shift(); }
+      else { q = { a: 0, d: 0, v: 0, g: 0, l: 0, t: 0, x: centroX - telaX, y: centroY - telaY, ox: 0, oy: 0, vx: 0, vy: 0 }; particelle.push(q); }
+      Object.assign(q, { a: Math.random() * Math.PI * 2, d: 0.3 + Math.random() ** 0.7 * 0.7, v: 0.18 + Math.random() * 0.5,
+        g: 0.8 + Math.random() * 1.6, l: 0.6 + Math.random() * 0.4, colore, attesa: 1 });
+      aggiunte.push(q);
+      return q;
+    }
     function passo(adesso) {
       gira = false;
       const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
@@ -358,15 +370,15 @@
         let sx = p.x, sy = p.y - scrollY;   // sullo schermo
         if (casa && !p.chiamata) {
           // quelle rimaste piu' giu' (o piu' su) partono dal bordo dello schermo, cosi' si vedono arrivare
-          p.chiamata = true; p.attesa = adesso + Math.random() * 450; p.x = sx; p.y = Math.max(-30 - Math.random() * 80, Math.min(h + 30 + Math.random() * 80, sy)); p.vx *= 0.3; p.vy *= 0.3;
+          p.chiamata = true; p.attesa = adesso + Math.random() * 450; p.posto = postoSulDisco(p.c); p.x = sx; p.y = Math.max(-30 - Math.random() * 80, Math.min(h + 30 + Math.random() * 80, sy)); p.vx *= 0.3; p.vy *= 0.3;
         }
         if (p.chiamata) {
-          // vola verso il buco nero girandogli un po' attorno, sempre piu' veloce
+          // vola verso il suo posto sul disco (che intanto gira), e li' diventa una pallina come le altre
           sx = p.x; sy = p.y;
           if (adesso > p.attesa) {
-            const dx = centroX - sx, dy = centroY - sy, dist = Math.hypot(dx, dy) || 1;
-            if (dist < 30 || adesso - p.attesa > 3500) { scintille.splice(i, 1); lampo = Math.min(1, lampo + 0.05); continue; }
-            const f = Math.min(5, 1.8 + 260 / dist), giro = Math.min(1, dist / 450);
+            const q = p.posto, dx = telaX + q.x - sx, dy = telaY + q.y - sy, dist = Math.hypot(dx, dy) || 1;
+            if (dist < 10 || adesso - p.attesa > 4000) { q.attesa = 0; scintille.splice(i, 1); continue; }
+            const f = Math.min(5, 1.6 + 200 / dist), giro = Math.min(0.8, dist / 500);
             p.vx += (dx / dist) * f + (-dy / dist) * giro; p.vy += (dy / dist) * f + (dx / dist) * giro;
             p.vx *= 0.86; p.vy *= 0.86;
           }
@@ -379,10 +391,9 @@
         if (sy < -20 || sy > h + 20) continue;
         c2.globalAlpha = 0.85;
         c2.fillStyle = palette[p.c];
-        c2.shadowColor = palette[p.c]; c2.shadowBlur = 8;
         c2.beginPath(); c2.arc(sx, sy, p.g, 0, Math.PI * 2); c2.fill();
       }
-      c2.shadowBlur = 0; c2.globalAlpha = 1; c2.globalCompositeOperation = "source-over";
+      c2.globalAlpha = 1; c2.globalCompositeOperation = "source-over";
       // si continua a disegnare finche' ci sono scintille (in pagina ferma basta muoverle quando galleggiano)
       if (scintille.length) muovi();
     }
