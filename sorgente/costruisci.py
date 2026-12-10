@@ -150,7 +150,7 @@ def pagina(lang: str) -> str:
         "code": T("La sezione Code: le azioni in chat, una domanda con due scelte e la lista delle cose da fare a lato", "The Code section: its actions in the chat, a question with two choices and the to-do list on the side"),
     }
     foto = "".join(f'''
-          <img class="app-foto" src="{img}{n}.webp" srcset="{img}{n}-720.webp 720w, {img}{n}.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'} alt="{alt[n]}">''' for i, (n, *_) in enumerate(passi))
+          <img class="app-foto" src="{img}{n}-1280.webp" srcset="{img}{n}-720.webp 720w, {img}{n}-1280.webp 1280w, {img}{n}.webp 2560w" sizes="(max-width: 860px) 100vw, 75vw" width="1280" height="820" draggable="false" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'} alt="{alt[n]}">''' for i, (n, *_) in enumerate(passi))
     didascalie = "".join(f'''
           <div class="app-passo"><span class="etichetta">{e}</span><h3>{h}</h3><p>{p}</p></div>''' for _, e, h, p in passi)
     app = f'''
