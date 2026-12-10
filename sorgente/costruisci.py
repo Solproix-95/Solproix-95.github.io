@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
-"""Costruisce le pagine del sito di Nexus: index.html (inglese, la pagina principale) e it/index.html (italiano)."""
+"""Costruisce le pagine del sito di Nexus: index.html (inglese, la pagina principale) e it/index.html (italiano).
+
+Una fonte sola per tutte e due le lingue:
+- qui c'e' la struttura della pagina, con i testi accanto: T("italiano", "english");
+- in sezioni/ ci sono le sezioni lunghe di testo, un file per lingua (nome.it.html e nome.en.html).
+
+Si lancia dalla cartella del sito:   python3 sorgente/costruisci.py
+Non modificare a mano index.html e it/index.html: si riscrivono ogni volta.
+Componenti e regole di stile sono descritti in DESIGN.md (e si vedono su /design/).
+"""
 from pathlib import Path
-import json
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.3"
+VERSIONE = "0.9.4"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+
 
 def pagina(lang: str) -> str:
     EN = lang == "en"
@@ -13,11 +22,13 @@ def pagina(lang: str) -> str:
     img = "/img/en/" if EN else "/img/"
     sez = lambda nome: (RADICE / "sorgente" / "sezioni" / f"{nome}.{lang}.html").read_text()
 
+    # dati strutturati per Google: dicono che "Nexus IA" / "Nexus AI" e' questa app (e non un altro Nexus)
+    import json
     dati_strutturati = json.dumps([
         {"@context": "https://schema.org", "@type": "SoftwareApplication",
          "name": "Nexus", "alternateName": ["Nexus IA", "Nexus AI"],
          "url": SITO + T("/it/", "/"), "inLanguage": lang,
-         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Linux",
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, Linux",
          "softwareVersion": VERSIONE,
          "description": T("App per usare l'intelligenza artificiale sul proprio computer, anche senza internet, con i modelli nel cloud quando serve e Code per creare programmi e siti.",
                           "App to use AI on your own computer, even without internet, with cloud models when needed and Code to build programs and websites."),
@@ -26,12 +37,12 @@ def pagina(lang: str) -> str:
         {"@context": "https://schema.org", "@type": "WebSite", "name": "Nexus IA", "alternateName": ["Nexus AI", "Nexus"],
          "url": SITO + "/"},
     ], ensure_ascii=False).replace("</", "<\\/")
-
     testa = f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Pagina generata da sorgente/costruisci.py: non modificarla a mano. -->
 <meta name="description" content="{T("Nexus: l'IA sul tuo PC. Modelli locali anche senza internet, modelli nel cloud quando serve e Code per creare programmi, siti e giochi. Iscriviti alla beta.", "Nexus: the AI on your PC. Local models that work even offline, cloud models when you need them, and Code to build programs, websites and games. Join the beta.")}">
 <title>{T("Nexus IA — L'IA sul tuo PC", "Nexus AI — The AI on your PC")}</title>
 <link rel="canonical" href="{SITO}{T("/it/", "/")}">
@@ -57,6 +68,7 @@ def pagina(lang: str) -> str:
 <link rel="preload" href="/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script>
+  // il tema scelto si applica prima che la pagina compaia (niente lampo chiaro → scuro); "movimento" accende le animazioni
   try {{ const t = localStorage.getItem("nexus-tema"); if (t) document.documentElement.dataset.theme = t; }} catch {{}}
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("movimento");
 </script>
@@ -66,22 +78,20 @@ def pagina(lang: str) -> str:
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="var(--core-inner)" stop-opacity="1"/>
-      <stop offset="60%" stop-color="var(--core-outer)" stop-opacity=".6"/>
-      <stop offset="100%" stop-color="var(--core-outer)" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="iridescenza" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--iri-a)" /><stop offset="0.5" stop-color="var(--iri-b)" /><stop offset="1" stop-color="var(--iri-c)" />
+    </linearGradient>
   </defs>
 </svg>
 '''
 
     voci = T(
-        '<a href="#control-room">Control Room</a><a href="#funzioni">Funzioni</a><a href="#domande">Domande</a>',
-        '<a href="#control-room">Control Room</a><a href="#funzioni">Features</a><a href="#domande">FAQ</a>')
+        '<a href="#app">Come funziona</a><a href="#funzioni">Funzioni</a><a href="#domande">Domande</a>',
+        '<a href="#app">How it works</a><a href="#funzioni">Features</a><a href="#domande">FAQ</a>')
     testata = f'''
 <header class="testata">
   <div class="gabbia">
-    <a class="marchio" href="#control-room"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
+    <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
     <nav class="voci" aria-label="{T("Sezioni", "Sections")}">
       {voci}
     </nav>
@@ -102,86 +112,16 @@ def pagina(lang: str) -> str:
         <div class="esito-waitlist" id="esito-{id_}">{T("✓ Sei dentro! Ti abbiamo mandato un'email: se non la vedi, guarda in Promozioni o Spam.", "✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.")}</div>
         <p class="consenso">{T("Iscrivendoti ricevi email su Nexus: l'invito alla beta e le novità. Niente spam, ti cancelli quando vuoi con un clic.", "By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click.")} <a href="{T("/it/privacy.html", "/privacy.html")}">Privacy</a>.</p>'''
 
-    control_room = f'''
+    apertura = f'''
 <main id="inizio">
-  <section id="control-room" class="control-room" data-scena="control-room" aria-labelledby="cr-title">
+  <section class="apertura" data-scena="apertura">
+    <canvas id="disco" aria-hidden="true"></canvas>
     <div class="gabbia">
-      
-      <!-- Nucleo Centrale -->
-      <div class="cr-nucleo-wrap" role="img" aria-label="{T("Nucleo di Nexus — visualizzazione interattiva della modalità attiva", "Nexus core — interactive visualization of the active mode")}">
-        <canvas id="cr-canvas" class="cr-canvas" aria-hidden="true"></canvas>
-        <svg class="cr-svg-fallback" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="60" fill="url(#coreGlow)" filter="url(#softBlur)"/>
-          <circle cx="100" cy="100" r="48" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
-          <defs><filter id="softBlur"><feGaussianBlur stdDeviation="8"/></filter></defs>
-        </svg>
-        <div class="cr-cursor" aria-hidden="true"><div class="cr-cursor-ring"></div></div>
-      </div>
-
-      <!-- Titolo e Tagline -->
-      <div class="cr-header">
-        <span class="etichetta">{T("Control Room", "Control Room")}</span>
-        <h1 id="cr-title" class="titolo-apertura">
-          <span class="riga">{T("La tua IA.", "Your AI.")}</span>
-          <span class="riga serif">{T("Sul tuo PC.", "On your PC.")}</span>
-        </h1>
-        <p id="cr-tagline" class="cr-tagline" aria-live="polite">
-          <span data-mode="default">{T("Un'app. Quattro modi. Scegli tu.", "One app. Four ways. You choose.")}</span>
-          <span data-mode="local" hidden>{T("Offline. Privato. Tuo.", "Offline. Private. Yours.")}</span>
-          <span data-mode="cloud" hidden>{T("Potenza infinita. Quando serve.", "Infinite power. When you need it.")}</span>
-          <span data-mode="code" hidden>{T("Scrive programmi. Non promesse.", "Writes programs. Not promises.")}</span>
-          <span data-mode="craft" hidden>{T("Documenti vivi. IA dentro.", "Living documents. AI inside.")}</span>
-        </p>
-      </div>
-
-      <!-- Tab List -->
-      <div class="cr-tabs" role="tablist" aria-label="{T("Modalità di Nexus", "Nexus modes")}">
-        <button role="tab" id="tab-local" aria-selected="false" aria-controls="panel-local" data-mode="local" tabindex="-1" class="cr-tab">
-          <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/><polyline points="4 9 12 17 20 9"/></svg>
-          <span class="cr-tab-label">Local</span>
-        </button>
-        <button role="tab" id="tab-cloud" aria-selected="false" aria-controls="panel-cloud" data-mode="cloud" tabindex="-1" class="cr-tab">
-          <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-          <span class="cr-tab-label">Cloud</span>
-        </button>
-        <button role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-mode="code" tabindex="-1" class="cr-tab">
-          <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          <span class="cr-tab-label">Code</span>
-        </button>
-        <button role="tab" id="tab-craft" aria-selected="false" aria-controls="panel-craft" data-mode="craft" tabindex="-1" class="cr-tab">
-          <svg class="cr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
-          <span class="cr-tab-label">Craft</span>
-        </button>
-      </div>
-
-      <!-- Pannelli -->
-      <div class="cr-panels" aria-live="polite">
-        <div role="tabpanel" id="panel-local" aria-labelledby="tab-local" hidden>
-          <h2 class="cr-panel-title">Local <span class="serif">first.</span></h2>
-          <p>{T("I modelli girano sul tuo computer, anche senza internet. Scarica qualsiasi modello Ollama scrivendone il nome. Le tue chat non lasciano mai la macchina.", "Models run on your computer, even without internet. Download any Ollama model by name. Your chats never leave the machine.")}</p>
-          <ul class="cr-panel-list"><li>Ollama · LM Studio · Jan</li><li>llama.cpp · vLLM · KoboldCpp</li><li>{T("Selezione automatica del modello", "Automatic model selection")}</li></ul>
-        </div>
-        <div role="tabpanel" id="panel-cloud" aria-labelledby="tab-cloud" hidden>
-          <h2 class="cr-panel-title">Cloud <span class="serif">scale.</span></h2>
-          <p>{T("Incolla la chiave di qualsiasi provider. Se uno raggiunge il limite, Nexus passa al successivo. Se il cloud fallisce, risponde il modello locale.", "Paste any provider key. If one hits its limit, Nexus fails over to the next. If all cloud fails, your local model answers.")}</p>
-          <ul class="cr-panel-list"><li>NVIDIA · Groq · Gemini</li><li>Mistral · OpenRouter · DeepSeek</li><li>OpenAI · xAI · Anthropic</li></ul>
-        </div>
-        <div role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
-          <h2 class="cr-panel-title">Code <span class="serif">builds.</span></h2>
-          <p>{T("Scegli una cartella, descrivi cosa vuoi. Code crea i file, mostra ogni azione nel pannello laterale, salva un backup prima di ogni modifica e chiede prima di azioni irreversibili.", "Pick a folder, describe what you want. Code creates files, shows every action in the side panel, saves a backup before each edit, and asks before irreversible actions.")}</p>
-          <ul class="cr-panel-list"><li>Claude Code · Ollama · OpenRouter</li><li>{T("Sensazione VS Code: temi, scorciatoie, Esegui", "VS Code feel: themes, shortcuts, Run")}</li><li>"{T("Correggi con l'IA", "Fix with AI")}" {T("sugli errori", "on errors")}</li></ul>
-        </div>
-        <div role="tabpanel" id="panel-craft" aria-labelledby="tab-craft" hidden>
-          <h2 class="cr-panel-title">Craft <span class="serif">creates.</span></h2>
-          <p>{T("Word con stili e tabelle reali, Excel con formule, PowerPoint con modalità Presentatore, lettore PDF, editor di codice. L'IA scrive in tempo reale nel file, ogni modifica è annullabile.", "Word with real styles/tables, Excel with formulas, PowerPoint with Presenter mode, PDF reader, code editor. AI writes live in the file, every change undoable.")}</p>
-          <ul class="cr-panel-list"><li>Word · Excel · PowerPoint</li><li>PDF · {T("Editor di codice", "Code editor")} · Photo</li><li>{T("Il pannello IA mostra ogni azione", "AI panel shows every action")}</li></ul>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="cr-cta">
-        <a class="bottone pieno" href="#lista-attesa">{T("Unisciti alla beta", "Join the beta")}</a>
-        <a class="bottone vuoto" href="#funzioni">{T("Scopri le funzioni", "See all features")}</a>
+      <span class="etichetta">{T("Beta privata", "Private beta")} · Windows · Linux · v<span id="versione">{VERSIONE}</span></span>
+      <h1 class="titolo-apertura"><span class="riga">{T("La tua IA.", "Your AI.")}</span><span class="riga serif">{T("Sul tuo PC.", "On your PC.")}</span></h1>
+      <p class="sotto">{T("Un'app per usare l'intelligenza artificiale sul tuo computer, anche senza internet. Quando serve più potenza passa al cloud; con Code scrive programmi e siti, con Craft i tuoi documenti.", "An app to use AI on your own computer, even without internet. When you need more power it moves to the cloud; with Code it writes programs and websites, with Craft your documents.")}</p>
+      <div class="azioni">
+        {modulo("hero", T("Unisciti", "Join"))}
       </div>
     </div>
   </section>
@@ -196,15 +136,12 @@ def pagina(lang: str) -> str:
          T("Pagine web, documenti Word e presentazioni PowerPoint: li vedi a destra e li salvi con un clic.", "Web pages, Word documents and PowerPoint decks: you see them on the right and save them in one click.")),
         ("code", T("04 · Costruisci", "04 · Build"), T("Code: programmi, siti, giochi.", "Code: programs, websites, games."),
          T("Scegli una cartella e descrivi cosa vuoi: Code crea i file e mostra a lato cosa sta facendo. Prima di qualcosa che non si annulla, ti chiede.", "Pick a folder and describe what you want: Code creates the files and shows on the side what it's doing. Before anything that can't be undone, it asks you.")),
-        ("craft", T("05 · Craft", "05 · Craft"), T("Documenti, fogli, presentazioni, immagini.", "Documents, sheets, slides, images."),
-         T("Apri o crea file Word, Excel, PowerPoint, PDF e codice. L'IA scrive dentro, vedi ogni modifica e ogni cambiamento si annulla.", "Open/create Word, Excel, PowerPoint, PDF, code. AI writes inside, every edit undoable.")),
     ]
     alt = {
-        "benvenuto": T("La finestra di Nexus appena aperta", "The Nexus window just opened"),
-        "risposta": T("Una risposta di Nexus: un piano di studio", "An answer from Nexus: a study plan"),
-        "creazione": T("Nexus ha creato la pagina di una pizzeria", "Nexus has made a page for a pizzeria"),
-        "code": T("La sezione Code", "The Code section"),
-        "craft": T("La sezione Craft", "The Craft section"),
+        "benvenuto": T("La finestra di Nexus appena aperta: Locale, Cloud e Code in alto a sinistra, il buco nero e il saluto", "The Nexus window just opened: Local, Cloud and Code at the top left, the black hole and the greeting"),
+        "risposta": T("Una risposta di Nexus: un piano di studio di tre giorni, scritto dal modello sul PC", "An answer from Nexus: a three-day study plan, written by the model on the PC"),
+        "creazione": T("Nexus ha creato la pagina di una pizzeria, con l'anteprima nel pannello a destra", "Nexus has made a page for a pizzeria, with the preview in the panel on the right"),
+        "code": T("La sezione Code: le azioni in chat, una domanda con due scelte e la lista delle cose da fare a lato", "The Code section: its actions in the chat, a question with two choices and the to-do list on the side"),
     }
     foto = "".join(f'''
           <img class="app-foto" src="{img}{n}.webp" srcset="{img}{n}-720.webp 720w, {img}{n}.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" width="1280" height="820" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'} alt="{alt[n]}">''' for i, (n, *_) in enumerate(passi))
@@ -214,7 +151,7 @@ def pagina(lang: str) -> str:
   <section class="app-scena" id="app" data-scena="app">
     <div class="gabbia app-testa">
       <span class="etichetta">{T("Come funziona", "How it works")}</span>
-      <h2 class="titolo-grande">{T('Un\'app. <span class="serif">Quattro modi di usarla.</span>', 'One app. <span class="serif">Four ways to use it.</span>')}</h2>
+      <h2 class="titolo-grande">{T('Apri, chiedi, <span class="serif">crea.</span>', 'Open, ask, <span class="serif">create.</span>')}</h2>
     </div>
     <div class="app-palco">
       <div class="app-finestra">{foto}
@@ -234,10 +171,10 @@ def pagina(lang: str) -> str:
          ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "OpenAI"]),
         ("code", "Code", T("Scrive programmi e siti.", "It writes programs and websites."),
          T("Descrivi un programma, un sito o un gioco: crea i file nella cartella che scegli, salva una copia prima di ogni modifica e chiede prima di ciò che non si annulla.", "Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit and asks before anything that can't be undone."),
-         ["Claude Code", "Ollama", "OpenRouter"]),
-        ("craft", "Craft", T("I tuoi file, scritti con l'IA.", "Your files, written with AI."),
-         T("Word, Excel, PowerPoint, PDF, codice. L'IA scrive live nel file, ogni modifica si annulla.", "Word, Excel, PowerPoint, PDF, code. AI writes live, every edit undoable."),
-         ["Word · Excel · PowerPoint", "PDF · Code", "Photo"]),
+         ["Claude Code", "Ollama", T("tutti i servizi cloud", "every cloud service")]),
+        ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
+         T("Word, Excel con le formule, PowerPoint con Presenta, PDF e codice come in VS Code con Esegui. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Word, Excel with formulas, PowerPoint with Present, PDFs, and code like VS Code with Run. The AI writes in the file while you watch, and every change can be undone."),
+         ["Word", "Excel", "PowerPoint", "PDF", T("Codice", "Code")]),
     ]
     pannelli = "".join(f'''
         <article class="modo modo-{k}">
@@ -257,6 +194,7 @@ def pagina(lang: str) -> str:
     </div>
   </section>
 '''
+
 
     voci_funzioni = [
         (T("Sceglie il modello", "It picks the model"), T("In Automatico usa il modello adatto alla domanda (foto, codice, ragionamento), preferendo quello già acceso.", "In Automatic it uses the right model for the question (photo, code, reasoning), preferring the one already running.")),
@@ -325,7 +263,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9", "Private beta · version 0.9")}</strong><p>{T("Per Windows, Mac (Intel e Apple) e Linux. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows, Mac (Intel and Apple) and Linux. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9", "Private beta · version 0.9")}</strong><p>{T("Per Windows e Linux; il Mac torna con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows and Linux; Mac returns with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
@@ -336,7 +274,7 @@ def pagina(lang: str) -> str:
 
     domande_dati = [
         (T("Quando potrò scaricare Nexus?", "When can I download Nexus?"), T("La beta privata è già partita: iscriviti e ti arriva un'email con il codice d'invito e il link per scaricarla.", "The private beta has already started: sign up and you'll get an email with your invite code and the download link.")),
-        (T("Che computer serve?", "What computer do I need?"), T("Windows, Mac (Intel o Apple) o Linux. Con 16 GB di RAM girano bene modelli fino a 9 miliardi di parametri; con meno si usano modelli più piccoli, oppure il cloud. Nexus ti dice quali vanno bene.", "Windows, Mac (Intel or Apple) or Linux. With 16 GB of RAM, models up to 9 billion parameters run well; with less you use smaller models, or the cloud. Nexus tells you which ones fit.")),
+        (T("Che computer serve?", "What computer do I need?"), T("Windows o Linux (il Mac torna con la 1.0). Con 16 GB di RAM girano bene modelli fino a 9 miliardi di parametri; con meno si usano modelli più piccoli, oppure il cloud. Nexus ti dice quali vanno bene.", "Windows or Linux (Mac returns with 1.0). With 16 GB of RAM, models up to 9 billion parameters run well; with less you use smaller models, or the cloud. Nexus tells you which ones fit.")),
         (T("Serve internet?", "Do I need internet?"), T("No, in Locale Nexus funziona anche offline. Internet serve per il Cloud, per cercare online, per scaricare i modelli e per gli aggiornamenti.", "No, in Local Nexus works offline. You need internet for Cloud, web search, downloading models and updates.")),
         (T("Dove finiscono le mie chat?", "Where do my chats go?"), T("Nella cartella di Nexus sul tuo PC. Nexus non ha un server suo e non raccoglie statistiche. In Locale i messaggi non lasciano il computer; in Cloud e in Code vanno solo al servizio che hai scelto.", "Into the Nexus folder on your PC. Nexus has no server of its own and collects no statistics. In Local your messages never leave the computer; in Cloud and Code they only go to the service you chose.")),
         (T("C'è in inglese?", "Is it in Italian too?"), T("Sì: l'interfaccia è in italiano e in inglese, e i modelli rispondono nella lingua in cui scrivi.", "Yes: the interface is in English and Italian, and the models answer in the language you write in.")),
@@ -359,7 +297,7 @@ def pagina(lang: str) -> str:
 <footer class="piede">
   <div class="gabbia">
     <div class="piede-marchio">
-      <a class="marchio" href="#control-room"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
+      <a class="marchio" href="#inizio"><img src="/img/logo.webp" width="28" height="28" alt="">Nexus</a>
       <p>{T("L'IA sul tuo PC. Locale quando vuoi, cloud quando serve.", "The AI on your PC. Local when you want, cloud when you need it.")}</p>
     </div>
     <nav class="piede-voci" aria-label="{T("Piè di pagina", "Footer")}">
@@ -382,14 +320,15 @@ def pagina(lang: str) -> str:
 <script src="/lib/lenis.min.js" defer></script>
 <script src="/nexus.js" defer></script>
 <script src="/movimento.js" defer></script>
-<script src="/script.js" defer></script>
 </body>
 </html>
 '''
-    corpo = control_room + app + modi + funzioni + confronto + lista + domande + "\n" + sez("contatore")
+    corpo = apertura + app + modi + funzioni + confronto + lista + domande + "\n" + sez("contatore")
     return testa + testata + corpo + piede
 
+
 if __name__ == "__main__":
+    # l'inglese e' la pagina principale (/), l'italiano sta in /it/
     for lang, file in [("en", "index.html"), ("it", "it/index.html")]:
         (RADICE / file).write_text(pagina(lang))
         print("scritto", file)
