@@ -228,6 +228,7 @@
   // - scrivendo l'email il disco accelera; quando premi il tasto fa un lampo e le risucchia (ti "prende" nella lista)
   let presa = 0, tenendo = false, giu = 0, gx = 0, gy = 0, mosso = 0, carica = 0, lampo = 0;
   const onde = [];
+  let centroX = innerWidth / 2, centroY = innerHeight * 0.42;   // dove sta il buco nero sullo schermo (lo aggiorna disegna)
   const apertura = tela.closest(".apertura");
   const interattivo = (el) => el.closest("input, button, a, form, label");
   apertura?.addEventListener("pointerdown", (e) => {
@@ -279,6 +280,7 @@
     const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
     const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
     const vicino = 130;
+    { const bb = tela.getBoundingClientRect(); centroX = bb.left + cx; centroY = bb.top + cy; }
     const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
     ctx.globalCompositeOperation = scuro ? "lighter" : "source-over";
     // le onde d'urto: una spinta alle palline, piu' forte vicino al punto di partenza
@@ -318,6 +320,73 @@
     if (!piano) avvia();
   }
   if (piano) requestAnimationFrame(disegna); else avvia();
+
+  // ---------- le scintille: cliccando in qualsiasi punto del sito nascono delle palline che restano li';
+  // quando torni su alla prima schermata volano tutte verso il buco nero e ci cadono dentro ----------
+  if (!piano && apertura) {
+    const strato = document.createElement("canvas");
+    strato.setAttribute("aria-hidden", "true");
+    strato.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8";
+    document.body.append(strato);
+    const c2 = strato.getContext("2d");
+    const scintille = [];
+    let gira = false;
+    const muovi = () => { if (!gira && scintille.length) { gira = true; requestAnimationFrame(passo); } };
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
+      const quante = 14 + Math.floor(Math.random() * 8);
+      for (let i = 0; i < quante && scintille.length < 400; i++) {
+        const ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 5;
+        scintille.push({ x: e.clientX, y: e.clientY + scrollY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
+          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, chiamata: false, attesa: 0 });
+      }
+      muovi();
+    });
+    addEventListener("scroll", muovi, { passive: true });
+    function passo(adesso) {
+      gira = false;
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+      if (strato.width !== Math.round(w * dpr) || strato.height !== Math.round(h * dpr)) { strato.width = Math.round(w * dpr); strato.height = Math.round(h * dpr); }
+      c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c2.clearRect(0, 0, w, h);
+      const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
+      c2.globalCompositeOperation = scuro ? "lighter" : "source-over";
+      // si torna a casa quando la prima schermata e' quasi tutta sullo schermo
+      const casa = apertura.getBoundingClientRect().bottom > h * 0.6;
+      for (let i = scintille.length - 1; i >= 0; i--) {
+        const p = scintille[i];
+        let sx = p.x, sy = p.y - scrollY;   // sullo schermo
+        if (casa && !p.chiamata) {
+          // quelle rimaste piu' giu' (o piu' su) partono dal bordo dello schermo, cosi' si vedono arrivare
+          p.chiamata = true; p.attesa = adesso + Math.random() * 450; p.x = sx; p.y = Math.max(-30 - Math.random() * 80, Math.min(h + 30 + Math.random() * 80, sy)); p.vx *= 0.3; p.vy *= 0.3;
+        }
+        if (p.chiamata) {
+          // vola verso il buco nero girandogli un po' attorno, sempre piu' veloce
+          sx = p.x; sy = p.y;
+          if (adesso > p.attesa) {
+            const dx = centroX - sx, dy = centroY - sy, dist = Math.hypot(dx, dy) || 1;
+            if (dist < 30 || adesso - p.attesa > 3500) { scintille.splice(i, 1); lampo = Math.min(1, lampo + 0.05); continue; }
+            const f = Math.min(5, 1.8 + 260 / dist), giro = Math.min(1, dist / 450);
+            p.vx += (dx / dist) * f + (-dy / dist) * giro; p.vy += (dy / dist) * f + (dx / dist) * giro;
+            p.vx *= 0.86; p.vy *= 0.86;
+          }
+          p.x += p.vx; p.y += p.vy; sx = p.x; sy = p.y;
+        } else {
+          // ferme dove sono nate, con un piccolo galleggiare
+          p.vx *= 0.92; p.vy *= 0.92; p.x += p.vx; p.y += p.vy;
+          sx = p.x + Math.sin(adesso / 900 + p.fase) * 3; sy = p.y - scrollY + Math.cos(adesso / 1100 + p.fase) * 3;
+        }
+        if (sy < -20 || sy > h + 20) continue;
+        c2.globalAlpha = 0.85;
+        c2.fillStyle = palette[p.c];
+        c2.shadowColor = palette[p.c]; c2.shadowBlur = 8;
+        c2.beginPath(); c2.arc(sx, sy, p.g, 0, Math.PI * 2); c2.fill();
+      }
+      c2.shadowBlur = 0; c2.globalAlpha = 1; c2.globalCompositeOperation = "source-over";
+      // si continua a disegnare finche' ci sono scintille (in pagina ferma basta muoverle quando galleggiano)
+      if (scintille.length) muovi();
+    }
+  }
 
   }
 
