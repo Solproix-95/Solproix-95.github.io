@@ -249,6 +249,8 @@
     const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
     const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
     const vicino = 130;
+    const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
+    ctx.globalCompositeOperation = scuro ? "lighter" : "source-over";
     for (const p of particelle) {
       const ang = p.a + (piano ? t : giro) * p.v * (1.25 - p.d) * 0.9 + (1 - arrivo) * 3;
       const d = p.d * stringi * (1 - 0.7 * s);
@@ -256,10 +258,11 @@
       const dx = x - px, dy = y - py, q = dx * dx + dy * dy;
       if (q < vicino * vicino && q > 0.01) { const dist = Math.sqrt(q), f = (1 - dist / vicino) ** 2 * 46; x += (dx / dist) * f; y += (dy / dist) * f; }
       const dietro = Math.sin(ang) < 0;
-      ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * p.l * (dietro ? 0.28 : 0.75) * (1.15 - p.d)));
+      ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * (0.35 + p.l * 0.65) * (dietro ? 0.5 : 1) * (1.35 - p.d * 0.7)));
       ctx.fillStyle = p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
-      ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.75 : 1), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.9 : 1.25), 0, Math.PI * 2); ctx.fill();
     }
+    ctx.globalCompositeOperation = "source-over";
     const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro) * arrivo + s3 * Math.hypot(w, h);
     ctx.globalAlpha = 1;
     const anello = ctx.createLinearGradient(cx - raggio, cy - raggio, cx + raggio, cy + raggio);
