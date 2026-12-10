@@ -84,14 +84,12 @@
 
   // ---------- le celle entrano a gruppi ----------
   gsap.utils.toArray(".celle").forEach((g) => gsap.from(g.querySelectorAll(".cella"), { y: 24, autoAlpha: 0, duration: MEDIA, ease: CURVA, stagger: 0.07,
-    scrollTrigger: { trigger: g, start: "top 85%" } }));
+    scrollTrigger: { trigger: g, start: "top bottom-=40" } }));
 
-  // ---------- le card dei tre modi entrano con un taglio che si apre ----------
-  gsap.utils.toArray(".modo").forEach((m, i) => {
-    gsap.from(m, { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)", autoAlpha: 0, y: 24,
-      duration: MEDIA, ease: CURVA, delay: i * 0.08,
-      scrollTrigger: { trigger: m, start: "top 85%" } });
-  });
+  // ---------- le card dei modi: entrano appena spuntano dal fondo dello schermo, svelte e a coppie ----------
+  gsap.set(".modo", { autoAlpha: 0, y: 30 });
+  ScrollTrigger.batch(".modo", { start: "top bottom-=40", once: true,
+    onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.5, ease: CURVA, stagger: 0.06, overwrite: true }) });
 
   // le misure cambiano quando arrivano font e immagini: si ricalcola
   addEventListener("load", () => ScrollTrigger.refresh());
