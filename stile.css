@@ -400,3 +400,249 @@ html:not(.gsap-pronto) .app-foto:nth-child(1) { order: 1; } html:not(.gsap-pront
 html:not(.gsap-pronto) .app-foto:nth-child(2) { order: 3; } html:not(.gsap-pronto) .app-passo:nth-child(2) { order: 4; margin-bottom: var(--s-6); }
 html:not(.gsap-pronto) .app-foto:nth-child(3) { order: 5; } html:not(.gsap-pronto) .app-passo:nth-child(3) { order: 6; margin-bottom: var(--s-6); }
 html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pronto) .app-passo:nth-child(4) { order: 8; }
+
+
+/* ============================================================
+   CONTROL ROOM — L'esperienza interattiva
+   ============================================================ */
+.control-room {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--linea);
+  padding-top: 60px; /* Spazio per l'header */
+}
+
+.control-room .gabbia {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Nucleo Canvas */
+.cr-nucleo-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none; /* Il mouse passa attraverso per il canvas */
+}
+
+.cr-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cr-svg-fallback {
+  display: none;
+  width: 200px;
+  height: 200px;
+  color: var(--iri-b);
+}
+
+/* Header e Testi */
+.cr-header {
+  margin-bottom: var(--s-6);
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.cr-tagline {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--tenue);
+  margin-top: var(--s-3);
+  height: 1.5em; /* Evita layout shift */
+  transition: opacity 0.4s ease;
+}
+
+.cr-tagline span {
+  display: block;
+  animation: fadeIn 0.6s var(--morbido) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tab in Vetro */
+.cr-tabs {
+  display: flex;
+  gap: 8px;
+  background: rgba(13, 13, 17, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--linea);
+  padding: 6px;
+  border-radius: var(--r-pillola);
+  margin-bottom: var(--s-6);
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.cr-tab {
+  background: none;
+  border: none;
+  color: var(--tenue);
+  font-family: var(--corpo);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: var(--r-pillola);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s var(--morbido);
+  position: relative;
+}
+
+.cr-tab:hover {
+  color: var(--testo);
+}
+
+.cr-tab[aria-selected="true"] {
+  background: var(--testo);
+  color: var(--tasto-testo);
+  box-shadow: 0 4px 20px -5px rgba(255, 255, 255, 0.3);
+}
+
+.cr-tab-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Pannelli */
+.cr-panels {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  min-height: 200px; /* Evita salti */
+  pointer-events: auto;
+  margin-bottom: var(--s-6);
+}
+
+.cr-panels [role="tabpanel"] {
+  animation: fadeIn 0.5s var(--morbido) both;
+}
+
+.cr-panel-title {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.cr-panel-title .serif {
+  color: var(--tenue);
+  font-weight: 400;
+}
+
+.cr-panels p {
+  color: var(--tenue);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.cr-panel-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cr-panel-list li {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-pillola);
+  color: var(--testo);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* CTA */
+.cr-cta {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.bottone.vuoto {
+  background: none;
+  color: var(--testo);
+  border-color: var(--linea);
+}
+
+.bottone.vuoto:hover {
+  border-color: var(--tenue);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cr-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: var(--r-medio);
+    border: none;
+    background: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+  
+  .cr-tab {
+    padding: 8px 14px;
+    font-size: 13px;
+    border: 1px solid var(--linea);
+  }
+
+  .cr-tab[aria-selected="true"] {
+    background: var(--tasto);
+    color: var(--tasto-testo);
+  }
+
+  .cr-cta {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .cr-cta a {
+    width: 100%;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .cr-canvas { display: none; }
+  .cr-svg-fallback { display: block; }
+  .cr-tagline span { animation: none; }
+}
