@@ -331,7 +331,7 @@
     document.body.append(strato);
     const c2 = strato.getContext("2d");
     const scintille = [];
-    let gira = false, ultimoScroll = scrollY, scia = 0;
+    let gira = false, ultimoScroll = scrollY;
     const muovi = () => { if (!gira && scintille.length) { gira = true; requestAnimationFrame(passo); } };
     document.addEventListener("click", (e) => {
       if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
@@ -359,20 +359,73 @@
       aggiunte.push(q);
       return q;
     }
-    // tutte insieme partono in fila: per colore, e dentro lo stesso colore prima le piu' vicine
-    // le palline hanno tre momenti: ferme nella pagina dove le hai create; "sciame" quando risali (si radunano sullo
-    // schermo e viaggiano con te, ferme se ti fermi); "casa" quando torni alla prima schermata (lo sciame vola compatto
-    // al buco nero) e da li' ognuna si apre verso il suo posto sul disco, vicino a quelle del suo colore
+    // le palline hanno quattro momenti: ferme nella pagina dove le hai create; "binario" quando risali: scorrono lungo i
+    // bordi di scritte e riquadri (salgono un lato, in cima saltano al bordo di sotto del pezzo sopra), solo mentre
+    // scorri; "sale" se sopra non c'e' piu' niente (restano con te); "disco" quando torni alla prima schermata: in fila,
+    // per colore, ognuna va al suo posto sul disco
     const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-    const inSchermo = (p, h) => { p.sx = p.x; p.sy = Math.max(-160, Math.min(h + 160, p.y - scrollY)); p.svx = 0; p.svy = 0; };
+    // i bordi: i rettangoli delle cose della pagina (in coordinate della pagina), un po' allargati
+    let bordi = [], bordiQuando = -1e9;
+    function prendiBordi(adesso) {
+      if (adesso - bordiQuando < 600) return;
+      bordiQuando = adesso;
+      const m = 9;
+      bordi = [...document.querySelectorAll("main h2, main h3, main p, main li, main .modo, main table, main img, main .bottone, main summary, main input, footer p")]
+        .filter((el) => !el.closest(".apertura, .nastro"))
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 24 && r.height > 8)
+        .map((r) => ({ x: r.left - m, y: r.top + scrollY - m, w: r.width + 2 * m, h: r.height + 2 * m }));
+    }
+    // un punto del bordo: t parte dall'angolo in alto a sinistra e gira in senso orario
+    function punto(r, t) {
+      const P = 2 * (r.w + r.h); t = ((t % P) + P) % P;
+      if (t < r.w) return [r.x + t, r.y];
+      if (t < r.w + r.h) return [r.x + r.w, r.y + t - r.w];
+      if (t < 2 * r.w + r.h) return [r.x + r.w - (t - r.w - r.h), r.y + r.h];
+      return [r.x, r.y + r.h - (t - 2 * r.w - r.h)];
+    }
+    // sale il lato piu' vicino: sul lato sinistro in senso orario (fino all'angolo in alto a sinistra),
+    // sul destro al contrario (fino all'angolo in alto a destra); da sotto si va verso il lato piu' vicino
+    function saliSu(p, r, px, py) {
+      const x = Math.max(r.x, Math.min(r.x + r.w, px)), y = Math.max(r.y, Math.min(r.y + r.h, py));
+      const d = [y - r.y, r.x + r.w - x, r.y + r.h - y, x - r.x], lato = d.indexOf(Math.min(...d));
+      if (lato === 0) return false;
+      const P = 2 * (r.w + r.h);
+      if (lato === 1) { p.t = r.w + (y - r.y); p.dir = -1; p.fine = r.w; }
+      else if (lato === 3) { p.t = 2 * r.w + r.h + (r.y + r.h - y); p.dir = 1; p.fine = P; }
+      else { p.t = r.w + r.h + (r.x + r.w - x); const sx = x < r.x + r.w / 2; p.dir = sx ? 1 : -1; p.fine = sx ? P : r.w; }
+      p.r = r; p.modo = "binario";
+      return true;
+    }
+    // salta al pezzo sopra: quello il cui bordo di sotto e' piu' vicino all'angolo dove e' arrivata
+    function salta(p, cx, cy) {
+      let meglio = null, voto = 1e9;
+      for (const r of bordi) {
+        if (r === p.r || r.y + r.h > cy - 2) continue;
+        const dx = cx < r.x ? r.x - cx : cx > r.x + r.w ? cx - r.x - r.w : 0, v = (cy - r.y - r.h) + dx * 0.7;
+        if (v < voto) { voto = v; meglio = r; }
+      }
+      if (!meglio || voto > 1200) { p.modo = "sale"; return; }
+      saliSu(p, meglio, Math.max(meglio.x, Math.min(meglio.x + meglio.w, cx)), meglio.y + meglio.h);
+    }
+    function entraNelBinario(p) {
+      let meglio = null, dist = 1e9;
+      for (const r of bordi) {
+        const dx = Math.max(r.x - p.x, 0, p.x - r.x - r.w), dy = Math.max(r.y - p.y, 0, p.y - r.y - r.h), d = Math.hypot(dx, dy);
+        if (d < dist) { dist = d; meglio = r; }
+      }
+      p.sx = p.x; p.sy = p.y - scrollY; p.svx = 0; p.svy = 0;
+      if (!meglio) { p.modo = "sale"; return; }
+      if (!saliSu(p, meglio, p.x, p.y)) salta(p, p.x, meglio.y);
+    }
     function portaACasa(adesso, h) {
-      const via = scintille.filter((p) => p.modo !== "casa" && p.modo !== "disco");
+      const via = scintille.filter((p) => p.modo !== "disco");
       if (!via.length) return;
-      via.forEach((p) => { if (p.modo !== "sciame") inSchermo(p, h); });
-      via.sort((a, b) => a.c - b.c || a.fase - b.fase);
+      via.forEach((p) => { if (!p.modo) { p.sx = p.x; p.sy = p.y - scrollY; } p.sy = Math.max(-160, Math.min(h + 160, p.sy)); });
+      via.sort((a, b) => a.c - b.c || a.sy - b.sy);
       const quanti = [0, 0, 0, 0], totali = [0, 0, 0, 0];
       via.forEach((p) => totali[p.c]++);
-      via.forEach((p) => { p.modo = "casa"; p.da = adesso; p.posto = postoSulDisco(p.c, quanti[p.c]++, totali[p.c]); });
+      via.forEach((p, k) => { p.modo = "disco"; p.parte = adesso + k * 22; p.ax = p.sx; p.ay = p.sy; p.posto = postoSulDisco(p.c, quanti[p.c]++, totali[p.c]); });
     }
     // ogni pallina tira verso un punto (con una molla morbida): cosi' la strada e' sempre fluida
     const tira = (p, tx, ty, forza, attrito) => { p.svx = (p.svx + (tx - p.sx) * forza) * attrito; p.svy = (p.svy + (ty - p.sy) * forza) * attrito; p.sx += p.svx; p.sy += p.svy; };
@@ -387,29 +440,36 @@
       // a casa quando la prima schermata e' tornata (il buco nero non e' piu' gonfio)
       const casa = (window.__risucchio || 0) < 0.3;
       const mosso = scrollY - ultimoScroll; ultimoScroll = scrollY;
-      scia = Math.max(-90, Math.min(90, scia * 0.88 + (mosso < 0 ? -mosso * 0.25 : 0)));
+      if (mosso < 0) prendiBordi(adesso);
       if (casa) portaACasa(adesso, h);
-      // il centro dello sciame sullo schermo: in basso al centro, un po' indietro (la scia) mentre sali
-      const cx = w * 0.5, cy = h * 0.66 + scia;
       for (let i = scintille.length - 1; i >= 0; i--) {
         const p = scintille[i];
         let sx, sy;
-        if (!p.modo && mosso < 0) { p.modo = "sciame"; inSchermo(p, h); }
-        else if (p.modo === "sciame" && mosso > 0) { p.modo = undefined; p.x = p.sx; p.y = p.sy + scrollY; }
-        if (p.modo === "sciame") {
-          const r = 24 + p.raggio * 110, a = p.fase;
-          tira(p, cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.55, 0.012, 0.9);
+        if (!p.modo && mosso < 0) entraNelBinario(p);
+        if (p.modo === "binario") {
+          // avanza lungo il bordo solo mentre risali (piu' svelta della pagina, cosi' resta sullo schermo)
+          // non scappa in alto: avanza solo se il suo punto e' ancora nella parte bassa dello schermo
+          if (mosso < 0 && punto(p.r, p.t)[1] - scrollY > h * 0.3) {
+            p.t += p.dir * -mosso * 1.3;
+            if ((p.dir > 0 && p.t >= p.fine) || (p.dir < 0 && p.t <= p.fine)) {
+              const [cx, cy] = punto(p.r, p.fine);
+              salta(p, cx, cy);
+            }
+          }
+          if (p.modo === "binario") {
+            const [tx, ty] = punto(p.r, p.t);
+            tira(p, tx, ty - scrollY, 0.16, 0.62);
+          }
           sx = p.sx; sy = p.sy;
-        } else if (p.modo === "casa") {
-          // lo sciame stringe e vola al buco nero; arrivata (o dopo un po'), la pallina parte verso il suo posto sul disco
-          const r = 8 + p.raggio * 40, a = p.fase + (adesso - p.da) / 700;
-          tira(p, centroX + Math.cos(a) * r, centroY + Math.sin(a) * r * 0.6, 0.018, 0.87);
-          if (Math.hypot(p.sx - centroX, p.sy - centroY) < 60 || adesso - p.da > 2600) { p.modo = "disco"; p.parte = adesso; p.ax = p.sx; p.ay = p.sy; }
+        } else if (p.modo === "sale") {
           sx = p.sx; sy = p.sy;
         } else if (p.modo === "disco") {
-          const t = Math.min(1, (adesso - p.parte) / 900), e = curva(t), q = p.posto;
-          if (t >= 1) { q.attesa = 0; scintille.splice(i, 1); continue; }
-          sx = p.ax + (telaX + q.x - p.ax) * e; sy = p.ay + (telaY + q.y - p.ay) * e;
+          if (adesso < p.parte) { sx = p.ax; sy = p.ay; }
+          else {
+            const t = Math.min(1, (adesso - p.parte) / 1100), e = curva(t), q = p.posto;
+            if (t >= 1) { q.attesa = 0; scintille.splice(i, 1); continue; }
+            sx = p.ax + (telaX + q.x - p.ax) * e; sy = p.ay + (telaY + q.y - p.ay) * e;
+          }
         } else {
           // ferma dove e' nata, con un piccolo galleggiare
           p.vx *= 0.92; p.vy *= 0.92; p.x += p.vx; p.y += p.vy;
