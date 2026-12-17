@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.5"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.8"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 # impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
@@ -34,7 +34,7 @@ def pagina(lang: str) -> str:
         {"@context": "https://schema.org", "@type": "SoftwareApplication",
          "name": "Nexus", "alternateName": ["Nexus IA", "Nexus AI"],
          "url": SITO + T("/it/", "/"), "inLanguage": lang,
-         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, Linux",
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows",
          "softwareVersion": VERSIONE,
          "description": T("App per usare l'intelligenza artificiale sul proprio computer, anche senza internet, con i modelli nel cloud quando serve e Code per creare programmi e siti.",
                           "App to use AI on your own computer, even without internet, with cloud models when needed and Code to build programs and websites."),
@@ -123,7 +123,7 @@ def pagina(lang: str) -> str:
   <section class="apertura" data-scena="apertura">
     <canvas id="disco" aria-hidden="true"></canvas>
     <div class="gabbia">
-      <span class="etichetta">{T("Beta privata", "Private beta")} · Windows · Linux · v<span id="versione">{VERSIONE}</span></span>
+      <span class="etichetta">{T("Beta privata", "Private beta")} · Windows · v<span id="versione">{VERSIONE}</span></span>
       <h1 class="titolo-apertura"><span class="riga">{T("La tua IA.", "Your AI.")}</span><span class="riga serif">{T("Sul tuo PC.", "On your PC.")}</span></h1>
       <p class="sotto">{T("Un'app per usare l'intelligenza artificiale sul tuo computer, anche senza internet. Quando serve più potenza passa al cloud; con Code scrive programmi e siti, con Craft i tuoi documenti.", "An app to use AI on your own computer, even without internet. When you need more power it moves to the cloud; with Code it writes programs and websites, with Craft your documents.")}</p>
       <div class="azioni">
@@ -179,7 +179,7 @@ def pagina(lang: str) -> str:
          T("Descrivi un programma, un sito o un gioco: crea i file nella cartella che scegli, salva una copia prima di ogni modifica e chiede prima di ciò che non si annulla.", "Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit and asks before anything that can't be undone."),
          ["Claude Code", "Ollama", T("tutti i servizi cloud", "every cloud service")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
-         T("Word, Excel con le formule, PowerPoint con Presenta, PDF e codice come in VS Code con Esegui. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Word, Excel with formulas, PowerPoint with Present, PDFs, and code like VS Code with Run. The AI writes in the file while you watch, and every change can be undone."),
+         T("Word, Excel con oltre 680 formule, PowerPoint con Presenta, PDF da annotare e firmare, e codice come in VS Code con il terminale vero. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Word, Excel with 680+ formulas, PowerPoint with Present, PDFs to annotate and sign, and code like VS Code with a real terminal. The AI writes in the file while you watch, and every change can be undone."),
          ["Word", "Excel", "PowerPoint", "PDF", T("Codice", "Code")]),
     ]
     pannelli = "".join(f'''
@@ -269,7 +269,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9", "Private beta · version 0.9")}</strong><p>{T("Per Windows e Linux; il Mac torna con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows and Linux; Mac returns with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.8", "Private beta · version 0.9.8")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
@@ -280,7 +280,7 @@ def pagina(lang: str) -> str:
 
     domande_dati = [
         (T("Quando potrò scaricare Nexus?", "When can I download Nexus?"), T("La beta privata è già partita: iscriviti e ti arriva un'email con il codice d'invito e il link per scaricarla.", "The private beta has already started: sign up and you'll get an email with your invite code and the download link.")),
-        (T("Che computer serve?", "What computer do I need?"), T("Windows o Linux (il Mac torna con la 1.0). Con 16 GB di RAM girano bene modelli fino a 9 miliardi di parametri; con meno si usano modelli più piccoli, oppure il cloud. Nexus ti dice quali vanno bene.", "Windows or Linux (Mac returns with 1.0). With 16 GB of RAM, models up to 9 billion parameters run well; with less you use smaller models, or the cloud. Nexus tells you which ones fit.")),
+        (T("Che computer serve?", "What computer do I need?"), T("Windows (Mac e Linux arrivano con la 1.0). Con 16 GB di RAM girano bene modelli fino a 9 miliardi di parametri; con meno si usano modelli più piccoli, oppure il cloud. Nexus ti dice quali vanno bene.", "Windows (Mac and Linux arrive with 1.0). With 16 GB of RAM, models up to 9 billion parameters run well; with less you use smaller models, or the cloud. Nexus tells you which ones fit.")),
         (T("Serve internet?", "Do I need internet?"), T("No, in Locale Nexus funziona anche offline. Internet serve per il Cloud, per cercare online, per scaricare i modelli e per gli aggiornamenti.", "No, in Local Nexus works offline. You need internet for Cloud, web search, downloading models and updates.")),
         (T("Dove finiscono le mie chat?", "Where do my chats go?"), T("Nella cartella di Nexus sul tuo PC. Nexus non ha un server suo e non raccoglie statistiche. In Locale i messaggi non lasciano il computer; in Cloud e in Code vanno solo al servizio che hai scelto.", "Into the Nexus folder on your PC. Nexus has no server of its own and collects no statistics. In Local your messages never leave the computer; in Cloud and Code they only go to the service you chose.")),
         (T("C'è in inglese?", "Is it in Italian too?"), T("Sì: l'interfaccia è in italiano e in inglese, e i modelli rispondono nella lingua in cui scrivi.", "Yes: the interface is in English and Italian, and the models answer in the language you write in.")),
