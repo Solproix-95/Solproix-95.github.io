@@ -340,7 +340,7 @@
       for (let i = 0; i < quante && scintille.length < 160; i++) {
         const ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 5;
         scintille.push({ x: e.clientX, y: e.clientY + scrollY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
-          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, raggio: Math.sqrt(Math.random()), quota: 0.2 + Math.random() * 0.55 });
+          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, raggio: Math.sqrt(Math.random()) });
       }
       muovi();
     });
@@ -359,65 +359,22 @@
       aggiunte.push(q);
       return q;
     }
-    // le palline hanno quattro momenti: ferme nella pagina dove le hai create; "binario" quando risali: scorrono lungo i
-    // bordi di scritte e riquadri (salgono un lato, in cima saltano al bordo di sotto del pezzo sopra), solo mentre
-    // scorri; "sale" se sopra non c'e' piu' niente (restano con te); "disco" quando torni alla prima schermata: in fila,
-    // per colore, ognuna va al suo posto sul disco
+    // le palline hanno tre momenti: ferme nella pagina dove le hai create; "lato" quando risali: vanno in fila ai due
+    // lati dello schermo (quelle nate a sinistra a sinistra, le altre a destra) e ondeggiano solo mentre scorri, ferme se
+    // ti fermi; "disco" quando torni alla prima schermata: in fila, per colore, ognuna va al suo posto sul disco
     const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-    // i bordi: i rettangoli delle cose della pagina (in coordinate della pagina), un po' allargati
-    let bordi = [], bordiQuando = -1e9;
-    function prendiBordi(adesso) {
-      if (adesso - bordiQuando < 600) return;
-      bordiQuando = adesso;
-      const m = 9;
-      bordi = [...document.querySelectorAll("main h2, main h3, main p, main li, main .modo, main table, main img, main .bottone, main summary, main input, footer p")]
-        .filter((el) => !el.closest(".apertura, .nastro"))
-        .map((el) => el.getBoundingClientRect())
-        .filter((r) => r.width > 24 && r.height > 8)
-        .map((r) => ({ x: r.left - m, y: r.top + scrollY - m, w: r.width + 2 * m, h: r.height + 2 * m }));
-    }
-    // un punto del bordo: t parte dall'angolo in alto a sinistra e gira in senso orario
-    function punto(r, t) {
-      const P = 2 * (r.w + r.h); t = ((t % P) + P) % P;
-      if (t < r.w) return [r.x + t, r.y];
-      if (t < r.w + r.h) return [r.x + r.w, r.y + t - r.w];
-      if (t < 2 * r.w + r.h) return [r.x + r.w - (t - r.w - r.h), r.y + r.h];
-      return [r.x, r.y + r.h - (t - 2 * r.w - r.h)];
-    }
-    // sale il lato piu' vicino: sul lato sinistro in senso orario (fino all'angolo in alto a sinistra),
-    // sul destro al contrario (fino all'angolo in alto a destra); da sotto si va verso il lato piu' vicino
-    function saliSu(p, r, px, py) {
-      const x = Math.max(r.x, Math.min(r.x + r.w, px)), y = Math.max(r.y, Math.min(r.y + r.h, py));
-      const d = [y - r.y, r.x + r.w - x, r.y + r.h - y, x - r.x], lato = d.indexOf(Math.min(...d));
-      if (lato === 0) return false;
-      const P = 2 * (r.w + r.h);
-      if (lato === 1) { p.t = r.w + (y - r.y); p.dir = -1; p.fine = r.w; }
-      else if (lato === 3) { p.t = 2 * r.w + r.h + (r.y + r.h - y); p.dir = 1; p.fine = P; }
-      else { p.t = r.w + r.h + (r.x + r.w - x); const sx = x < r.x + r.w / 2; p.dir = sx ? 1 : -1; p.fine = sx ? P : r.w; }
-      p.r = r; p.modo = "binario";
-      return true;
-    }
-    // salta al pezzo sopra: quello il cui bordo di sotto e' piu' vicino all'angolo dove e' arrivata
-    function salta(p, cx, cy) {
-      let meglio = null, voto = 1e9;
-      for (const r of bordi) {
-        // solo pezzi il cui bordo di sotto e' sullo schermo: niente salti fuori vista
-        if (r === p.r || r.y + r.h > cy - 2 || r.y + r.h - scrollY < innerHeight * p.quota * 0.6) continue;
-        const dx = cx < r.x ? r.x - cx : cx > r.x + r.w ? cx - r.x - r.w : 0, v = (cy - r.y - r.h) + dx * 0.7;
-        if (v < voto) { voto = v; meglio = r; }
+    let onda = 0, forzaOnda = 0;
+    // il posto in fila di ogni pallina sul suo lato (dall'alto in basso, nell'ordine in cui arrivano)
+    function mettiInFila(w) {
+      for (const lato of [0, 1]) {
+        const fila = scintille.filter((p) => p.modo === "lato" && p.lato === lato).sort((a, b) => a.ordine - b.ordine);
+        fila.forEach((p, k) => { p.k = k; p.n = fila.length; });
       }
-      if (!meglio) { if (!bordi.some((r) => r.y + r.h < cy - 2)) p.modo = "sale"; return; }
-      saliSu(p, meglio, Math.max(meglio.x, Math.min(meglio.x + meglio.w, cx)), meglio.y + meglio.h);
     }
-    function entraNelBinario(p) {
-      let meglio = null, dist = 1e9;
-      for (const r of bordi) {
-        const dx = Math.max(r.x - p.x, 0, p.x - r.x - r.w), dy = Math.max(r.y - p.y, 0, p.y - r.y - r.h), d = Math.hypot(dx, dy);
-        if (d < dist) { dist = d; meglio = r; }
-      }
-      p.sx = p.x; p.sy = p.y - scrollY; p.svx = 0; p.svy = 0;
-      if (!meglio) { p.modo = "sale"; return; }
-      if (!saliSu(p, meglio, p.x, p.y)) salta(p, p.x, meglio.y);
+    let ordini = 0;
+    function vaiAlLato(p, w) {
+      p.sx = p.x; p.sy = Math.max(-60, Math.min(innerHeight + 60, p.y - scrollY)); p.svx = 0; p.svy = 0;
+      p.lato = p.x < w / 2 ? 0 : 1; p.ordine = p.sy + (ordini++) * 0.001; p.modo = "lato";
     }
     function portaACasa(adesso, h) {
       const via = scintille.filter((p) => p.modo !== "disco");
@@ -441,28 +398,20 @@
       // a casa quando la prima schermata e' tornata (il buco nero non e' piu' gonfio)
       const casa = (window.__risucchio || 0) < 0.3;
       const mosso = scrollY - ultimoScroll; ultimoScroll = scrollY;
-      if (mosso < 0) prendiBordi(adesso);
+      // l'onda avanza solo mentre risali; quando ti fermi resta com'e'
+      if (mosso < 0) { onda += -mosso * 0.012; forzaOnda = Math.min(1, forzaOnda + -mosso * 0.004); } else forzaOnda *= 0.96;
       if (casa) portaACasa(adesso, h);
+      let nuove = false;
       for (let i = scintille.length - 1; i >= 0; i--) {
         const p = scintille[i];
         let sx, sy;
-        if (!p.modo && mosso < 0) entraNelBinario(p);
-        if (p.modo === "binario") {
-          // avanza lungo il bordo solo mentre risali (piu' svelta della pagina, cosi' resta sullo schermo)
-          // non scappa in alto: avanza solo se il suo punto e' ancora nella parte bassa dello schermo
-          if (mosso < 0 && punto(p.r, p.t)[1] - scrollY > h * p.quota) {
-            p.t += p.dir * -mosso * 1.3;
-            if ((p.dir > 0 && p.t >= p.fine) || (p.dir < 0 && p.t <= p.fine)) {
-              const [cx, cy] = punto(p.r, p.fine);
-              salta(p, cx, cy);
-            }
-          }
-          if (p.modo === "binario") {
-            const [tx, ty] = punto(p.r, p.t);
-            tira(p, tx, ty - scrollY, 0.16, 0.62);
-          }
-          sx = p.sx; sy = p.sy;
-        } else if (p.modo === "sale") {
+        if (!p.modo && mosso < 0) { vaiAlLato(p, w); nuove = true; }
+        if (p.modo === "lato") {
+          // in fila sul suo lato, a meta' del margine; l'onda sposta la fila a serpente
+          const margine = Math.max(12, Math.min(60, (w - 1360) / 4 + 20));
+          const y = p.n === undefined ? p.sy : h * (0.14 + 0.72 * (p.n > 1 ? p.k / (p.n - 1) : 0.5));
+          const x = (p.lato ? w - margine : margine) + Math.sin(onda + y * 0.018) * (3 + 9 * forzaOnda) * (p.lato ? -1 : 1);
+          tira(p, x, y, 0.07, 0.78);
           sx = p.sx; sy = p.sy;
         } else if (p.modo === "disco") {
           if (adesso < p.parte) { sx = p.ax; sy = p.ay; }
@@ -481,6 +430,7 @@
         c2.fillStyle = palette[p.c];
         c2.beginPath(); c2.arc(sx, sy, p.g, 0, Math.PI * 2); c2.fill();
       }
+      if (nuove) mettiInFila(w);
       c2.globalAlpha = 1; c2.globalCompositeOperation = "source-over";
       // si continua a disegnare finche' ci sono scintille (in pagina ferma basta muoverle quando galleggiano)
       if (scintille.length) muovi();
