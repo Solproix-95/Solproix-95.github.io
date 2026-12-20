@@ -340,7 +340,7 @@
       for (let i = 0; i < quante && scintille.length < 160; i++) {
         const ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 5;
         scintille.push({ x: e.clientX, y: e.clientY + scrollY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
-          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, raggio: Math.sqrt(Math.random()) });
+          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, raggio: Math.sqrt(Math.random()), quota: 0.2 + Math.random() * 0.55 });
       }
       muovi();
     });
@@ -401,11 +401,12 @@
     function salta(p, cx, cy) {
       let meglio = null, voto = 1e9;
       for (const r of bordi) {
-        if (r === p.r || r.y + r.h > cy - 2) continue;
+        // solo pezzi il cui bordo di sotto e' sullo schermo: niente salti fuori vista
+        if (r === p.r || r.y + r.h > cy - 2 || r.y + r.h - scrollY < innerHeight * p.quota * 0.6) continue;
         const dx = cx < r.x ? r.x - cx : cx > r.x + r.w ? cx - r.x - r.w : 0, v = (cy - r.y - r.h) + dx * 0.7;
         if (v < voto) { voto = v; meglio = r; }
       }
-      if (!meglio || voto > 1200) { p.modo = "sale"; return; }
+      if (!meglio) { if (!bordi.some((r) => r.y + r.h < cy - 2)) p.modo = "sale"; return; }
       saliSu(p, meglio, Math.max(meglio.x, Math.min(meglio.x + meglio.w, cx)), meglio.y + meglio.h);
     }
     function entraNelBinario(p) {
@@ -449,7 +450,7 @@
         if (p.modo === "binario") {
           // avanza lungo il bordo solo mentre risali (piu' svelta della pagina, cosi' resta sullo schermo)
           // non scappa in alto: avanza solo se il suo punto e' ancora nella parte bassa dello schermo
-          if (mosso < 0 && punto(p.r, p.t)[1] - scrollY > h * 0.3) {
+          if (mosso < 0 && punto(p.r, p.t)[1] - scrollY > h * p.quota) {
             p.t += p.dir * -mosso * 1.3;
             if ((p.dir > 0 && p.t >= p.fine) || (p.dir < 0 && p.t <= p.fine)) {
               const [cx, cy] = punto(p.r, p.fine);
