@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.9"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.12"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 # impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
@@ -176,8 +176,8 @@ def pagina(lang: str) -> str:
          T("Incolli la chiave di un servizio. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno, risponde il PC.", "Paste a service's key. If one hits its limit Nexus moves to the next; if none answers, your PC does."),
          ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "OpenAI"]),
         ("code", "Code", T("Scrive programmi e siti.", "It writes programs and websites."),
-         T("Descrivi un programma, un sito o un gioco: crea i file nella cartella che scegli, salva una copia prima di ogni modifica e chiede prima di ciò che non si annulla.", "Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit and asks before anything that can't be undone."),
-         ["Claude Code", "Ollama", T("tutti i servizi cloud", "every cloud service")]),
+         T("Descrivi un programma, un sito o un gioco: crea i file nella cartella che scegli, salva una copia prima di ogni modifica, chiede prima di ciò che non si annulla e la volta dopo riprende da dove era rimasto.", "Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit, asks before anything that can't be undone and next time picks up where it left off."),
+         [T("niente da installare", "nothing to install"), "Ollama", T("tutti i servizi cloud", "every cloud service")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
          T("Word, Excel con oltre 680 formule, PowerPoint con Presenta, PDF da annotare e firmare, e codice come in VS Code con il terminale vero. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Word, Excel with 680+ formulas, PowerPoint with Present, PDFs to annotate and sign, and code like VS Code with a real terminal. The AI writes in the file while you watch, and every change can be undone."),
          ["Word", "Excel", "PowerPoint", "PDF", T("Codice", "Code")]),
@@ -208,7 +208,9 @@ def pagina(lang: str) -> str:
         (T("Ricorda e impara", "It remembers and learns"), T("La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.", "Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.")),
         (T("Progetti", "Projects"), T("Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.", "They group chats; with a folder or a GitHub repository, Nexus works there with your permission.")),
         (T("Internet e collegamenti", "Web and connections"), T("Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.", "It searches the web citing sources, and reads GitHub and Notion once you sign in.")),
-        (T("Chat lunghe", "Long chats"), T("Il modello rilegge da solo l'inizio della chat quando serve, anche quelli piccoli.", "The model rereads the start of the chat on its own when needed, small ones too.")),
+        (T("Chat lunghe", "Long chats"), T("Quando la chat diventa lunga, il modello la riassume da solo e tiene a mente quello che serve, anche quelli piccoli.", "When a chat gets long, the model summarizes it on its own and keeps what matters in mind, small ones too.")),
+        (T("Schermo diviso", "Split screen"), T("Trascina una chat o Craft verso destra e si apre accanto: leggi e scrivi in tutte e due.", "Drag a chat or Craft to the right and it opens alongside: read and write in both.")),
+        (T("Leggero sul PC", "Light on your PC"), T("Ai modelli sul computer dà istruzioni brevi: rispondono più in fretta e restano sul punto.", "It gives models on your computer short instructions: they answer faster and stay on point.")),
     ]
     elenco_funzioni = "".join(f"""
           <div><dt>{t}</dt><dd>{d}</dd></div>""" for t, d in voci_funzioni)
@@ -269,7 +271,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.9", "Private beta · version 0.9.9")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.12", "Private beta · version 0.9.12")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
@@ -330,7 +332,7 @@ def pagina(lang: str) -> str:
 </html>
 '''
     # il nastro: due righe di parole giganti che scorrono (solo decorazione: le stesse cose sono scritte sotto)
-    nomi = ["Ollama", "LM Studio", "NVIDIA", "Groq", "Gemini", "OpenRouter", "Mistral", "DeepSeek", "Claude Code"]
+    nomi = ["Ollama", "LM Studio", "NVIDIA", "Groq", "Gemini", "OpenRouter", "Mistral", "DeepSeek", "Anthropic"]
     modi4 = [T("Locale", "Local"), "Cloud", "Code", "Craft"]
     riga_n = lambda parole: "".join(f"<span>{x}</span><i>✦</i>" for x in parole)
     nastro = f'''
