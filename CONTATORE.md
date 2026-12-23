@@ -40,7 +40,7 @@ const FIREBASE_API_KEY = "AIza...";
 La `apiKey` di Firebase per il web non è una password: è fatta per stare nelle pagine. A proteggere i dati sono le regole del punto 2.
 
 ## 4. Soglia
-Il numero compare solo quando gli iscritti sono almeno `SOGLIA_CONTATORE` (50 di partenza, sempre in `nexus.js`).
+Il numero compare solo quando gli iscritti sono almeno `SOGLIA_CONTATORE` (ora 10, sempre in `nexus.js`).
 Puoi abbassarla o alzarla come preferisci.
 
 ## Da sapere

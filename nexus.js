@@ -79,10 +79,10 @@
   const FIREBASE_PROJECT_ID = "";
   const FIREBASE_API_KEY = "";
   // Il numero compare solo da questa quota in su: "3 persone iscritte" farebbe l'effetto contrario.
-  const SOGLIA_CONTATORE = 50;
+  const SOGLIA_CONTATORE = 10;
   // Quanti erano gia' iscritti prima del contatore: il numero vero, si legge in MailerLite. Si somma a quelli nuovi, e da
   // solo basta a mostrare il contatore anche senza Firebase (ma allora il numero resta fermo).
-  const ISCRITTI_PRIMA = 0;
+  const ISCRITTI_PRIMA = 10;   // circa, detto da Sasha il 23/12/2026
   const contatoreAttivo = !!(FIREBASE_PROJECT_ID && FIREBASE_API_KEY);
   const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 
