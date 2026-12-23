@@ -126,10 +126,10 @@
 
   const sezioneContatore = document.getElementById("contatore");
   const numeroEl = document.getElementById("numero-iscritti");
-  let valoreMostrato = 0;
+  let valoreMostrato = 0, guardaNumero = null;
   const animaNumero = (a, b) => {
     if (piano || a === b) { numeroEl.textContent = b.toLocaleString(TESTI.numeri); valoreMostrato = b; return; }
-    const t0 = performance.now(), durata = 1400;
+    const t0 = performance.now(), durata = 1800;
     const passo = (t) => {
       const p = Math.min(1, (t - t0) / durata), e = 1 - Math.pow(1 - p, 3);
       numeroEl.textContent = Math.round(a + (b - a) * e).toLocaleString(TESTI.numeri);
@@ -143,7 +143,12 @@
       const n = ISCRITTI_PRIMA + (contatoreAttivo ? await leggiConteggio() : 0);
       if (n < SOGLIA_CONTATORE) return;
       sezioneContatore.classList.add("pronto");
-      animaNumero(valoreMostrato, n);
+      if (valoreMostrato || piano || !("IntersectionObserver" in window)) { animaNumero(valoreMostrato, n); return; }
+      // la prima volta il numero sale da zero quando arrivi alla sezione, non prima
+      numeroEl.textContent = "0";
+      guardaNumero?.disconnect();
+      guardaNumero = new IntersectionObserver(([v]) => { if (v.isIntersecting) { guardaNumero.disconnect(); animaNumero(0, n); } }, { threshold: 0.6 });
+      guardaNumero.observe(numeroEl);
     } catch {}
   };
   aggiornaContatore();
