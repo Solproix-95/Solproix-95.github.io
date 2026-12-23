@@ -1,5 +1,5 @@
 // Le animazioni del sito di Nexus, poche e semplici (GSAP + ScrollTrigger, scorrimento morbido con Lenis):
-// il titolo che compare, le schermate dell'app che cambiano mentre scorri, i riquadri che entrano.
+// il titolo che compare, le forme di palline che cambiano mentre scorri (forme.js), i riquadri che entrano.
 // Le librerie sono copiate in /lib (nessuna richiesta a siti esterni). Se mancano, o se chi visita preferisce meno
 // movimento (niente classe "movimento" su <html>), la pagina resta ferma e si legge tutta lo stesso.
 // Regole del movimento (durate, curve) in DESIGN.md → "Movimento".
@@ -65,19 +65,18 @@
     });
   }
 
-  // ---------- l'app: resta ferma e scorre tra le schermate, con la spiegazione sotto ----------
+  // ---------- l'app: resta ferma e le palline cambiano forma, con la spiegazione sotto ----------
   const scena = document.querySelector("[data-scena='app']");
   if (scena) {
-    const foto = [...scena.querySelectorAll(".app-foto")], passi = [...scena.querySelectorAll(".app-passo")];
-    gsap.set(foto.slice(1), { autoAlpha: 0 });
+    const giro = { n: 0 }, passi = [...scena.querySelectorAll(".app-passo")];
     gsap.set(passi, { autoAlpha: 0, y: 26 });
     const tl = gsap.timeline({ defaults: { ease: "power2.inOut" },
       scrollTrigger: { trigger: scena, start: "top top", end: () => "+=" + innerHeight * 2.4, pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true } });
     tl.to(passi[0], { autoAlpha: 1, y: 0, duration: 0.4 });
-    for (let i = 1; i < foto.length; i++) {
+    for (let i = 1; i < passi.length; i++) {
       tl.to(passi[i - 1], { autoAlpha: 0, y: -20, duration: 0.35 }, "+=0.45")
-        .to(foto[i], { autoAlpha: 1, duration: 0.5 }, "<")
-        .to(passi[i], { autoAlpha: 1, y: 0, duration: 0.4 }, "-=0.25");
+        .to(giro, { n: i, duration: 0.8, ease: "none", onUpdate: () => { window.__forma = giro.n; } }, "<")
+        .to(passi[i], { autoAlpha: 1, y: 0, duration: 0.4 }, "-=0.4");
     }
     tl.to({}, { duration: 0.4 });
   }

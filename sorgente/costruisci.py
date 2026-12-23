@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.14"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.15"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 # impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
@@ -143,14 +143,8 @@ def pagina(lang: str) -> str:
         ("code", T("04 · Costruisci", "04 · Build"), T("Code: programmi, siti, giochi.", "Code: programs, websites, games."),
          T("Scegli una cartella e descrivi cosa vuoi: Code crea i file e mostra a lato cosa sta facendo. Prima di qualcosa che non si annulla, ti chiede.", "Pick a folder and describe what you want: Code creates the files and shows on the side what it's doing. Before anything that can't be undone, it asks you.")),
     ]
-    alt = {
-        "benvenuto": T("La finestra di Nexus appena aperta: Locale, Cloud e Code in alto a sinistra, il buco nero e il saluto", "The Nexus window just opened: Local, Cloud and Code at the top left, the black hole and the greeting"),
-        "risposta": T("Una risposta di Nexus: un piano di studio di tre giorni, scritto dal modello sul PC", "An answer from Nexus: a three-day study plan, written by the model on the PC"),
-        "creazione": T("Nexus ha creato la pagina di una pizzeria, con l'anteprima nel pannello a destra", "Nexus has made a page for a pizzeria, with the preview in the panel on the right"),
-        "code": T("La sezione Code: le azioni in chat, una domanda con due scelte e la lista delle cose da fare a lato", "The Code section: its actions in the chat, a question with two choices and the to-do list on the side"),
-    }
-    foto = "".join(f'''
-          <img class="app-foto" src="{img}{n}-1280.webp" srcset="{img}{n}-720.webp 720w, {img}{n}-1280.webp 1280w, {img}{n}.webp 2560w" sizes="(max-width: 860px) 100vw, 75vw" width="1280" height="820" draggable="false" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'} alt="{alt[n]}">''' for i, (n, *_) in enumerate(passi))
+    # le forme di palline le disegna forme.js: una tela per passo (con il movimento se ne usa una sola, la prima)
+    forme = '<canvas class="app-forma" aria-hidden="true"></canvas>' * len(passi)
     didascalie = "".join(f'''
           <div class="app-passo"><span class="etichetta">{e}</span><h3>{h}</h3><p>{p}</p></div>''' for _, e, h, p in passi)
     app = f'''
@@ -160,8 +154,7 @@ def pagina(lang: str) -> str:
       <h2 class="titolo-grande">{T('Apri, chiedi, <span class="serif">crea.</span>', 'Open, ask, <span class="serif">create.</span>')}</h2>
     </div>
     <div class="app-palco">
-      <div class="app-finestra">{foto}
-      </div>
+      <div class="app-finestra">{forme}</div>
       <div class="app-passi" aria-live="polite">{didascalie}
       </div>
     </div>
@@ -271,7 +264,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.14", "Private beta · version 0.9.14")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.15", "Private beta · version 0.9.15")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
@@ -328,6 +321,7 @@ def pagina(lang: str) -> str:
 <script src="/lib/lenis.min.js" defer></script>
 <script src="{v("nexus.js")}" defer></script>
 <script src="{v("movimento.js")}" defer></script>
+<script src="{v("forme.js")}" defer></script>
 </body>
 </html>
 '''

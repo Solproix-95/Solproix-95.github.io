@@ -9,7 +9,7 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
    rosa → arancio → azzurro (`--iri-a/b/c`) per le cose che contano: anelli, bordi di luce, numeri grandi.
 2. **Tipografia grande, parole semplici.** Titoli enormi in Bricolage, una parola in corsivo Instrument Serif
    per dare voce, testo in Geist, etichette in Geist Mono maiuscolo.
-3. **Semplice, ben fatto.** Poche animazioni, morbide, solo dove spiegano qualcosa (le schermate dell'app che cambiano).
+3. **Semplice, ben fatto.** Poche animazioni, morbide, solo dove spiegano qualcosa (le palline che cambiano forma).
    Niente effetti decorativi. Si muovono solo `transform` e `opacity`; chi chiede meno movimento vede tutto fermo.
 4. **Solo informazioni utili.** Ogni sezione spiega come funziona Nexus; niente frasi di riempimento.
 5. **Leggero.** Niente librerie caricate da altri siti, niente React: HTML, CSS e poche librerie copiate in `/lib`.
@@ -50,10 +50,10 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 ## Movimento (`movimento.js`)
 - **Librerie:** GSAP 3.13 con ScrollTrigger, Lenis per lo scorrimento morbido. Copiate in `/lib`.
 - **Scene** (attributo `data-scena`): `apertura` (il titolo compare, poi si allontana scorrendo) e `app` (la finestra resta
-  ferma e scorre le quattro schermate, con la spiegazione sotto). I riquadri `.celle` entrano a gruppi.
+  ferma e le palline fanno quattro forme, con la spiegazione sotto). I riquadri `.celle` entrano a gruppi.
 - **Accensione:** la classe `movimento` su `<html>` (messa subito, se non è chiesto meno movimento) e `gsap-pronto`
   (quando GSAP è caricato). Senza, le scene sono elenchi fermi e leggibili.
-- **Regole:** durate 0,8–1,2 s con `expo.out`; spostamenti piccoli (16–30 px); `scrub` solo per le schermate dell'app.
+- **Regole:** durate 0,8–1,2 s con `expo.out`; spostamenti piccoli (16–30 px); `scrub` solo per le forme dell'app.
 
 ## Pagine e generatore
 `index.html` (inglese) e `it/index.html` (italiano) si generano con `python3 sorgente/costruisci.py`: struttura e testi brevi stanno lì
