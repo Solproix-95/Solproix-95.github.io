@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus in palline</title>
+<meta name="claude:search" content="Versione di prova di una pagina per Nexus, app di intelligenza artificiale per il PC. Scorrendo, le palline di un buco nero formano una chat, un simbolo di codice, un foglio e un computer. Un interruttore stacca internet e mostra che il modello sul PC continua a rispondere. Pagina animata, scura o chiara.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root { color-scheme: dark; --notte: #07070a; --pannello: #0d0d11; --linea: #26252d; --testo: #ece9e3; --tenue: #9a97a1; --tasto: #f1ede4; --tasto-testo: #0b0b0e; --a: #ff5f86; --b: #ffb46a; --c: #6fd3ff; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { color-scheme: light; --notte: #f3f2ee; --pannello: #fbfaf7; --linea: #d5d3cb; --testo: #121116; --tenue: #5f5d65; --tasto: #121116; --tasto-testo: #f6f4ef; --a: #e0315f; --b: #d77b16; --c: #0a86b8; } }
+:root[data-theme="light"] { color-scheme: light; --notte: #f3f2ee; --pannello: #fbfaf7; --linea: #d5d3cb; --testo: #121116; --tenue: #5f5d65; --tasto: #121116; --tasto-testo: #f6f4ef; --a: #e0315f; --b: #d77b16; --c: #0a86b8; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--notte); color: var(--testo); font: 17px/1.55 "Geist", system-ui, sans-serif; overflow-x: clip; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+main { position: relative; z-index: 1; }
+section { height: 190vh; height: 190svh; }
+section:last-child { height: 100vh; height: 100svh; }
+.scena { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding: 24px max(6vw, 20px); }
+.scena > div { width: min(44%, 500px); }
+.destra .scena { justify-content: flex-end; }
+.centro .scena { align-items: flex-end; justify-content: center; text-align: center; padding-bottom: 9vh; }
+.centro .scena > div { width: min(100%, 760px); }
+h1, h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin: 0 0 18px; text-wrap: balance; }
+h1 { font-size: clamp(46px, 8vw, 108px); }
+h2 { font-size: clamp(36px, 5vw, 68px); }
+em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+p { margin: 0; color: var(--tenue); max-width: 46ch; }
+.centro p { margin-inline: auto; }
+.tasto { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 0 24px; border-radius: 8px; background: var(--tasto); color: var(--tasto-testo); font-weight: 600; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+#rete { display: flex; align-items: center; gap: 14px; min-height: 48px; margin: 22px 0 16px; padding: 0; border: 0; background: none; color: var(--testo); font: 600 17px "Geist", system-ui, sans-serif; cursor: pointer; }
+#rete i { position: relative; width: 60px; height: 34px; border-radius: 99px; background: var(--testo); transition: background 0.25s; }
+#rete i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: var(--notte); transform: translateX(26px); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+#rete[aria-checked="false"] i { background: var(--tenue); }
+#rete[aria-checked="false"] i::after { transform: none; }
+.chat { border: 1px solid var(--linea); border-radius: 14px; background: var(--pannello); padding: 16px; }
+.chat p { font-size: 16px; max-width: none; }
+.chat .io { width: fit-content; margin: 0 0 14px auto; padding: 9px 14px; border-radius: 14px 14px 4px 14px; background: var(--linea); color: var(--testo); }
+#risposta { color: var(--testo); min-height: 4.7em; }
+#chi { margin-top: 10px; font-size: 14px; }
+@media (max-width: 760px) {
+  .scena, .destra .scena { align-items: flex-end; justify-content: flex-start; padding-bottom: 7vh; }
+  .scena > div { width: 100%; }
+  p { font-size: 16px; }
+  .rete h2 { font-size: 32px; margin-bottom: 10px; }
+  #rete { margin: 8px 0; }
+}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main>
+  <section class="centro"><div class="scena"><div>
+    <h1>La tua IA. <em>Sul tuo PC.</em></h1>
+    <p>Scorri: le palline del buco nero diventano quello che Nexus sa fare.</p>
+  </div></div></section>
+
+  <section><div class="scena"><div>
+    <h2>Chiedi, <em>ti risponde.</em></h2>
+    <p>Un piano di studio, una mail, una spiegazione. Scrivi come parli: Nexus sceglie il modello adatto da solo.</p>
+  </div></div></section>
+
+  <section class="destra"><div class="scena"><div>
+    <h2>Code <em>costruisce.</em></h2>
+    <p>Descrivi un programma, un sito o un gioco. Crea i file nella cartella che scegli e ti chiede prima di ciò che non si annulla.</p>
+  </div></div></section>
+
+  <section><div class="scena"><div>
+    <h2>Craft <em>scrive con te.</em></h2>
+    <p>Word, Excel, PowerPoint e PDF con l'IA accanto. Scrive nel file mentre guardi e ogni modifica si annulla.</p>
+  </div></div></section>
+
+  <section class="destra rete"><div class="scena"><div>
+    <h2>Stacca internet. <em>Continua.</em></h2>
+    <button id="rete" type="button" role="switch" aria-checked="true"><i></i><span id="stato">Internet acceso</span></button>
+    <div class="chat">
+      <p class="io" id="domanda">Mi scrivi gli auguri per la nonna?</p>
+      <p id="risposta">Cara nonna, tanti auguri! Quest'anno il dolce lo porto io, tu pensa solo a sederti a tavola con noi.</p>
+      <p id="chi" aria-live="polite">Puoi usare i modelli nel cloud e quelli sul PC. Chat di esempio.</p>
+    </div>
+  </div></div></section>
+
+  <section class="centro"><div class="scena"><div>
+    <h2>Entra <em>nella beta.</em></h2>
+    <p>Beta privata per Windows. Mac e Linux arrivano con la 1.0.</p>
+    <a class="tasto" href="https://solproix-95.github.io/it/">Vai al sito</a>
+  </div></div></section>
+</main>
+<script>
+{
+  // Le palline sono sempre le stesse: ogni scena ha una forma, e scorrendo ognuna va dal suo posto nella
+  // forma di prima al suo posto in quella dopo. Tutto in 2D.
+  const tela = document.getElementById("cielo"), ctx = tela.getContext("2d");
+  const fermo = matchMedia("(prefers-reduced-motion: reduce)");
+  const N = innerWidth < 760 ? 900 : 1700, TAU = Math.PI * 2;
+  const morbida = (t) => t * t * (3 - 2 * t), limita = (t) => Math.max(0, Math.min(1, t));
+
+  // una forma: si disegna di nascosto in un quadrato 400x400 e si prendono N punti a caso dal disegno (da -0.5 a 0.5)
+  function forma(disegna) {
+    const c = document.createElement("canvas"); c.width = c.height = 400;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.lineWidth = 9; g.lineCap = g.lineJoin = "round"; disegna(g);
+    const d = g.getImageData(0, 0, 400, 400).data, pieni = [];
+    for (let i = 0; i < 160000; i++) if (d[i * 4 + 3] > 120) pieni.push(i);
+    return Array.from({ length: N }, () => { const i = pieni[Math.floor(Math.random() * pieni.length)];
+      return [(i % 400 + Math.random()) / 400 - 0.5, (Math.floor(i / 400) + Math.random()) / 400 - 0.5]; });
+  }
+  const linea = (g, ...p) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+  const riquadro = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.stroke(); };
+  const portatile = (g) => { riquadro(g, 70, 200, 260, 150, 14); g.beginPath(); g.roundRect(30, 362, 340, 16, 8); g.fill(); };
+  const forme = {
+    chat: forma((g) => {
+      riquadro(g, 150, 40, 220, 90, 26); linea(g, [185, 85], [320, 85]);
+      riquadro(g, 30, 165, 280, 170, 30); linea(g, [70, 335], [56, 375], [115, 337]);
+      linea(g, [72, 210], [265, 210]); linea(g, [72, 250], [240, 250]); linea(g, [72, 290], [180, 290]);
+    }),
+    code: forma((g) => { g.lineWidth = 26; linea(g, [120, 100], [30, 200], [120, 300]); linea(g, [280, 100], [370, 200], [280, 300]); linea(g, [235, 70], [165, 330]); }),
+    foglio: forma((g) => {
+      linea(g, [250, 25], [80, 25], [80, 375], [320, 375], [320, 95], [250, 25], [250, 95], [320, 95]);
+      g.lineWidth = 16; linea(g, [120, 130], [215, 130]); g.lineWidth = 9;
+      for (const [y, x] of [[180, 280], [215, 265], [250, 280], [285, 240], [320, 180]]) linea(g, [120, y], [x, y]);
+    }),
+    acceso: forma((g) => {
+      portatile(g);
+      g.beginPath(); g.arc(150, 95, 38, Math.PI * 0.55, Math.PI * 1.45); g.arc(195, 62, 45, Math.PI * 1.1, Math.PI * 1.85); g.arc(250, 92, 41, Math.PI * 1.4, Math.PI * 0.5); g.closePath(); g.stroke();
+      for (const x of [165, 200, 235]) for (const y of [150, 167, 184]) { g.beginPath(); g.arc(x, y, 3.5, 0, TAU); g.fill(); }
+    }),
+    spento: forma((g) => {
+      portatile(g); riquadro(g, 110, 228, 180, 78, 18); linea(g, [140, 306], [132, 328], [168, 307]);
+      linea(g, [138, 255], [262, 255]); linea(g, [138, 280], [220, 280]);
+    }),
+  };
+  const scene = ["disco", "chat", "code", "foglio", "rete", "disco"];
+  const sezioni = [...document.querySelectorAll("section")];
+
+  const palline = Array.from({ length: N }, (_, i) => ({ i, a: Math.random() * TAU, d: 0.3 + Math.random() ** 0.7 * 0.9, v: 0.12 + Math.random() * 0.3,
+    r: 0.9 + Math.random() * 1.5, ritardo: Math.random(), giro: Math.random() * TAU, ox: 0, oy: 0, vx: 0, vy: 0 }));
+  // pochi colori: quasi tutte bianche (o nere nel tema chiaro), una su cinque colorata
+  const colore = (i) => (i % 5 ? 3 : (i / 5) % 3);
+  let tinte = [], w = 0, h = 0, giro = 0, acceso = true, staccata = 0, prima = 0;
+  const mouse = { x: -999, y: -999 };
+
+  function misura() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight; tela.width = w * dpr; tela.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function leggiTinte() { const s = getComputedStyle(document.documentElement); tinte = ["--a", "--b", "--c", "--testo"].map((k) => s.getPropertyValue(k).trim()); }
+
+  // dove sta la forma di una scena sullo schermo, e quanto e' grande
+  function posto(k) {
+    const stretto = w <= 760;
+    if (scene[k] === "disco") return { x: w / 2, y: h * (stretto ? 0.34 : 0.33), s: Math.min(w * 0.46, h * 0.62) };
+    if (stretto) return { x: w / 2, y: h * (scene[k] === "rete" ? 0.2 : 0.32), s: Math.min(w * 0.76, h * (scene[k] === "rete" ? 0.32 : 0.46)) };
+    return { x: w * (sezioni[k].classList.contains("destra") ? 0.27 : 0.73), y: h / 2, s: Math.min(w * 0.42, h * 0.72) };
+  }
+  // il punto di una pallina in una scena
+  function punto(p, k, l) {
+    const n = scene[k];
+    if (n === "disco") {
+      const a = p.a + giro * p.v / p.d, x = Math.cos(a) * p.d, y = Math.sin(a) * p.d * 0.3;
+      return [l.x + (x * 0.97 + y * 0.24) * l.s, l.y + (y * 0.97 - x * 0.24) * l.s];
+    }
+    let q = forme[n === "rete" ? "acceso" : n][p.i];
+    if (n === "rete" && staccata > 0) {
+      // internet staccato: la nuvola cade dentro il computer, una pallina dopo l'altra
+      const z = forme.spento[p.i], t = limita(staccata * 1.6 - p.ritardo * 0.6), e = morbida(t);
+      q = [q[0] + (z[0] - q[0]) * e, q[1] + (z[1] - q[1]) * t * t];
+    }
+    return [l.x + q[0] * l.s, l.y + q[1] * l.s];
+  }
+  function dove() {
+    let k = 0;
+    sezioni.forEach((s, i) => { if (s.offsetTop <= scrollY + 1) k = i; });
+    if (k === scene.length - 1) return [k, 0];
+    const alta = sezioni[k].offsetHeight, tenuta = alta - h;
+    return [k, limita((scrollY - sezioni[k].offsetTop - tenuta * 0.7) / (alta - tenuta * 0.7))];
+  }
+
+  function disegna(ora) {
+    const dt = Math.min(0.05, (ora - prima) / 1000 || 0); prima = ora;
+    if (!fermo.matches) giro += dt;
+    const meta = acceso ? 0 : 1;
+    staccata = fermo.matches ? meta : staccata + Math.sign(meta - staccata) * Math.min(Math.abs(meta - staccata), dt / 1.3);
+    const [k, t] = dove(), k2 = Math.min(k + 1, scene.length - 1), da = posto(k), a = posto(k2);
+    ctx.clearRect(0, 0, w, h);
+    const gruppi = [[], [], [], []];
+    for (const p of palline) {
+      const e = morbida(limita(t * 1.5 - p.ritardo * 0.5)), [x1, y1] = punto(p, k, da);
+      let x = x1, y = y1;
+      if (e > 0) {
+        const [x2, y2] = punto(p, k2, a), arco = fermo.matches ? 0 : Math.sin(e * Math.PI) * Math.min(w, h) * 0.16;
+        x += (x2 - x1) * e + Math.cos(p.giro + e * 4) * arco; y += (y2 - y1) * e + Math.sin(p.giro + e * 4) * arco;
+      }
+      if (!fermo.matches) {
+        x += Math.sin(giro * 1.1 + p.giro) * 1.3; y += Math.cos(giro * 0.9 + p.giro) * 1.3;
+        const dx = x + p.ox - mouse.x, dy = y + p.oy - mouse.y, dist = Math.hypot(dx, dy) || 1;
+        if (dist < 90) { const f = (1 - dist / 90) * 2.6; p.vx += dx / dist * f; p.vy += dy / dist * f; }
+        p.vx = (p.vx - p.ox * 0.05) * 0.86; p.vy = (p.vy - p.oy * 0.05) * 0.86; p.ox += p.vx; p.oy += p.vy;
+      }
+      gruppi[colore(p.i)].push(x + p.ox, y + p.oy, p.r);
+    }
+    gruppi.forEach((g, c) => {
+      ctx.fillStyle = tinte[c]; ctx.globalAlpha = c === 3 ? 0.8 : 1; ctx.beginPath();
+      for (let i = 0; i < g.length; i += 3) { ctx.moveTo(g[i] + g[i + 2], g[i + 1]); ctx.arc(g[i], g[i + 1], g[i + 2], 0, TAU); }
+      ctx.fill();
+    });
+    // il buco nero: c'e' solo nella prima e nell'ultima scena
+    for (const [i, l, q] of k === k2 ? [[k, da, 1]] : [[k, da, 1 - t], [k2, a, t]]) {
+      if (scene[i] !== "disco") continue;
+      const forza = limita(q * 2 - 1); if (!forza) continue;
+      const r = l.s * 0.17 * morbida(forza), g = ctx.createLinearGradient(l.x - r, l.y - r, l.x + r, l.y + r);
+      g.addColorStop(0, tinte[0]); g.addColorStop(0.5, tinte[1]); g.addColorStop(1, tinte[2]);
+      ctx.globalAlpha = forza; ctx.beginPath(); ctx.arc(l.x, l.y, r, 0, TAU); ctx.fillStyle = "#000"; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = g; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(disegna);
+  }
+
+  // l'interruttore di internet, e la chat che risponde lo stesso
+  const TESTI = {
+    si: ["Mi scrivi gli auguri per la nonna?", "Cara nonna, tanti auguri! Quest'anno il dolce lo porto io, tu pensa solo a sederti a tavola con noi.", "Internet acceso", "Puoi usare i modelli nel cloud e quelli sul PC. Chat di esempio."],
+    no: ["E adesso che sono senza rete?", "Sono ancora qui. Il modello è sul tuo computer: la domanda e la risposta non escono da questo PC.", "Internet staccato", "Risponde il modello sul PC. Chat di esempio."],
+  };
+  const $ = (id) => document.getElementById(id); let scrive = 0;
+  $("rete").addEventListener("click", () => {
+    acceso = !acceso; $("rete").setAttribute("aria-checked", acceso);
+    const [d, r, s, c] = TESTI[acceso ? "si" : "no"];
+    $("domanda").textContent = d; $("stato").textContent = s; $("chi").textContent = c;
+    clearInterval(scrive);
+    if (fermo.matches) { $("risposta").textContent = r; return; }
+    let n = 0; $("risposta").textContent = "";
+    scrive = setInterval(() => { n += 2; $("risposta").textContent = r.slice(0, n); if (n >= r.length) clearInterval(scrive); }, 28);
+  });
+
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse.x = e.clientX; mouse.y = e.clientY; } });
+  document.documentElement.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+  addEventListener("resize", misura);
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", leggiTinte);
+  const guardaTema = new MutationObserver(leggiTinte); guardaTema.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  misura(); leggiTinte(); requestAnimationFrame(disegna);
+}
+</script>
+</body>
+</html>
