@@ -127,15 +127,23 @@
   const sezioneContatore = document.getElementById("contatore");
   const numeroEl = document.getElementById("numero-iscritti");
   let valoreMostrato = 0, guardaNumero = null;
+  // il numero come un contachilometri: ogni cifra e' una ruota che sale; parte quella delle unita', poi le decine, e cosi' via
   const animaNumero = (a, b) => {
-    if (piano || a === b) { numeroEl.textContent = b.toLocaleString(TESTI.numeri); valoreMostrato = b; return; }
-    const t0 = performance.now(), durata = 1800;
-    const passo = (t) => {
-      const p = Math.min(1, (t - t0) / durata), e = 1 - Math.pow(1 - p, 3);
-      numeroEl.textContent = Math.round(a + (b - a) * e).toLocaleString(TESTI.numeri);
-      if (p < 1) requestAnimationFrame(passo); else valoreMostrato = b;
-    };
-    requestAnimationFrame(passo);
+    const prima = valoreMostrato; valoreMostrato = b;
+    if (piano || (a === b && prima)) { numeroEl.textContent = String(b); return; }
+    const cifre = [...String(b)], vecchie = [...String(a).padStart(cifre.length, "0")].slice(-cifre.length);
+    numeroEl.setAttribute("role", "img"); numeroEl.setAttribute("aria-label", b);
+    numeroEl.replaceChildren(...cifre.map((c, i) => {
+      const posto = cifre.length - 1 - i, da = +vecchie[i];   // posto: 0 = unita', 1 = decine...
+      // la prima volta le ruote fanno dei giri interi (di piu' le unita'), poi si muove solo la cifra che cambia
+      const passi = (+c - da + 10) % 10 + (a ? 0 : posto ? 10 : 20);
+      const ruota = document.createElement("span"), nastro = document.createElement("span");
+      ruota.className = "ruota"; nastro.className = "ruota-nastro"; ruota.append(nastro);
+      for (let n = 0; n <= passi; n++) { const s = document.createElement("span"); s.textContent = (da + n) % 10; nastro.append(s); }
+      nastro.animate([{ transform: "translateY(0)" }, { transform: `translateY(${-100 * passi / (passi + 1)}%)` }],
+        { duration: a ? 900 : 2200, delay: posto * 450, easing: "cubic-bezier(0.2, 0.7, 0.15, 1)", fill: "both" });
+      return ruota;
+    }));
   };
   const aggiornaContatore = async () => {
     if (!contatoreAttivo && !ISCRITTI_PRIMA) return;

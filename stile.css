@@ -144,6 +144,11 @@ p { margin: 0; }
 .contatore.pronto { display: block; }
 .contatore .numero-grande { font-family: var(--display); font-weight: 800; font-size: clamp(72px, 16vw, 200px); line-height: 1; letter-spacing: -0.04em;
   background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-block: 14px 10px; font-variant-numeric: tabular-nums; }
+/* le ruote del contachilometri (nexus.js): si vede una cifra per volta, sfumata sopra e sotto mentre gira */
+.ruota { display: inline-block; height: 1.1em; line-height: 1.1; overflow: hidden; vertical-align: top;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.ruota-nastro { display: block; will-change: transform; }
+.ruota-nastro span { display: block; height: 1.1em; padding-inline: 0.02em; background: linear-gradient(90deg, var(--iri-a), var(--iri-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .contatore p { color: var(--tenue); font-size: 18px; max-width: 30em; margin-inline: auto; }
 
 /* ---------- apertura ---------- */
