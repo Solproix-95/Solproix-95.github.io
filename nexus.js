@@ -489,7 +489,9 @@
   // Versione dell'app: letta dall'ultima release su GitHub (con quella scritta nella pagina come riserva)
   const versione = document.getElementById("versione");
   if (versione) {
-    const metti = (v) => { if (/^\d+\.\d+(\.\d+)?$/.test(v)) versione.textContent = v; };
+    // mai indietro: se la pagina dice gia' una versione piu' nuova della release (sta per uscire), resta quella
+    const numeri = (v) => v.split(".").map(Number), dopo = (a, b) => { const x = numeri(a), y = numeri(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+    const metti = (v) => { if (/^\d+\.\d+(\.\d+)?$/.test(v) && dopo(v, versione.textContent.trim())) versione.textContent = v; };
     let salvata = null; try { salvata = sessionStorage.getItem("nexus-versione"); } catch {}
     if (salvata) metti(salvata);
     else fetch("https://api.github.com/repos/sasvi31-1-1/nexus-ai/releases/latest", { headers: { Accept: "application/vnd.github+json" } })

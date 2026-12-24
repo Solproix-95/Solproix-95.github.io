@@ -393,7 +393,7 @@ html:not(.gsap-pronto) .app-passo { grid-area: auto; }
 
 /* ---------- funzioni: elenco semplice ---------- */
 .lista-funzioni { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-6); margin: 0 0 var(--s-9); }
-.lista-funzioni div { border-top: 1px solid var(--linea); padding: var(--s-3) 0; display: grid; gap: 6px; }
+.lista-funzioni div { align-content: start; border-top: 1px solid var(--linea); padding: var(--s-3) 0; display: grid; gap: 6px; }
 .lista-funzioni dt { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
 .lista-funzioni dd { margin: 0; color: var(--tenue); max-width: 34em; }
 @media (max-width: 700px) { .lista-funzioni { grid-template-columns: minmax(0, 1fr); } }

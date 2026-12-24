@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.19"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.20"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 # impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
@@ -198,6 +198,8 @@ def pagina(lang: str) -> str:
     voci_funzioni = [
         (T("Sceglie il modello", "It picks the model"), T("In Automatico usa il modello adatto alla domanda (foto, codice, ragionamento), preferendo quello già acceso.", "In Automatic it uses the right model for the question (photo, code, reasoning), preferring the one already running.")),
         (T("Gestisce i modelli sul PC", "It manages models on your PC"), T("Vedi quelli scaricati e quanto pesano, li elimini, ne aggiungi uno scrivendo il nome.", "See your downloaded models and their size, delete them, add one by typing its name.")),
+        (T("Detta a voce", "Voice typing"), T("Parli e le parole compaiono mentre le dici. La voce resta sul tuo PC.", "Speak and the words appear as you say them. Your voice stays on your PC.")),
+        (T("Crea file veri", "It makes real files"), T("Word, Excel, PowerPoint e PDF: li chiedi in chat e sono già pronti da usare.", "Word, Excel, PowerPoint and PDF: ask in the chat and they're ready to use.")),
         (T("Ricorda e impara", "It remembers and learns"), T("La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.", "Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.")),
         (T("Progetti", "Projects"), T("Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.", "They group chats; with a folder or a GitHub repository, Nexus works there with your permission.")),
         (T("Internet e collegamenti", "Web and connections"), T("Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.", "It searches the web citing sources, and reads GitHub and Notion once you sign in.")),
@@ -262,7 +264,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.19", "Private beta · version 0.9.19")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.20", "Private beta · version 0.9.20")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
