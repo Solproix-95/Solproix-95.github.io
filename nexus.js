@@ -297,7 +297,8 @@
     const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
     const vicino = 130;
     { const bb = tela.getBoundingClientRect(); telaX = bb.left; telaY = bb.top; centroX = bb.left + cx; centroY = bb.top + cy;
-      window.__buco = { x: centroX, y: centroY }; }   // serve a forme.js: le palline della prima forma escono da qui
+      // serve a forme.js: le palline della prima forma si staccano da questo disco, una per una
+      window.__disco = { palline: particelle, x: telaX, y: telaY, cx: centroX, cy: centroY, piatto: ry / rx }; }
     const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
     ctx.globalCompositeOperation = scuro ? "lighter" : "source-over";
     // le onde d'urto: una spinta alle palline, piu' forte vicino al punto di partenza
@@ -319,14 +320,17 @@
       // la molla che riporta ogni pallina sul disco dopo una spinta
       p.vx = (p.vx - p.ox * 0.035) * 0.9; p.vy = (p.vy - p.oy * 0.035) * 0.9; p.ox += p.vx; p.oy += p.vy;
       x += p.ox; y += p.oy; p.x = x; p.y = y;
-      if (p.attesa) continue;   // un posto tenuto per una scintilla che sta ancora arrivando
+      if (p.attesa || p.via) continue;   // un posto tenuto per una scintilla che sta arrivando, o una pallina partita verso le forme
       const dietro = Math.sin(ang) < 0;
       ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * (0.35 + p.l * 0.65) * (dietro ? 0.5 : 1) * (1.35 - p.d * 0.7)));
-      ctx.fillStyle = p.colore !== undefined ? palette[p.colore] : p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
+      p.tinta = p.colore !== undefined ? p.colore : p.d < 0.36 ? 3 : Math.floor(p.t * 2.999);
+      ctx.fillStyle = palette[p.tinta];
       ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.9 : 1.25), 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
     const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro + 16 * presa + 12 * lampo + 4 * carica) * arrivo + s3 * Math.hypot(w, h);
+    // l'anello e' ormai tutto fuori dallo schermo: copre tutto e non si vede, inutile disegnarne il bagliore
+    if (raggio > Math.hypot(w, h) / 2 + 160) { ctx.clearRect(0, 0, w, h); avvia(); return; }
     ctx.globalAlpha = 1;
     const anello = ctx.createLinearGradient(cx - raggio, cy - raggio, cx + raggio, cy + raggio);
     anello.addColorStop(0, palette[0]); anello.addColorStop(0.5, palette[1]); anello.addColorStop(1, palette[2]);
