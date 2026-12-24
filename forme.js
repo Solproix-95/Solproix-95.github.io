@@ -195,6 +195,9 @@
         p.vx = (p.vx - p.ox * 0.05) * 0.86; p.vy = (p.vy - p.oy * 0.05) * 0.86; p.ox += p.vx; p.oy += p.vy;
       }
       gruppi[tinta].push(x + p.ox, y + p.oy, p.r);
+      // dove si vede adesso sullo schermo, e le palline dei clic che si sono unite a lei
+      p.sx = x + p.ox + box.left; p.sy = y + p.oy + box.top; p.visto = quadro;
+      if (p.amiche) for (const q of p.amiche) gruppi[q.c].push(x + p.ox + q.dx, y + p.oy + q.dy, q.r);
     }
     // ogni pallina e' un timbro gia' pronto (un cerchietto per colore): molto piu' leggero che disegnare 1700 cerchi
     gruppi.forEach((g, c) => {
@@ -203,13 +206,31 @@
     });
   }
 
+  // ---------- il flusso, per le palline dei clic (nexus.js): trova chi passa li' vicino e ci si unisce ----------
+  const unite = [];
+  if (viva) window.__flusso = {
+    // una delle palline del flusso piu' vicine a un punto dello schermo (non sempre la stessa); null se il flusso non c'e'
+    vicina(x, y) {
+      if (!vista || !gira) return null;
+      const c = palline.filter((p) => p.visto >= quadro - 1 && p.sy > 0 && p.sy < innerHeight).map((p) => [Math.hypot(p.sx - x, p.sy - y), p]).sort((a, b) => a[0] - b[0]).slice(0, 36);
+      return c.length ? c[Math.floor(Math.random() * c.length)][1] : null;
+    },
+    siVede: (p) => gira && p.visto >= quadro - 1,
+    // da qui in poi la pallina del clic viaggia con lei; oltre 240 se ne vanno le piu' vecchie
+    unisci(p, c, r) {
+      (p.amiche ||= []).push({ c, r, dx: (Math.random() - 0.5) * 12, dy: (Math.random() - 0.5) * 12 }); unite.push(p);
+      if (unite.length > 240) unite.shift().amiche.shift();
+    },
+  };
+
   // il giro di disegno: gira solo quando la sezione si vede
   function passo(ora) {
     gira = false;
     const dt = Math.min(0.05, (ora - prima) / 1000 || 0); prima = ora; tempo += dt;
     if (quadro++ % 12 === 0) leggiTinte();
     const meta = viaggio(), eraFerma = vista === 0;
-    vista = insegui(vista, meta, dt / 1.7, dt);
+    // se si salta piu' in basso di colpo (dal menu), il viaggio iniziale e' gia' passato: il fiume c'e' subito
+    vista = metaGiu() === 1 ? 1 : insegui(vista, meta, dt / 1.7, dt);
     morbidezza = 1 - Math.exp(-dt * 11);
     if (vista > 0 && (eraFerma || !pronte)) pronte = mettiInFila();
     if (quadro % 30 === 1) scavaLetto();
