@@ -79,7 +79,10 @@
   const FIREBASE_PROJECT_ID = "";
   const FIREBASE_API_KEY = "";
   // Il numero compare solo da questa quota in su: "3 persone iscritte" farebbe l'effetto contrario.
-  const SOGLIA_CONTATORE = 50;
+  const SOGLIA_CONTATORE = 10;
+  // Quanti erano gia' iscritti prima del contatore: il numero vero, si legge in MailerLite. Si somma a quelli nuovi, e da
+  // solo basta a mostrare il contatore anche senza Firebase (ma allora il numero resta fermo).
+  const ISCRITTI_PRIMA = 10;   // circa, detto da Sasha il 23/12/2026
   const contatoreAttivo = !!(FIREBASE_PROJECT_ID && FIREBASE_API_KEY);
   const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 
@@ -123,24 +126,37 @@
 
   const sezioneContatore = document.getElementById("contatore");
   const numeroEl = document.getElementById("numero-iscritti");
-  let valoreMostrato = 0;
+  let valoreMostrato = 0, guardaNumero = null;
+  // il numero come un contachilometri: ogni cifra e' una ruota che sale; parte quella delle unita', poi le decine, e cosi' via
   const animaNumero = (a, b) => {
-    if (piano || a === b) { numeroEl.textContent = b.toLocaleString(TESTI.numeri); valoreMostrato = b; return; }
-    const t0 = performance.now(), durata = 1400;
-    const passo = (t) => {
-      const p = Math.min(1, (t - t0) / durata), e = 1 - Math.pow(1 - p, 3);
-      numeroEl.textContent = Math.round(a + (b - a) * e).toLocaleString(TESTI.numeri);
-      if (p < 1) requestAnimationFrame(passo); else valoreMostrato = b;
-    };
-    requestAnimationFrame(passo);
+    const prima = valoreMostrato; valoreMostrato = b;
+    if (piano || (a === b && prima)) { numeroEl.textContent = String(b); return; }
+    const cifre = [...String(b)], vecchie = [...String(a).padStart(cifre.length, "0")].slice(-cifre.length);
+    numeroEl.setAttribute("role", "img"); numeroEl.setAttribute("aria-label", b);
+    numeroEl.replaceChildren(...cifre.map((c, i) => {
+      const posto = cifre.length - 1 - i, da = +vecchie[i];   // posto: 0 = unita', 1 = decine...
+      // la prima volta le ruote fanno dei giri interi (di piu' le unita'), poi si muove solo la cifra che cambia
+      const passi = (+c - da + 10) % 10 + (a ? 0 : posto ? 10 : 20);
+      const ruota = document.createElement("span"), nastro = document.createElement("span");
+      ruota.className = "ruota"; nastro.className = "ruota-nastro"; ruota.append(nastro);
+      for (let n = 0; n <= passi; n++) { const s = document.createElement("span"); s.textContent = (da + n) % 10; nastro.append(s); }
+      nastro.animate([{ transform: "translateY(0)" }, { transform: `translateY(${-100 * passi / (passi + 1)}%)` }],
+        { duration: a ? 1400 : 4500, delay: posto * 900, easing: "cubic-bezier(0.3, 0.45, 0.2, 1)", fill: "both" });
+      return ruota;
+    }));
   };
   const aggiornaContatore = async () => {
-    if (!contatoreAttivo) return;
+    if (!contatoreAttivo && !ISCRITTI_PRIMA) return;
     try {
-      const n = await leggiConteggio();
+      const n = ISCRITTI_PRIMA + (contatoreAttivo ? await leggiConteggio() : 0);
       if (n < SOGLIA_CONTATORE) return;
       sezioneContatore.classList.add("pronto");
-      animaNumero(valoreMostrato, n);
+      if (valoreMostrato || piano || !("IntersectionObserver" in window)) { animaNumero(valoreMostrato, n); return; }
+      // la prima volta il numero sale da zero quando arrivi alla sezione, non prima
+      numeroEl.textContent = "0";
+      guardaNumero?.disconnect();
+      guardaNumero = new IntersectionObserver(([v]) => { if (v.isIntersecting) { guardaNumero.disconnect(); animaNumero(0, n); } }, { threshold: 0.6 });
+      guardaNumero.observe(numeroEl);
     } catch {}
   };
   aggiornaContatore();
@@ -280,7 +296,9 @@
     const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
     const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
     const vicino = 130;
-    { const bb = tela.getBoundingClientRect(); telaX = bb.left; telaY = bb.top; centroX = bb.left + cx; centroY = bb.top + cy; }
+    { const bb = tela.getBoundingClientRect(); telaX = bb.left; telaY = bb.top; centroX = bb.left + cx; centroY = bb.top + cy;
+      // serve a forme.js: le palline della prima forma si staccano da questo disco, una per una
+      window.__disco = { palline: particelle, x: telaX, y: telaY, cx: centroX, cy: centroY, piatto: ry / rx }; }
     const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
     ctx.globalCompositeOperation = scuro ? "lighter" : "source-over";
     // le onde d'urto: una spinta alle palline, piu' forte vicino al punto di partenza
@@ -302,14 +320,17 @@
       // la molla che riporta ogni pallina sul disco dopo una spinta
       p.vx = (p.vx - p.ox * 0.035) * 0.9; p.vy = (p.vy - p.oy * 0.035) * 0.9; p.ox += p.vx; p.oy += p.vy;
       x += p.ox; y += p.oy; p.x = x; p.y = y;
-      if (p.attesa) continue;   // un posto tenuto per una scintilla che sta ancora arrivando
+      if (p.attesa || p.via) continue;   // un posto tenuto per una scintilla che sta arrivando, o una pallina partita verso le forme
       const dietro = Math.sin(ang) < 0;
       ctx.globalAlpha = Math.max(0, Math.min(1, arrivo * (0.35 + p.l * 0.65) * (dietro ? 0.5 : 1) * (1.35 - p.d * 0.7)));
-      ctx.fillStyle = p.colore !== undefined ? palette[p.colore] : p.d < 0.36 ? palette[3] : palette[Math.floor(p.t * 2.999)];
+      p.tinta = p.colore !== undefined ? p.colore : p.d < 0.36 ? 3 : Math.floor(p.t * 2.999);
+      ctx.fillStyle = palette[p.tinta];
       ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.9 : 1.25), 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
     const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro + 16 * presa + 12 * lampo + 4 * carica) * arrivo + s3 * Math.hypot(w, h);
+    // l'anello e' ormai tutto fuori dallo schermo: copre tutto e non si vede, inutile disegnarne il bagliore
+    if (raggio > Math.hypot(w, h) / 2 + 160) { ctx.clearRect(0, 0, w, h); avvia(); return; }
     ctx.globalAlpha = 1;
     const anello = ctx.createLinearGradient(cx - raggio, cy - raggio, cx + raggio, cy + raggio);
     anello.addColorStop(0, palette[0]); anello.addColorStop(0.5, palette[1]); anello.addColorStop(1, palette[2]);
@@ -322,71 +343,40 @@
   }
   if (piano) requestAnimationFrame(disegna); else avvia();
 
-  // ---------- le scintille: cliccando in qualsiasi punto del sito nascono delle palline che restano li';
-  // quando torni su alla prima schermata volano tutte verso il buco nero e ci cadono dentro ----------
+  // ---------- le scintille: cliccando in qualsiasi punto del sito nascono delle palline che volano subito su, in fila e
+  // divise per colore, fino al buco nero, e restano sul disco insieme a quelle del loro colore ----------
   if (!piano && apertura) {
     const strato = document.createElement("canvas");
     strato.setAttribute("aria-hidden", "true");
     strato.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8";
     document.body.append(strato);
     const c2 = strato.getContext("2d");
-    const scintille = [];
-    let gira = false, ultimoScroll = scrollY;
+    const scintille = [], aggiunte = [];
+    let gira = false;
     const muovi = () => { if (!gira && scintille.length) { gira = true; requestAnimationFrame(passo); } };
-    document.addEventListener("click", (e) => {
-      if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
-      if (!scintille.length) ultimoScroll = scrollY;
-      const quante = 8 + Math.floor(Math.random() * 5);
-      for (let i = 0; i < quante && scintille.length < 160; i++) {
-        const ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 5;
-        scintille.push({ x: e.clientX, y: e.clientY + scrollY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
-          g: 1 + Math.random() * 1.8, c: Math.floor(Math.random() * 4), fase: Math.random() * 6.28, raggio: Math.sqrt(Math.random()) });
-      }
-      muovi();
-    });
-    addEventListener("scroll", muovi, { passive: true });
-    // un posto nuovo sul disco, del colore della scintilla; oltre un certo numero si riusano i posti piu' vecchi
-    const aggiunte = [];
-    // ogni colore ha la sua zona del disco (un quarto di giro); le scintille dello stesso colore si mettono in fila li',
-    // alla stessa distanza dei loro simili (le bianche vicino al centro, come quelle del disco)
-    function postoSulDisco(colore, k, n) {
+    // un posto nuovo sul disco, nella zona del suo colore (un quarto di giro); oltre un certo numero si riusano i piu' vecchi
+    function postoSulDisco(colore) {
       let q;
       if (aggiunte.length >= 260) { q = aggiunte.shift(); }
       else { q = { a: 0, d: 0, v: 0, g: 0, l: 0, t: 0, x: centroX - telaX, y: centroY - telaY, ox: 0, oy: 0, vx: 0, vy: 0 }; particelle.push(q); }
       const d = colore === 3 ? 0.24 + Math.random() * 0.1 : 0.45 + Math.random() * 0.45;
-      Object.assign(q, { a: colore * Math.PI / 2 + (k / Math.max(1, n)) * Math.PI * 0.45, d, v: 0.3,
-        g: 0.8 + Math.random() * 1.4, l: 0.7 + Math.random() * 0.3, colore, attesa: 1 });
+      Object.assign(q, { a: (colore + Math.random() * 0.9) * Math.PI / 2, d, v: 0.3, g: 0.8 + Math.random() * 1.4, l: 0.7 + Math.random() * 0.3, colore, attesa: 1 });
       aggiunte.push(q);
       return q;
     }
-    // le palline hanno tre momenti: ferme nella pagina dove le hai create; "lato" quando risali: vanno in fila ai due
-    // lati dello schermo (quelle nate a sinistra a sinistra, le altre a destra) e ondeggiano solo mentre scorri, ferme se
-    // ti fermi; "disco" quando torni alla prima schermata: in fila, per colore, ognuna va al suo posto sul disco
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
+      const quante = Math.min(8 + Math.floor(Math.random() * 5), 160 - scintille.length), adesso = performance.now();
+      const colori = Array.from({ length: Math.max(0, quante) }, () => Math.floor(Math.random() * 4)).sort();
+      colori.forEach((c, k) => {
+        const ang = Math.random() * Math.PI * 2, r = 14 + Math.random() * 34;
+        scintille.push({ x: e.clientX, y: e.clientY, dx: Math.cos(ang) * r, dy: Math.sin(ang) * r, g: 1 + Math.random() * 1.8, c,
+          nata: adesso, parte: adesso + 160 + k * 28, posto: postoSulDisco(c) });
+      });
+      muovi();
+    });
     const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-    let onda = 0, forzaOnda = 0;
-    // il posto in fila di ogni pallina sul suo lato (dall'alto in basso, nell'ordine in cui arrivano)
-    function mettiInFila(w) {
-      for (const lato of [0, 1]) {
-        const fila = scintille.filter((p) => p.modo === "lato" && p.lato === lato).sort((a, b) => a.ordine - b.ordine);
-        fila.forEach((p, k) => { p.k = k; p.n = fila.length; });
-      }
-    }
-    let ordini = 0;
-    function vaiAlLato(p, w) {
-      p.sx = p.x; p.sy = Math.max(-60, Math.min(innerHeight + 60, p.y - scrollY)); p.svx = 0; p.svy = 0;
-      p.lato = p.x < w / 2 ? 0 : 1; p.ordine = p.sy + (ordini++) * 0.001; p.modo = "lato";
-    }
-    function portaACasa(adesso, h) {
-      const via = scintille.filter((p) => p.modo !== "disco");
-      if (!via.length) return;
-      via.forEach((p) => { if (!p.modo) { p.sx = p.x; p.sy = p.y - scrollY; } p.sy = Math.max(-160, Math.min(h + 160, p.sy)); });
-      via.sort((a, b) => a.c - b.c || a.sy - b.sy);
-      const quanti = [0, 0, 0, 0], totali = [0, 0, 0, 0];
-      via.forEach((p) => totali[p.c]++);
-      via.forEach((p, k) => { p.modo = "disco"; p.parte = adesso + k * 22; p.ax = p.sx; p.ay = p.sy; p.posto = postoSulDisco(p.c, quanti[p.c]++, totali[p.c]); });
-    }
-    // ogni pallina tira verso un punto (con una molla morbida): cosi' la strada e' sempre fluida
-    const tira = (p, tx, ty, forza, attrito) => { p.svx = (p.svx + (tx - p.sx) * forza) * attrito; p.svy = (p.svy + (ty - p.sy) * forza) * attrito; p.sx += p.svx; p.sy += p.svy; };
+    const DURATA = 950;
     function passo(adesso) {
       gira = false;
       const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
@@ -395,45 +385,21 @@
       c2.clearRect(0, 0, w, h);
       const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
       c2.globalCompositeOperation = scuro ? "lighter" : "source-over";
-      // a casa quando la prima schermata e' tornata (il buco nero non e' piu' gonfio)
-      const casa = (window.__risucchio || 0) < 0.3;
-      const mosso = scrollY - ultimoScroll; ultimoScroll = scrollY;
-      // l'onda avanza solo mentre risali; quando ti fermi resta com'e'
-      if (mosso < 0) { onda += -mosso * 0.012; forzaOnda = Math.min(1, forzaOnda + -mosso * 0.004); } else forzaOnda *= 0.96;
-      if (casa) portaACasa(adesso, h);
-      let nuove = false;
+      // il buco nero si vede? Allora vanno al loro posto sul disco; se no escono in alto, dove sta il buco nero
+      const casa = scrollY < h && (window.__risucchio || 0) < 0.3;
       for (let i = scintille.length - 1; i >= 0; i--) {
-        const p = scintille[i];
-        let sx, sy;
-        if (!p.modo && mosso < 0) { vaiAlLato(p, w); nuove = true; }
-        if (p.modo === "lato") {
-          // in fila sul suo lato, a meta' del margine; l'onda sposta la fila a serpente
-          const margine = Math.max(12, Math.min(60, (w - 1360) / 4 + 20));
-          const y = p.n === undefined ? p.sy : h * (0.14 + 0.72 * (p.n > 1 ? p.k / (p.n - 1) : 0.5));
-          const x = (p.lato ? w - margine : margine) + Math.sin(onda + y * 0.018) * (3 + 9 * forzaOnda) * (p.lato ? -1 : 1);
-          tira(p, x, y, 0.07, 0.78);
-          sx = p.sx; sy = p.sy;
-        } else if (p.modo === "disco") {
-          if (adesso < p.parte) { sx = p.ax; sy = p.ay; }
-          else {
-            const t = Math.min(1, (adesso - p.parte) / 1100), e = curva(t), q = p.posto;
-            if (t >= 1) { q.attesa = 0; scintille.splice(i, 1); continue; }
-            sx = p.ax + (telaX + q.x - p.ax) * e; sy = p.ay + (telaY + q.y - p.ay) * e;
-          }
-        } else {
-          // ferma dove e' nata, con un piccolo galleggiare
-          p.vx *= 0.92; p.vy *= 0.92; p.x += p.vx; p.y += p.vy;
-          sx = p.x + Math.sin(adesso / 900 + p.fase) * 3; sy = p.y - scrollY + Math.cos(adesso / 1100 + p.fase) * 3;
-        }
-        if (sy < -20 || sy > h + 20) continue;
-        c2.globalAlpha = 0.85;
+        const p = scintille[i], t = Math.max(0, (adesso - p.parte) / DURATA), q = p.posto;
+        if (t >= 1) { q.attesa = 0; scintille.splice(i, 1); continue; }
+        // prima si aprono a scoppio dal clic, poi salgono in fila con una curva morbida
+        const s = 1 - (1 - Math.min(1, Math.max(0, adesso - p.nata) / 320)) ** 3, e = curva(t);
+        const ax = p.x + p.dx * s, ay = p.y + p.dy * s, bx = casa ? telaX + q.x : w / 2, by = casa ? telaY + q.y : -30;
+        const x = ax + (bx - ax) * e * e, y = ay + (by - ay) * e;
+        c2.globalAlpha = 0.9;
         c2.fillStyle = palette[p.c];
-        c2.beginPath(); c2.arc(sx, sy, p.g, 0, Math.PI * 2); c2.fill();
+        c2.beginPath(); c2.arc(x, y, p.g, 0, Math.PI * 2); c2.fill();
       }
-      if (nuove) mettiInFila(w);
       c2.globalAlpha = 1; c2.globalCompositeOperation = "source-over";
-      // si continua a disegnare finche' ci sono scintille (in pagina ferma basta muoverle quando galleggiano)
-      if (scintille.length) muovi();
+      muovi();
     }
   }
 

@@ -144,6 +144,11 @@ p { margin: 0; }
 .contatore.pronto { display: block; }
 .contatore .numero-grande { font-family: var(--display); font-weight: 800; font-size: clamp(72px, 16vw, 200px); line-height: 1; letter-spacing: -0.04em;
   background: linear-gradient(90deg, var(--iri-a), var(--iri-b), var(--iri-c)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-block: 14px 10px; font-variant-numeric: tabular-nums; }
+/* le ruote del contachilometri (nexus.js): si vede una cifra per volta, sfumata sopra e sotto mentre gira */
+.ruota { display: inline-block; height: 1.1em; line-height: 1.1; overflow: hidden; vertical-align: top;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.ruota-nastro { display: block; will-change: transform; }
+.ruota-nastro span { display: block; height: 1.1em; padding-inline: 0.02em; background: linear-gradient(90deg, var(--iri-a), var(--iri-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .contatore p { color: var(--tenue); font-size: 18px; max-width: 30em; margin-inline: auto; }
 
 /* ---------- apertura ---------- */
@@ -353,17 +358,16 @@ html.lenis, html.lenis body { height: auto; }
 .app-scena { border-bottom: 1px solid var(--linea); padding-block: var(--s-9); overflow: hidden; }
 .app-testa { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: var(--s-6); }
 .app-palco { max-width: 1100px; margin-inline: auto; padding-inline: 16px; }
-.app-finestra { position: relative; aspect-ratio: 1280 / 820; border-radius: var(--r-grande); background: #0a0a0d; border: 1px solid var(--linea);
-  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.6); }
-.app-foto { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--r-grande); }
+.app-finestra { position: relative; aspect-ratio: 1280 / 820; }
+/* la tela e' piu' grande del suo spazio: le palline in viaggio non si tagliano ai bordi */
+.app-forma { position: absolute; z-index: -1; inset: -14%; width: 128%; height: 128%; pointer-events: none; }
+.gsap-pronto .app-forma:not(:first-child) { display: none; }
 .app-passi { position: relative; display: grid; margin-top: var(--s-4); text-align: center; }
 .app-passo { grid-area: 1 / 1; display: grid; gap: 8px; justify-items: center; }
 .app-passo h3 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
 .app-passo p { color: var(--tenue); max-width: 38em; }
 /* fermo: le schermate e i passi uno sotto l'altro */
-html:not(.gsap-pronto) .app-finestra { aspect-ratio: auto; background: none; box-shadow: none; display: grid; gap: var(--s-3); }
-html:not(.gsap-pronto) .app-finestra::before, html:not(.gsap-pronto) .app-finestra::after { display: none; }
-html:not(.gsap-pronto) .app-foto { position: static; height: auto; border: 1px solid var(--linea); }
+html:not(.gsap-pronto) .app-forma { position: static; width: 100%; height: auto; aspect-ratio: 1280 / 820; }
 html:not(.gsap-pronto) .app-passi { gap: var(--s-4); }
 html:not(.gsap-pronto) .app-passo { grid-area: auto; }
 .gsap-pronto .app-scena { height: 100svh; padding-block: 72px 24px; display: flex; flex-direction: column; }
@@ -401,10 +405,10 @@ details p { max-width: 62ch; }
 /* versione ferma: ogni spiegazione sotto la sua schermata */
 html:not(.gsap-pronto) .app-palco { display: grid; gap: var(--s-2); }
 html:not(.gsap-pronto) .app-finestra, html:not(.gsap-pronto) .app-passi { display: contents; }
-html:not(.gsap-pronto) .app-foto:nth-child(1) { order: 1; } html:not(.gsap-pronto) .app-passo:nth-child(1) { order: 2; margin-bottom: var(--s-6); }
-html:not(.gsap-pronto) .app-foto:nth-child(2) { order: 3; } html:not(.gsap-pronto) .app-passo:nth-child(2) { order: 4; margin-bottom: var(--s-6); }
-html:not(.gsap-pronto) .app-foto:nth-child(3) { order: 5; } html:not(.gsap-pronto) .app-passo:nth-child(3) { order: 6; margin-bottom: var(--s-6); }
-html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pronto) .app-passo:nth-child(4) { order: 8; }
+html:not(.gsap-pronto) .app-forma:nth-child(1) { order: 1; } html:not(.gsap-pronto) .app-passo:nth-child(1) { order: 2; margin-bottom: var(--s-6); }
+html:not(.gsap-pronto) .app-forma:nth-child(2) { order: 3; } html:not(.gsap-pronto) .app-passo:nth-child(2) { order: 4; margin-bottom: var(--s-6); }
+html:not(.gsap-pronto) .app-forma:nth-child(3) { order: 5; } html:not(.gsap-pronto) .app-passo:nth-child(3) { order: 6; margin-bottom: var(--s-6); }
+html:not(.gsap-pronto) .app-forma:nth-child(4) { order: 7; } html:not(.gsap-pronto) .app-passo:nth-child(4) { order: 8; }
 
 /* ---------- nastro: parole giganti che scorrono ---------- */
 .nastro { overflow: hidden; padding-block: var(--s-4); border-bottom: 1px solid var(--linea); display: grid; gap: 6px; user-select: none; }
@@ -419,9 +423,6 @@ html:not(.gsap-pronto) .app-foto:nth-child(4) { order: 7; } html:not(.gsap-pront
 
 /* ---------- titolo a lettere ---------- */
 .lettera { display: inline-block; }
-
-/* ---------- le schermate dell'app: solo da guardare (niente trascinare, selezionare, menu del tasto destro) ---------- */
-.app-foto { pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
 
 /* ---------- l'app su schermo largo: testo a sinistra, la finestra grande a destra (cosi' le schermate si leggono) ---------- */
 @media (min-width: 861px) {
