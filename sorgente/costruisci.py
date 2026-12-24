@@ -333,7 +333,19 @@ def pagina(lang: str) -> str:
     <div class="nastro-riga serif" data-verso="1"><div class="nastro-pista">{riga_n(modi4) * 4}</div></div>
   </div>
 '''
-    corpo = apertura + nastro + app + modi + funzioni + confronto + lista + "\n" + sez("contatore") + domande
+    # il finale: le palline tornano a girare attorno a un buco nero, con dentro la casella dell'email
+    modulo_fine, sep, sotto_fine = modulo("fine", T("Unisciti", "Join")).partition('<div class="esito-waitlist"')
+    fine = f'''
+  <section class="fine" id="fine">
+    <div class="fine-buco">
+      <h2>{T('Entra <span class="serif">nella beta.</span>', 'Join <span class="serif">the beta.</span>')}</h2>
+      {modulo_fine}
+    </div>
+    <div class="fine-sotto">{sep}{sotto_fine}</div>
+  </section>
+'''
+
+    corpo = apertura + nastro + app + modi + funzioni + confronto + lista + "\n" + sez("contatore") + domande + fine
     return testa + testata + corpo + piede
 
 

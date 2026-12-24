@@ -175,7 +175,7 @@
     esito.classList.add("visibile");
   };
 
-  const forms = [["form-hero", "esito-hero"], ["form-sezione", "esito-sezione"]]
+  const forms = [["form-hero", "esito-hero"], ["form-sezione", "esito-sezione"], ["form-fine", "esito-fine"]]
     .map(([f, e]) => [document.getElementById(f), document.getElementById(e)]).filter(([f, e]) => f && e);
 
   const iscrittoSuTutti = (email, giaIscritto) => forms.forEach(([f, e]) => mostraIscritto(f, e, email, giaIscritto));
