@@ -335,7 +335,7 @@ def pagina(lang: str) -> str:
     <div class="nastro-riga serif" data-verso="1"><div class="nastro-pista">{riga_n(modi4) * 4}</div></div>
   </div>
 '''
-    corpo = apertura + nastro + app + modi + funzioni + confronto + lista + domande + "\n" + sez("contatore")
+    corpo = apertura + nastro + app + modi + funzioni + confronto + lista + "\n" + sez("contatore") + domande
     return testa + testata + corpo + piede
 
 

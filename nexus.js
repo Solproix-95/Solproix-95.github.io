@@ -141,7 +141,7 @@
       ruota.className = "ruota"; nastro.className = "ruota-nastro"; ruota.append(nastro);
       for (let n = 0; n <= passi; n++) { const s = document.createElement("span"); s.textContent = (da + n) % 10; nastro.append(s); }
       nastro.animate([{ transform: "translateY(0)" }, { transform: `translateY(${-100 * passi / (passi + 1)}%)` }],
-        { duration: a ? 900 : 2200, delay: posto * 450, easing: "cubic-bezier(0.2, 0.7, 0.15, 1)", fill: "both" });
+        { duration: a ? 1400 : 4500, delay: posto * 900, easing: "cubic-bezier(0.3, 0.45, 0.2, 1)", fill: "both" });
       return ruota;
     }));
   };
