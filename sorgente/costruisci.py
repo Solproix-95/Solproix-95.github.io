@@ -172,7 +172,7 @@ def pagina(lang: str) -> str:
          T("Descrivi un programma, un sito o un gioco: crea i file nella cartella che scegli, salva una copia prima di ogni modifica, chiede prima di ciò che non si annulla e la volta dopo riprende da dove era rimasto.", "Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit, asks before anything that can't be undone and next time picks up where it left off."),
          [T("niente da installare", "nothing to install"), "Ollama", T("tutti i servizi cloud", "every cloud service")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
-         T("Word, Excel con oltre 680 formule, PowerPoint con Presenta, PDF da annotare e firmare, e codice come in VS Code con il terminale vero. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Word, Excel with 680+ formulas, PowerPoint with Present, PDFs to annotate and sign, and code like VS Code with a real terminal. The AI writes in the file while you watch, and every change can be undone."),
+         T("Word completo con più di cento font, fogli Excel con formule e grafici, PDF da modificare e firmare, PowerPoint con Presenta, e codice come in VS Code con il terminale vero. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Full Word with over a hundred fonts, Excel sheets with formulas and charts, PDFs to edit and sign, PowerPoint with Present, and code like VS Code with a real terminal. The AI writes in the file while you watch, and every change can be undone."),
          ["Word", "Excel", "PowerPoint", "PDF", T("Codice", "Code")]),
     ]
     pannelli = "".join(f'''
@@ -201,9 +201,9 @@ def pagina(lang: str) -> str:
         (T("Ricorda e impara", "It remembers and learns"), T("La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.", "Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.")),
         (T("Progetti", "Projects"), T("Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.", "They group chats; with a folder or a GitHub repository, Nexus works there with your permission.")),
         (T("Internet e collegamenti", "Web and connections"), T("Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.", "It searches the web citing sources, and reads GitHub and Notion once you sign in.")),
-        (T("Chat lunghe", "Long chats"), T("Quando la chat diventa lunga, il modello la riassume da solo e tiene a mente quello che serve, anche quelli piccoli.", "When a chat gets long, the model summarizes it on its own and keeps what matters in mind, small ones too.")),
-        (T("Schermo diviso", "Split screen"), T("Trascina una chat o Craft verso destra e si apre accanto: leggi e scrivi in tutte e due.", "Drag a chat or Craft to the right and it opens alongside: read and write in both.")),
-        (T("Leggero sul PC", "Light on your PC"), T("Ai modelli sul computer dà istruzioni brevi: rispondono più in fretta e restano sul punto.", "It gives models on your computer short instructions: they answer faster and stay on point.")),
+        (T("Chat lunghe", "Long chats"), T("Ogni modello usa tutta la memoria che ha. Quando la chat è lunga la riassume da solo, senza perdere l'inizio.", "Every model uses all the memory it has. When a chat gets long it summarizes it on its own, without losing the start.")),
+        (T("Schermo diviso", "Split screen"), T("Trascina di lato una chat o Craft e si apre accanto, anche con un documento aperto. Il bordo in mezzo si sposta come vuoi.", "Drag a chat or Craft to the side and it opens alongside, even with a document open. Move the divider wherever you like.")),
+        (T("Leggero sul PC", "Light on your PC"), T("Ai modelli sul computer dà istruzioni brevi: rispondono prima e inventano meno.", "It gives models on your computer short instructions: they answer sooner and make up less.")),
     ]
     elenco_funzioni = "".join(f"""
           <div><dt>{t}</dt><dd>{d}</dd></div>""" for t, d in voci_funzioni)
