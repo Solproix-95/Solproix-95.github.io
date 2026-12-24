@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.17"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.19"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 # impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
@@ -138,10 +138,10 @@ def pagina(lang: str) -> str:
          T("Al primo avvio Nexus cerca i programmi dei modelli (Ollama, LM Studio, Jan): se mancano li installa, poi ti consiglia i modelli adatti al tuo PC.", "On first launch Nexus looks for model programs (Ollama, LM Studio, Jan): if they're missing it installs them, then suggests the models that suit your PC.")),
         ("risposta", T("02 · Chiedi", "02 · Ask"), T("Risponde il tuo PC.", "Your PC answers."),
          T("Scrivi come in qualsiasi chat. In Automatico Nexus sceglie il modello adatto alla domanda; risponde il tuo computer, anche offline.", "Write as in any chat. In Automatic, Nexus picks the right model for the question; your computer answers, even offline.")),
-        ("creazione", T("03 · Crea", "03 · Create"), T("Pagine e documenti, con l'anteprima.", "Pages and documents, with a preview."),
-         T("Pagine web, documenti Word e presentazioni PowerPoint: li vedi a destra e li salvi con un clic.", "Web pages, Word documents and PowerPoint decks: you see them on the right and save them in one click.")),
+        ("creazione", T("03 · Crea", "03 · Create"), T("Chiedi un file, eccolo.", "Ask for a file, here it is."),
+         T("Word, Excel, PowerPoint, PDF, immagini e pagine web: li chiedi in chat e con un clic li apri in Craft.", "Word, Excel, PowerPoint, PDFs, images and web pages: ask in the chat and open them in Craft with one click.")),
         ("code", T("04 · Costruisci", "04 · Build"), T("Code: programmi, siti, giochi.", "Code: programs, websites, games."),
-         T("Scegli una cartella e descrivi cosa vuoi: Code crea i file e mostra a lato cosa sta facendo. Prima di qualcosa che non si annulla, ti chiede.", "Pick a folder and describe what you want: Code creates the files and shows on the side what it's doing. Before anything that can't be undone, it asks you.")),
+         T("Scegli una cartella e descrivi cosa vuoi: Code divide il lavoro in passi, ne fa uno alla volta e ti racconta cosa sta facendo. Prima di qualcosa che non si annulla, ti chiede.", "Pick a folder and describe what you want: Code splits the work into steps, does one at a time and tells you what it's doing. Before anything that can't be undone, it asks you.")),
     ]
     # le forme di palline le disegna forme.js: una tela per passo (con il movimento se ne usa una sola, la prima)
     forme = '<canvas class="app-forma" aria-hidden="true"></canvas>' * len(passi)
@@ -169,7 +169,7 @@ def pagina(lang: str) -> str:
          T("Incolli la chiave di un servizio. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno, risponde il PC.", "Paste a service's key. If one hits its limit Nexus moves to the next; if none answers, your PC does."),
          ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "OpenAI"]),
         ("code", "Code", T("Scrive programmi e siti.", "It writes programs and websites."),
-         T("Descrivi un programma, un sito o un gioco: crea i file nella cartella che scegli, salva una copia prima di ogni modifica, chiede prima di ciò che non si annulla e la volta dopo riprende da dove era rimasto.", "Describe a program, a website or a game: it creates the files in the folder you choose, saves a copy before every edit, asks before anything that can't be undone and next time picks up where it left off."),
+         T("Descrivi un programma, un sito o un gioco e crea i file nella cartella che scegli. Con la modalità Piano prima ti propone cosa fare e parte solo dopo il tuo sì. Salva una copia prima di ogni modifica, chiede prima di ciò che non si annulla e la volta dopo riprende da dove era rimasto.", "Describe a program, a website or a game and it creates the files in the folder you choose. In Plan mode it first proposes what to do and starts only after your yes. It saves a copy before every edit, asks before anything that can't be undone and next time picks up where it left off."),
          [T("niente da installare", "nothing to install"), "Ollama", T("tutti i servizi cloud", "every cloud service")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
          T("Word completo con più di cento font, fogli Excel con formule e grafici, PDF da modificare e firmare, PowerPoint con Presenta, e codice come in VS Code con il terminale vero. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Full Word with over a hundred fonts, Excel sheets with formulas and charts, PDFs to edit and sign, PowerPoint with Present, and code like VS Code with a real terminal. The AI writes in the file while you watch, and every change can be undone."),
@@ -201,7 +201,7 @@ def pagina(lang: str) -> str:
         (T("Ricorda e impara", "It remembers and learns"), T("La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.", "Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.")),
         (T("Progetti", "Projects"), T("Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.", "They group chats; with a folder or a GitHub repository, Nexus works there with your permission.")),
         (T("Internet e collegamenti", "Web and connections"), T("Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.", "It searches the web citing sources, and reads GitHub and Notion once you sign in.")),
-        (T("Chat lunghe", "Long chats"), T("Ogni modello usa tutta la memoria che ha. Quando la chat è lunga la riassume da solo, senza perdere l'inizio.", "Every model uses all the memory it has. When a chat gets long it summarizes it on its own, without losing the start.")),
+        (T("Chat lunghe", "Long chats"), T("Ogni modello usa tutta la memoria che ha. Quando la chat è lunga la riassume da solo e tiene le informazioni importanti.", "Every model uses all the memory it has. When a chat gets long it summarizes it on its own and keeps the important information.")),
         (T("Schermo diviso", "Split screen"), T("Trascina di lato una chat o Craft e si apre accanto, anche con un documento aperto. Il bordo in mezzo si sposta come vuoi.", "Drag a chat or Craft to the side and it opens alongside, even with a document open. Move the divider wherever you like.")),
         (T("Leggero sul PC", "Light on your PC"), T("Ai modelli sul computer dà istruzioni brevi: rispondono prima e inventano meno.", "It gives models on your computer short instructions: they answer sooner and make up less.")),
     ]
@@ -264,7 +264,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.17", "Private beta · version 0.9.17")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.19", "Private beta · version 0.9.19")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
