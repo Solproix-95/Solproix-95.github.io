@@ -141,7 +141,7 @@ def pagina(lang: str) -> str:
         ("creazione", T("03 · Crea", "03 · Create"), T("Chiedi un file, eccolo.", "Ask for a file, here it is."),
          T("Word, Excel, PowerPoint, PDF, immagini e pagine web: li chiedi in chat e con un clic li apri in Craft.", "Word, Excel, PowerPoint, PDFs, images and web pages: ask in the chat and open them in Craft with one click.")),
         ("code", T("04 · Costruisci", "04 · Build"), T("Code: programmi, siti, giochi.", "Code: programs, websites, games."),
-         T("Scegli una cartella e descrivi cosa vuoi: Code divide il lavoro in passi, ne fa uno alla volta e ti racconta cosa sta facendo. Prima di qualcosa che non si annulla, ti chiede.", "Pick a folder and describe what you want: Code splits the work into steps, does one at a time and tells you what it's doing. Before anything that can't be undone, it asks you.")),
+         T("Scegli una cartella e descrivi cosa vuoi: Code crea i file e ti mostra cosa sta facendo. Prima di qualcosa che non si annulla, ti chiede.", "Pick a folder and describe what you want: Code creates the files and shows you what it's doing. Before anything that can't be undone, it asks you.")),
     ]
     # le forme di palline le disegna forme.js: una tela per passo (con il movimento se ne usa una sola, la prima)
     forme = '<canvas class="app-forma" aria-hidden="true"></canvas>' * len(passi)
@@ -169,10 +169,10 @@ def pagina(lang: str) -> str:
          T("Incolli la chiave di un servizio. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno, risponde il PC.", "Paste a service's key. If one hits its limit Nexus moves to the next; if none answers, your PC does."),
          ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "OpenAI"]),
         ("code", "Code", T("Scrive programmi e siti.", "It writes programs and websites."),
-         T("Descrivi un programma, un sito o un gioco e crea i file nella cartella che scegli. Con la modalità Piano prima ti propone cosa fare e parte solo dopo il tuo sì. Salva una copia prima di ogni modifica, chiede prima di ciò che non si annulla e la volta dopo riprende da dove era rimasto.", "Describe a program, a website or a game and it creates the files in the folder you choose. In Plan mode it first proposes what to do and starts only after your yes. It saves a copy before every edit, asks before anything that can't be undone and next time picks up where it left off."),
+         T("Descrivi un programma, un sito o un gioco: Code lo costruisce nella cartella che scegli, e chiede prima di ciò che non si annulla.", "Describe a program, a website or a game: Code builds it in the folder you choose, and asks before anything that can't be undone."),
          [T("niente da installare", "nothing to install"), "Ollama", T("tutti i servizi cloud", "every cloud service")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
-         T("Word completo con più di cento font, fogli Excel con formule e grafici, PDF da modificare e firmare, PowerPoint con Presenta, e codice come in VS Code con il terminale vero. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Full Word with over a hundred fonts, Excel sheets with formulas and charts, PDFs to edit and sign, PowerPoint with Present, and code like VS Code with a real terminal. The AI writes in the file while you watch, and every change can be undone."),
+         T("Word, Excel, PowerPoint, PDF e codice si aprono e si modificano dentro Nexus. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Open and edit Word, Excel, PowerPoint, PDF and code files inside Nexus. The AI writes in the file while you watch, and every change can be undone."),
          ["Word", "Excel", "PowerPoint", "PDF", T("Codice", "Code")]),
     ]
     pannelli = "".join(f'''
@@ -201,9 +201,7 @@ def pagina(lang: str) -> str:
         (T("Ricorda e impara", "It remembers and learns"), T("La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.", "Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.")),
         (T("Progetti", "Projects"), T("Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.", "They group chats; with a folder or a GitHub repository, Nexus works there with your permission.")),
         (T("Internet e collegamenti", "Web and connections"), T("Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.", "It searches the web citing sources, and reads GitHub and Notion once you sign in.")),
-        (T("Chat lunghe", "Long chats"), T("Ogni modello usa tutta la memoria che ha. Quando la chat è lunga la riassume da solo e tiene le informazioni importanti.", "Every model uses all the memory it has. When a chat gets long it summarizes it on its own and keeps the important information.")),
-        (T("Schermo diviso", "Split screen"), T("Trascina di lato una chat o Craft e si apre accanto, anche con un documento aperto. Il bordo in mezzo si sposta come vuoi.", "Drag a chat or Craft to the side and it opens alongside, even with a document open. Move the divider wherever you like.")),
-        (T("Leggero sul PC", "Light on your PC"), T("Ai modelli sul computer dà istruzioni brevi: rispondono prima e inventano meno.", "It gives models on your computer short instructions: they answer sooner and make up less.")),
+        (T("Chat lunghe", "Long chats"), T("Quando una chat diventa lunga, Nexus la riassume da solo e tiene le cose importanti.", "When a chat gets long, Nexus summarizes it on its own and keeps what matters.")),
     ]
     elenco_funzioni = "".join(f"""
           <div><dt>{t}</dt><dd>{d}</dd></div>""" for t, d in voci_funzioni)

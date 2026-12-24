@@ -5,6 +5,8 @@ Il sito di Nexus, in italiano e in inglese.
 
 - **Le pagine principali si generano**: `python3 sorgente/costruisci.py` scrive `index.html` (inglese, la principale) e `it/index.html` (italiano)
   (tutti i testi nel generatore; solo il contatore in `sorgente/sezioni/`). Non modificarle a mano.
+- **Cosa scrivere**: solo quello che Nexus sa fare in generale. Le piccole novità di ogni versione non vanno sul sito (stanno nell'app):
+  a ogni versione si cambia il numero, e i testi solo se cambia davvero una capacità.
 - **Design system**: `DESIGN.md` (token, componenti, movimento) e la pagina `/design/` che li mostra dal vivo.
 - `stile.css`: token → componenti → sezioni. `nexus.js` (modulo, tema, disco, versione), `movimento.js` (le poche animazioni legate allo scorrimento).
 - `lib/`: GSAP 3.13 con ScrollTrigger (licenza gratuita di GreenSock) e Lenis (MIT), copiati qui:
