@@ -33,7 +33,7 @@
   try { const t = localStorage.getItem("nexus-tema"); if (t) document.documentElement.dataset.theme = t; } catch {}
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("movimento");
 </script>
-<link rel="stylesheet" href="/stile.css?v=ab542ce9">
+<link rel="stylesheet" href="/stile.css?v=b865f537">
 </head>
 <body>
 
@@ -222,6 +222,19 @@
     </div>
   </section>
 
+  <section class="fine" id="fine">
+    <div class="fine-buco">
+      <h2>Join <span class="serif">the beta.</span></h2>
+      <form class="waitlist-form" id="form-fine" action="https://formspree.io/f/mjyyjkvr" method="POST">
+          <input type="email" name="email" class="campo-email" placeholder="Enter your email..." required aria-label="Email address for the waitlist">
+          <button type="submit" class="bottone pieno">Join</button>
+        </form>
+        
+    </div>
+    <div class="fine-sotto"><div class="esito-waitlist" id="esito-fine">✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.</div>
+        <p class="consenso">By signing up you'll get emails about Nexus: your beta invite and news. No spam, unsubscribe any time in one click. <a href="/privacy.html">Privacy</a>.</p></div>
+  </section>
+
 </main>
 
 <footer class="piede">
@@ -248,8 +261,8 @@
 <script src="/lib/gsap.min.js" defer></script>
 <script src="/lib/ScrollTrigger.min.js" defer></script>
 <script src="/lib/lenis.min.js" defer></script>
-<script src="/nexus.js?v=f23843ee" defer></script>
-<script src="/movimento.js?v=e90d7058" defer></script>
-<script src="/forme.js?v=459616f1" defer></script>
+<script src="/nexus.js?v=b6f978fa" defer></script>
+<script src="/movimento.js?v=07bdaf85" defer></script>
+<script src="/forme.js?v=43463558" defer></script>
 </body>
 </html>

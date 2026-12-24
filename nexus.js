@@ -175,7 +175,7 @@
     esito.classList.add("visibile");
   };
 
-  const forms = [["form-hero", "esito-hero"], ["form-sezione", "esito-sezione"]]
+  const forms = [["form-hero", "esito-hero"], ["form-sezione", "esito-sezione"], ["form-fine", "esito-fine"]]
     .map(([f, e]) => [document.getElementById(f), document.getElementById(e)]).filter(([f, e]) => f && e);
 
   const iscrittoSuTutti = (email, giaIscritto) => forms.forEach(([f, e]) => mostraIscritto(f, e, email, giaIscritto));
@@ -278,6 +278,8 @@
   matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", aggiornaPalette);
   if ("IntersectionObserver" in window) new IntersectionObserver(([v]) => { visibile = v.isIntersecting; avvia(); }).observe(tela);
   document.addEventListener("visibilitychange", avvia);
+  // i tre numeri di un colore, scritto come #rrggbb o rgb(...)
+  const tintaRgb = (c) => (c.startsWith("#") ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : (c.match(/[\d.]+/g) || [255, 180, 106]).slice(0, 3));
   function disegna(adesso) {
     inCorso = false;
     const dpr = Math.min(devicePixelRatio || 1, 2), w = tela.clientWidth, h = tela.clientHeight;
@@ -334,7 +336,14 @@
     ctx.globalAlpha = 1;
     const anello = ctx.createLinearGradient(cx - raggio, cy - raggio, cx + raggio, cy + raggio);
     anello.addColorStop(0, palette[0]); anello.addColorStop(0.5, palette[1]); anello.addColorStop(1, palette[2]);
-    ctx.shadowColor = palette[1]; ctx.shadowBlur = 26 + 14 * respiro + 30 * presa + 60 * lampo + 20 * carica;
+    const bagliore = 26 + 14 * respiro + 30 * presa + 60 * lampo + 20 * carica;
+    if (raggio > 90) {
+      // da grande il bagliore e' una sfumatura (stesso aspetto): l'ombra vera, cosi' larga, faceva scattare lo scorrimento
+      const b = bagliore * 0.5, fuori = raggio + b * 2.6, g = ctx.createRadialGradient(cx, cy, raggio, cx, cy, fuori);
+      ctx.fillStyle = g; const [R, G, B] = tintaRgb(palette[1]);
+      for (const [q, f] of [[0, 0.5], [0.19, 0.31], [0.385, 0.16], [0.58, 0.067], [0.77, 0.023], [1, 0]]) g.addColorStop(q, `rgba(${R},${G},${B},${f * 1.25})`);
+      ctx.beginPath(); ctx.arc(cx, cy, fuori, 0, Math.PI * 2); ctx.arc(cx, cy, raggio, 0, Math.PI * 2, true); ctx.fill();
+    } else { ctx.shadowColor = palette[1]; ctx.shadowBlur = bagliore; }
     ctx.fillStyle = fondo;
     ctx.strokeStyle = anello; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(cx, cy, raggio, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -343,16 +352,16 @@
   }
   if (piano) requestAnimationFrame(disegna); else avvia();
 
-  // ---------- le scintille: cliccando in qualsiasi punto del sito nascono delle palline che volano subito su, in fila e
-  // divise per colore, fino al buco nero, e restano sul disco insieme a quelle del loro colore ----------
+  // ---------- le scintille: cliccando nascono delle palline che cadono, per gravita', nel buco nero piu' vicino: quello
+  // in cima (e restano sul disco, tra quelle del loro colore) o quello in fondo (ci cadono dentro e il cerchio si accende) ----------
   if (!piano && apertura) {
     const strato = document.createElement("canvas");
     strato.setAttribute("aria-hidden", "true");
     strato.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8";
     document.body.append(strato);
-    const c2 = strato.getContext("2d");
+    const c2 = strato.getContext("2d"), bucoFine = document.querySelector(".fine-buco");
     const scintille = [], aggiunte = [];
-    let gira = false;
+    let gira = false, ultimo = 0;
     const muovi = () => { if (!gira && scintille.length) { gira = true; requestAnimationFrame(passo); } };
     // un posto nuovo sul disco, nella zona del suo colore (un quarto di giro); oltre un certo numero si riusano i piu' vecchi
     function postoSulDisco(colore) {
@@ -364,39 +373,56 @@
       aggiunte.push(q);
       return q;
     }
+    // dove sono adesso i due buchi neri sullo schermo (anche fuori, sopra o sotto)
+    const inCima = () => { const r = tela.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.45, r: 30 }; };
+    const inFondo = () => { const r = bucoFine.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; };
     document.addEventListener("click", (e) => {
       if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
-      const quante = Math.min(8 + Math.floor(Math.random() * 5), 160 - scintille.length), adesso = performance.now();
-      const colori = Array.from({ length: Math.max(0, quante) }, () => Math.floor(Math.random() * 4)).sort();
-      colori.forEach((c, k) => {
-        const ang = Math.random() * Math.PI * 2, r = 14 + Math.random() * 34;
-        scintille.push({ x: e.clientX, y: e.clientY, dx: Math.cos(ang) * r, dy: Math.sin(ang) * r, g: 1 + Math.random() * 1.8, c,
-          nata: adesso, parte: adesso + 160 + k * 28, posto: postoSulDisco(c) });
-      });
+      const cima = inCima(), giu = !!bucoFine && Math.abs(inFondo().y - e.clientY) < Math.abs(cima.y - e.clientY);
+      const quante = Math.max(0, Math.min(8 + Math.floor(Math.random() * 5), 160 - scintille.length));
+      for (let k = 0; k < quante; k++) {
+        const ang = Math.random() * Math.PI * 2, vel = 120 + Math.random() * 260, c = Math.floor(Math.random() * 4);
+        scintille.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, g: 1 + Math.random() * 1.8, c, giu, eta: -k * 0.035,
+          posto: giu ? null : postoSulDisco(c) });
+      }
       muovi();
     });
-    const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-    const DURATA = 950;
+    const arrivata = (p, i) => {
+      scintille.splice(i, 1);
+      if (p.posto) p.posto.attesa = 0;
+      else bucoFine.animate([{ boxShadow: "0 0 110px 14px color-mix(in srgb, var(--iri-b), transparent 25%)" }, {}], { duration: 700, easing: "ease-out" });
+    };
     function passo(adesso) {
       gira = false;
+      const dt = Math.min(0.033, (adesso - ultimo) / 1000 || 0.016); ultimo = adesso;
       const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
       if (strato.width !== Math.round(w * dpr) || strato.height !== Math.round(h * dpr)) { strato.width = Math.round(w * dpr); strato.height = Math.round(h * dpr); }
       c2.setTransform(dpr, 0, 0, dpr, 0, 0);
       c2.clearRect(0, 0, w, h);
       const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
       c2.globalCompositeOperation = scuro ? "lighter" : "source-over";
-      // il buco nero si vede? Allora vanno al loro posto sul disco; se no escono in alto, dove sta il buco nero
+      const cima = inCima(), fondoBuco = bucoFine ? inFondo() : cima;
+      // il disco in cima si vede? Allora ognuna va al suo posto sul disco, senno' verso il centro
       const casa = scrollY < h && (window.__risucchio || 0) < 0.3;
       for (let i = scintille.length - 1; i >= 0; i--) {
-        const p = scintille[i], t = Math.max(0, (adesso - p.parte) / DURATA), q = p.posto;
-        if (t >= 1) { q.attesa = 0; scintille.splice(i, 1); continue; }
-        // prima si aprono a scoppio dal clic, poi salgono in fila con una curva morbida
-        const s = 1 - (1 - Math.min(1, Math.max(0, adesso - p.nata) / 320)) ** 3, e = curva(t);
-        const ax = p.x + p.dx * s, ay = p.y + p.dy * s, bx = casa ? telaX + q.x : w / 2, by = casa ? telaY + q.y : -30;
-        const x = ax + (bx - ax) * e * e, y = ay + (by - ay) * e;
-        c2.globalAlpha = 0.9;
-        c2.fillStyle = palette[p.c];
-        c2.beginPath(); c2.arc(x, y, p.g, 0, Math.PI * 2); c2.fill();
+        const p = scintille[i], b = p.giu ? fondoBuco : cima;
+        p.eta += dt;
+        const bx = casa && !p.giu ? telaX + p.posto.x : b.x, by = casa && !p.giu ? telaY + p.posto.y : b.y;
+        const dx = bx - p.x, dy = by - p.y, dist = Math.hypot(dx, dy) || 1, t = Math.max(0, p.eta);
+        // la gravita': tira sempre piu' forte man mano che cade; un filo di spinta di lato la fa curvare a spirale, e la
+        // velocita' che non punta al buco nero si spegne, cosi' non gli gira attorno per sempre
+        const forza = 500 + 2600 * t * t + 90000 / (dist + 60), nx = dx / dist, ny = dy / dist, lato = Math.min(1, dist / 260) * 260;
+        p.vx += (nx * forza - ny * lato) * dt; p.vy += (ny * forza + nx * lato) * dt;
+        const verso = p.vx * nx + p.vy * ny, freno = Math.exp(-dt * (0.6 + 2.2 * t));
+        p.vx = nx * verso + (p.vx - nx * verso) * freno; p.vy = ny * verso + (p.vy - ny * verso) * freno;
+        const vel = Math.hypot(p.vx, p.vy), tetto = 2600; if (vel > tetto) { p.vx *= tetto / vel; p.vy *= tetto / vel; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        const vicina = p.giu ? b.r : casa ? Math.max(10, vel * dt) : 40;
+        if ((dist < vicina && t > 0.12) || t > 5 || (dy < 0 && p.y < -60) || (dy > 0 && p.y > h + 60)) { arrivata(p, i); continue; }
+        // una scia corta nella direzione in cui cade
+        const coda = Math.min(0.022, vel / 60000);
+        c2.globalAlpha = 0.9; c2.strokeStyle = palette[p.c]; c2.lineWidth = p.g * 2; c2.lineCap = "round";
+        c2.beginPath(); c2.moveTo(p.x - p.vx * coda, p.y - p.vy * coda); c2.lineTo(p.x + 0.01, p.y); c2.stroke();
       }
       c2.globalAlpha = 1; c2.globalCompositeOperation = "source-over";
       muovi();

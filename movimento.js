@@ -15,7 +15,7 @@
 
   // ---------- scorrimento morbido ----------
   if (Lenis) {
-    const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, anchors: { offset: -72 } });
+    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, anchors: { offset: -72 } });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);

@@ -3,6 +3,8 @@
 // dopo. A che punto siamo lo dice movimento.js (window.__forma, da 0 a 3).
 // All'inizio sono le palline del disco attorno al buco nero: si staccano dai due flussi una per una e vanno al loro posto
 // (finche' viaggiano si disegnano su una tela larga quanto lo schermo).
+// Dopo l'ultima forma scendono con te: un fiume ai lati del testo, che cambia sponda tra una sezione e l'altra, e in fondo
+// torna a girare attorno al buco nero del finale.
 // Senza movimento (niente "gsap-pronto") ogni passo ha la sua forma ferma, disegnata una volta.
 (() => {
   const finestra = document.querySelector(".app-finestra");
@@ -45,10 +47,11 @@
     }),
     forma((g) => { g.lineWidth = 26; linea(g, [120, 100], [30, 200], [120, 300]); linea(g, [280, 100], [370, 200], [280, 300]); linea(g, [235, 70], [165, 330]); }),
   ];
-  const palline = Array.from({ length: N }, (_, i) => ({ i, r: 0.9 + Math.random() * 1.4, ritardo: Math.random(), giro: Math.random() * TAU, ox: 0, oy: 0, vx: 0, vy: 0 }));
+  const palline = Array.from({ length: N }, (_, i) => ({ i, r: 0.9 + Math.random() * 1.4, ritardo: Math.random(), giro: Math.random() * TAU, ox: 0, oy: 0, vx: 0, vy: 0,
+    ordine: Math.random(), ordine2: Math.random(), largo: Math.random() + Math.random() - 1, alto: Math.random() + Math.random() - 1, orbita: 1.12 + Math.random() ** 1.5 * 1.7 }));
   // pochi colori: una pallina su cinque, le altre del colore del testo
   const colore = (i) => (i % 5 ? 3 : (i / 5) % 3);
-  let tinte = [], tempo = 0, prima = 0, pronte = false, quadro = 0, visibile = false, gira = false;
+  let tinte = [], tempo = 0, prima = 0, morbidezza = 1, pronte = false, quadro = 0, visibile = false, gira = false;
   const mouse = { x: -999, y: -999 };
   const timbri = [0, 1, 2, 3].map(() => { const c = document.createElement("canvas"); c.width = c.height = 16; return c; });
   const leggiTinte = () => { const s = getComputedStyle(radice); tinte = ["--iri-a", "--iri-b", "--iri-c", "--testo"].map((k) => s.getPropertyValue(k).trim());
@@ -81,11 +84,58 @@
     return true;
   }
 
+  // ---------- la discesa ----------
+  const fine = document.getElementById("fine"), buco = document.querySelector(".fine-buco");
+  // il letto del fiume, in coordinate della pagina: punti [x, y] e la strada fatta fin li' (s)
+  let letto = [], strada = [], misura = "", sponda = 8;
+  function scavaLetto() {
+    const chiave = innerWidth + "x" + document.documentElement.scrollHeight;
+    if (!fine || chiave === misura) return;
+    misura = chiave;
+    const W = document.documentElement.clientWidth, margine = (W - Math.min(1180, W - 32)) / 2, qui = Math.max(9, margine * 0.45);
+    sponda = Math.max(4, Math.min(46, margine * 0.34));
+    const giu = (el) => el.getBoundingClientRect().top + scrollY;
+    const inizio = scena.closest(".pin-spacer") || scena;
+    let el = inizio, x = W - qui, y = giu(inizio) + inizio.offsetHeight; letto = [[x, y - innerHeight * 0.6]];
+    let destra = true;
+    while ((el = el.nextElementSibling) && el !== fine) {
+      const su = giu(el), sotto = su + el.offsetHeight;
+      if (el.offsetHeight < 80) continue;
+      // lungo la sezione, con qualche curva
+      for (let yy = su + 50; yy < sotto - 50; yy += 40) letto.push([(destra ? W - qui : qui) + Math.sin(yy * 0.009) * sponda * 0.5, yy]);
+      // tra una sezione e l'altra passa dall'altra parte
+      const da = destra ? W - qui : qui, a = W - da;
+      for (let i = 0; i <= 24; i++) letto.push([da + (a - da) * morbida(i / 24), sotto - 46 + 92 * i / 24]);
+      destra = !destra;
+    }
+    letto.push([destra ? W - qui : qui, giu(fine) + innerHeight * 0.5]);
+    let s = 0; strada = letto.map((p, i) => (i ? (s += Math.hypot(p[0] - letto[i - 1][0], p[1] - letto[i - 1][1])) : 0));
+  }
+  // cerca nel letto: dove cade il valore v (dell'altezza o della strada) e quanto manca al punto dopo
+  function cerca(leggi, v) {
+    let a = 0, b = letto.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (leggi(m) <= v) a = m; else b = m; }
+    return [a, limita((v - leggi(a)) / Math.max(1e-6, leggi(b) - leggi(a)))];
+  }
+  const tra = (lista, [i, t], k) => (k === undefined ? lista[i] + (lista[i + 1] - lista[i]) * t : lista[i][k] + (lista[i + 1][k] - lista[i][k]) * t);
+  // quanto sono uscite dall'ultima forma (giu) e quanto sono arrivate al buco nero in fondo (arrivo), da 0 a 1
+  let giu = 0, arrivo = 0;
+  const metaGiu = () => { if (!fine) return 0; const y = scena.getBoundingClientRect().top; return y < -2 ? limita((-y - 2) / (innerHeight * 0.75)) : 0; };
+  const metaArrivo = () => (fine ? limita(1 - (fine.getBoundingClientRect().top - innerHeight * 0.1) / (innerHeight * 0.75)) : 0);
+  // si avvicina alla meta frenando dolcemente alla fine, e mai piu' svelto di "passo"
+  const insegui = (ora, meta, passo, dt) => { const d = (meta - ora) * (1 - Math.exp(-dt * 7)); return Math.abs(meta - ora) < 0.0015 ? meta : ora + Math.max(-passo, Math.min(passo, d)); };
+
   // disegna su una tela il punto n del percorso (0 = prima forma, 1.5 = a meta' tra la seconda e la terza);
   // con v minore di 1 le palline stanno ancora arrivando dal disco, e "tela" e' quella larga quanto lo schermo
   function disegna(tela, n, v = 1) {
     const dpr = Math.min(devicePixelRatio || 1, 2), box = tela.getBoundingClientRect(), w = box.width, h = box.height,
-      posto = v < 1 ? tele[0].getBoundingClientRect() : box, d = window.__disco;
+      posto = v < 1 || giu > 0 ? tele[0].getBoundingClientRect() : box, d = window.__disco, scende = v === 1 && giu > 0;
+    let s0 = 0, s1 = 0, b = null;
+    if (scende) {
+      // il pezzo di fiume che si vede adesso
+      s0 = tra(strada, cerca((i) => letto[i][1], scrollY - 60)); s1 = tra(strada, cerca((i) => letto[i][1], scrollY + h + 60));
+      if (arrivo) { const r = buco.getBoundingClientRect(); b = { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; }
+    }
     if (!w || !h) return;
     const W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
@@ -99,11 +149,11 @@
         x += (x2 - x1) * e + Math.cos(p.giro + e * 4) * arco; y += (y2 - y1) * e + Math.sin(p.giro + e * 4) * arco;
       }
       x = posto.left - box.left + posto.width / 2 + x * lato; y = posto.top - box.top + posto.height / 2 + y * lato;
-      let tinta = colore(p.i);
+      let tinta = colore(p.i), dentro = false;
       if (v < 1) {
         const u = limita((v - p.fila * PARTENZE) / TRAGITTO), q = d.palline[p.k];
         if (p.k0 >= 0) q.via = u > 0;
-        if (!u) continue;
+        if (!u) { p.lx = undefined; continue; }
         // parte dal suo posto sul disco nella direzione in cui stava girando, poi curva verso la forma
         const x0 = d.x + q.x, y0 = d.y + q.y, dx = x0 - d.cx, dy = y0 - d.cy;
         const x1c = x0 + dx * 0.35 - dy / d.piatto * 0.75, y1c = y0 + dy * 0.6 + dx * d.piatto * 1.6 + h * 0.06, f = morbida(u), g = 1 - f;
@@ -112,7 +162,33 @@
         x = g * g * x0 + 2 * f * g * x1c + f * f * x; y = g * g * y0 + 2 * f * g * y1c + f * f * (y - su);
         if (u < 0.5 && q.tinta !== undefined) tinta = q.tinta;
       }
+      if (scende) {
+        // la corrente: ognuna ha il suo punto del fiume, che scorre piano anche da fermi
+        const u = morbida(limita(giu * 1.9 - p.ordine * 0.9));
+        if (u > 0) {
+          const f = (p.ordine2 + tempo * 0.035) % 1, c = cerca((i) => strada[i], s0 + (s1 - s0) * f);
+          // ricomincia dall'alto (fuori dallo schermo): niente inerzia, senno' attraverserebbe la pagina
+          if (Math.abs(f - p.f0) > 0.5 && u === 1) p.lx = undefined;
+          p.f0 = f;
+          const fx = tra(letto, c, 0) + p.largo * sponda, fy = tra(letto, c, 1) - scrollY + p.alto * sponda, curva = Math.sin(u * Math.PI) * h * 0.1;
+          x += (fx - x) * u + Math.cos(p.giro) * curva; y += (fy - y) * u + Math.sin(p.giro) * curva;
+        }
+        const z = b ? morbida(limita(arrivo * 1.9 - p.ordine * 0.9)) : 0;
+        if (z > 0) {
+          // il disco attorno al buco nero del finale: chi passa davanti o dietro alla casella non si disegna
+          const stretto = w < 700, orbita = stretto ? 1.08 + (p.orbita - 1.12) * 0.32 : p.orbita;   // sul telefono il disco sta stretto attorno al cerchio
+          const a = p.giro + tempo * 0.5 / p.orbita, ox = Math.cos(a) * orbita * b.r, oy = Math.sin(a) * orbita * b.r * (stretto ? 0.92 : 0.32);
+          x += (b.x + ox * 0.97 + oy * 0.24 - x) * z; y += (b.y + oy * 0.97 - ox * 0.24 - y) * z;
+          dentro = Math.hypot(x - b.x, y - b.y) < b.r + 4;
+        }
+      }
       if (viva) {
+        // l'inerzia: ogni pallina insegue il suo posto (sullo schermo) invece di starci incollata, le piccole piu' svelte
+        const X = x + box.left, Y = y + box.top;
+        if (p.lx === undefined) { p.lx = X; p.ly = Y; }
+        else { const m = Math.min(1, morbidezza * (1.25 - p.r * 0.2)); p.lx += (X - p.lx) * m; p.ly += (Y - p.ly) * m; }
+        x = p.lx - box.left; y = p.ly - box.top;
+        if (dentro || (b && arrivo > 0.5 && Math.hypot(x - b.x, y - b.y) < b.r + 3)) continue;
         x += Math.sin(tempo * 1.1 + p.giro) * 1.3; y += Math.cos(tempo * 0.9 + p.giro) * 1.3;
         const dx = x + p.ox - (mouse.x - box.left), dy = y + p.oy - (mouse.y - box.top), dist = Math.hypot(dx, dy) || 1;
         if (dist < 80) { const f = (1 - dist / 80) * 2.4; p.vx += dx / dist * f; p.vy += dy / dist * f; }
@@ -133,17 +209,26 @@
     const dt = Math.min(0.05, (ora - prima) / 1000 || 0); prima = ora; tempo += dt;
     if (quadro++ % 12 === 0) leggiTinte();
     const meta = viaggio(), eraFerma = vista === 0;
-    vista += Math.max(-dt / 1.5, Math.min(dt / 1.9, meta - vista));
+    vista = insegui(vista, meta, dt / 1.7, dt);
+    morbidezza = 1 - Math.exp(-dt * 11);
     if (vista > 0 && (eraFerma || !pronte)) pronte = mettiInFila();
-    if (vista < 1 && pronte) { disegna(volo, window.__forma || 0, vista); pulisci(tele[0]); }
+    if (quadro % 30 === 1) scavaLetto();
+    giu = letto.length ? insegui(giu, metaGiu(), dt / 1.1, dt) : 0; arrivo = insegui(arrivo, metaArrivo(), dt / 1.3, dt);
+    if ((vista < 1 && pronte) || giu > 0) { disegna(volo, window.__forma || 0, vista); pulisci(tele[0]); }
     else { pulisci(volo); disegna(tele[0], window.__forma || 0); }
     muovi();
   }
   const pulisci = (t) => { if (t.width > 1) t.width = 1; };
+  // si disegna subito dopo lo scorrimento morbido, nello stesso fotogramma: palline e pagina si muovono insieme
+  // (un ascoltatore fisso: aggiungerne uno a ogni fotogramma bloccherebbe la pagina)
+  let daFare = false;
+  const battito = window.gsap?.ticker;
+  if (viva && battito) battito.add(() => { if (daFare) { daFare = false; passo(performance.now()); } });
+  const prossimo = () => { if (battito) daFare = true; else requestAnimationFrame(passo); };
   const muovi = () => {
     if (gira) return;
     const meta = viaggio();
-    if (visibile || meta !== vista || (vista > 0 && vista < 1)) { gira = true; requestAnimationFrame(passo); }
+    if (visibile || giu > 0 || metaGiu() > 0 || meta !== vista || (vista > 0 && vista < 1)) { gira = true; prossimo(); }
     else if (!vista) pulisci(volo);
   };
   const ferme = () => { leggiTinte(); tele.forEach((t, i) => disegna(t, i)); };
