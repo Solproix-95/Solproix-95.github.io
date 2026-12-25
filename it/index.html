@@ -66,7 +66,7 @@
     <div class="gabbia">
       <span class="etichetta">Beta privata · Windows · v<span id="versione">0.9.23</span></span>
       <h1 class="titolo-apertura"><span class="riga">La tua IA.</span><span class="riga serif">Sul tuo PC.</span></h1>
-      <p class="sotto">Un'app per usare l'intelligenza artificiale sul tuo computer, anche senza internet. Quando serve più potenza passa al cloud; con Code scrive programmi e siti, con Craft i tuoi documenti.</p>
+      <p class="sotto">L'intelligenza artificiale sul tuo computer, anche senza internet.</p>
       <div class="azioni">
         <form class="waitlist-form" id="form-hero" action="https://formspree.io/f/mjyyjkvr" method="POST">
           <input type="email" name="email" class="campo-email" placeholder="Inserisci la tua email..." required aria-label="Indirizzo email per la lista d'attesa">
@@ -91,10 +91,10 @@
     <div class="app-palco">
       <div class="app-finestra"><canvas class="app-forma" aria-hidden="true"></canvas><canvas class="app-forma" aria-hidden="true"></canvas><canvas class="app-forma" aria-hidden="true"></canvas><canvas class="app-forma" aria-hidden="true"></canvas></div>
       <div class="app-passi" aria-live="polite">
-          <div class="app-passo"><span class="etichetta">01 · Si apre</span><h3>Pronto in un attimo.</h3><p>Al primo avvio Nexus cerca i programmi dei modelli (Ollama, LM Studio, Jan): se mancano li installa, poi ti consiglia i modelli adatti al tuo PC.</p></div>
-          <div class="app-passo"><span class="etichetta">02 · Chiedi</span><h3>Risponde il tuo PC.</h3><p>Scrivi come in qualsiasi chat. In Automatico Nexus sceglie il modello adatto alla domanda; risponde il tuo computer, anche offline.</p></div>
-          <div class="app-passo"><span class="etichetta">03 · Crea</span><h3>Chiedi un file, eccolo.</h3><p>Word, Excel, PowerPoint, PDF, immagini e pagine web: li chiedi in chat e con un clic li apri in Craft.</p></div>
-          <div class="app-passo"><span class="etichetta">04 · Costruisci</span><h3>Code: programmi, siti, giochi.</h3><p>Scegli una cartella e descrivi cosa vuoi: Code crea i file e ti mostra cosa sta facendo. Scegli tu se fa da solo o se ti chiede ogni volta.</p></div>
+          <div class="app-passo"><span class="etichetta">01 · Si apre</span><h3>Pronto in un attimo.</h3><p>La installi e parti. Al resto pensa Nexus.</p></div>
+          <div class="app-passo"><span class="etichetta">02 · Chiedi</span><h3>Risponde il tuo PC.</h3><p>Scrivi come in qualsiasi chat, anche offline.</p></div>
+          <div class="app-passo"><span class="etichetta">03 · Crea</span><h3>Chiedi un file, eccolo.</h3><p>Word, Excel, PowerPoint, PDF e pagine web.</p></div>
+          <div class="app-passo"><span class="etichetta">04 · Costruisci</span><h3>Code: programmi, siti, giochi.</h3><p>Descrivi cosa vuoi, Code lo costruisce.</p></div>
       </div>
     </div>
   </section>
@@ -109,28 +109,28 @@
           <span class="modo-numero">01</span>
           <span class="etichetta">Locale</span>
           <h3>Niente esce dal computer.</h3>
-          <p>I modelli girano sul computer, anche offline. Li scarichi scrivendo il nome; Nexus avvisa se sono troppo grandi per il tuo PC.</p>
-          <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li><li>llama.cpp</li><li>vLLM</li><li>KoboldCpp</li></ul>
+          <p>L'IA gira sul tuo PC, anche offline.</p>
+          <ul class="elenco"><li>Ollama</li><li>LM Studio</li><li>Jan</li></ul>
         </article>
         <article class="modo modo-cloud">
           <span class="modo-numero">02</span>
           <span class="etichetta">Cloud</span>
           <h3>Modelli enormi, quando servono.</h3>
-          <p>Incolli la chiave di un servizio. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno, risponde il PC.</p>
-          <ul class="elenco"><li>NVIDIA</li><li>Groq</li><li>Gemini</li><li>Cerebras</li><li>Mistral</li><li>OpenRouter</li><li>DeepSeek</li><li>OpenAI</li></ul>
+          <p>Quando il PC non basta, usi i modelli più potenti.</p>
+          <ul class="elenco"><li>Gemini</li><li>OpenAI</li><li>Mistral</li><li>NVIDIA</li><li>OpenRouter</li></ul>
         </article>
         <article class="modo modo-code">
           <span class="modo-numero">03</span>
           <span class="etichetta">Code</span>
           <h3>Scrive programmi e siti.</h3>
-          <p>Descrivi un programma, un sito o un gioco: Code lo costruisce nella cartella che scegli. Può fare da solo (senza mai cancellare file), chiederti conferma ogni volta o proporti prima un piano.</p>
-          <ul class="elenco"><li>niente da installare</li><li>Ollama</li><li>tutti i servizi cloud</li></ul>
+          <p>Lavora sui tuoi file, in locale e su GitHub, con tutti i modelli.</p>
+          <ul class="elenco"><li>Programmi</li><li>Siti</li><li>Giochi</li></ul>
         </article>
         <article class="modo modo-craft">
           <span class="modo-numero">04</span>
           <span class="etichetta">Craft</span>
           <h3>I tuoi file, con l'IA accanto.</h3>
-          <p>Word, Excel, PowerPoint, PDF e codice si aprono e si modificano dentro Nexus. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.</p>
+          <p>Apri i tuoi documenti e scrivi insieme all'IA.</p>
           <ul class="elenco"><li>Word</li><li>Excel</li><li>PowerPoint</li><li>PDF</li><li>Codice</li></ul>
         </article>
     </div>
@@ -143,14 +143,12 @@
         <h2>Le cose <span class="serif">da sapere.</span></h2>
       </div>
       <dl class="lista-funzioni entra">
-          <div><dt>Sceglie il modello</dt><dd>In Automatico usa il modello adatto alla domanda (foto, codice, ragionamento), preferendo quello già acceso.</dd></div>
-          <div><dt>Gestisce i modelli sul PC</dt><dd>Vedi quelli scaricati e quanto pesano, li elimini, ne aggiungi uno scrivendo il nome.</dd></div>
-          <div><dt>Detta a voce</dt><dd>Parli e le parole compaiono mentre le dici. La voce resta sul tuo PC.</dd></div>
-          <div><dt>Crea file veri</dt><dd>Word, Excel, PowerPoint e PDF: li chiedi in chat e sono già pronti da usare.</dd></div>
-          <div><dt>Ricorda e impara</dt><dd>La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.</dd></div>
-          <div><dt>Progetti</dt><dd>Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.</dd></div>
-          <div><dt>Internet e collegamenti</dt><dd>Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.</dd></div>
-          <div><dt>Chat lunghe</dt><dd>Quando una chat diventa lunga, Nexus la riassume da solo e tiene le cose importanti.</dd></div>
+          <div><dt>Sceglie il modello</dt><dd>Quello giusto per ogni domanda.</dd></div>
+          <div><dt>Detta a voce</dt><dd>Tu parli, lui scrive.</dd></div>
+          <div><dt>Crea file</dt><dd>Pronti da usare, direttamente dalla chat.</dd></div>
+          <div><dt>Si ricorda di te</dt><dd>Solo quello che vuoi tu.</dd></div>
+          <div><dt>Cerca online</dt><dd>E ti dice da dove viene.</dd></div>
+          <div><dt>Progetti</dt><dd>Chat e file, insieme.</dd></div>
       </dl>
     </div>
   </section>
@@ -194,7 +192,7 @@
         <div class="entra">
           <span class="etichetta">A che punto siamo</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">Adesso</span><strong>Beta privata · versione 0.9.23</strong><p>Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.</p></li>
+            <li class="ora"><span class="quando">Adesso</span><strong>Beta privata · versione 0.9.23</strong><p>Per Windows. Mac e Linux con la 1.0.</p></li>
             <li><span class="quando">Poi</span><strong>Versione 1.0</strong><p>Un acquisto singolo di pochi euro, senza abbonamento.</p></li>
           </ol>
         </div>
@@ -214,12 +212,12 @@
     <div class="gabbia">
       <div class="testa-sezione entra"><span class="etichetta">Domande</span><h2>Domande <span class="serif">frequenti.</span></h2></div>
       <div class="domande">
-        <details><summary>Quando potrò scaricare Nexus?</summary><p>La beta privata è già partita: iscriviti e ti arriva un'email con il codice d'invito e il link per scaricarla.</p></details>
-        <details><summary>Che computer serve?</summary><p>Windows (Mac e Linux arrivano con la 1.0). Con 16 GB di RAM girano bene modelli fino a 9 miliardi di parametri; con meno si usano modelli più piccoli, oppure il cloud. Nexus ti dice quali vanno bene.</p></details>
-        <details><summary>Serve internet?</summary><p>No, in Locale Nexus funziona anche offline. Internet serve per il Cloud, per cercare online, per scaricare i modelli e per gli aggiornamenti.</p></details>
-        <details><summary>Dove finiscono le mie chat?</summary><p>Nella cartella di Nexus sul tuo PC. Nexus non ha un server suo e non raccoglie statistiche. In Locale i messaggi non lasciano il computer; in Cloud e in Code vanno solo al servizio che hai scelto.</p></details>
-        <details><summary>C'è in inglese?</summary><p>Sì: l'interfaccia è in italiano e in inglese, e i modelli rispondono nella lingua in cui scrivi.</p></details>
-        <details><summary>Quanto costerà?</summary><p>Pochi euro, una volta sola, con gli aggiornamenti compresi. Niente abbonamenti e niente pubblicità.</p></details>
+        <details><summary>Quando potrò scaricare Nexus?</summary><p>Adesso: iscriviti e ti arriva l'invito per email.</p></details>
+        <details><summary>Che computer serve?</summary><p>Un PC con Windows. Con 16 GB di memoria va bene, con meno c'è il cloud.</p></details>
+        <details><summary>Serve internet?</summary><p>No. Serve solo per il cloud, le ricerche, i download e gli aggiornamenti.</p></details>
+        <details><summary>Dove finiscono le mie chat?</summary><p>Restano sul tuo PC. Se usi il cloud, i messaggi vanno solo al servizio che scegli.</p></details>
+        <details><summary>C'è in inglese?</summary><p>Sì, tutto.</p></details>
+        <details><summary>Quanto costerà?</summary><p>Pochi euro, una volta sola. Niente abbonamenti.</p></details>
       </div>
     </div>
   </section>

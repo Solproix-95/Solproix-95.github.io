@@ -125,7 +125,7 @@ def pagina(lang: str) -> str:
     <div class="gabbia">
       <span class="etichetta">{T("Beta privata", "Private beta")} · Windows · v<span id="versione">{VERSIONE}</span></span>
       <h1 class="titolo-apertura"><span class="riga">{T("La tua IA.", "Your AI.")}</span><span class="riga serif">{T("Sul tuo PC.", "On your PC.")}</span></h1>
-      <p class="sotto">{T("Un'app per usare l'intelligenza artificiale sul tuo computer, anche senza internet. Quando serve più potenza passa al cloud; con Code scrive programmi e siti, con Craft i tuoi documenti.", "An app to use AI on your own computer, even without internet. When you need more power it moves to the cloud; with Code it writes programs and websites, with Craft your documents.")}</p>
+      <p class="sotto">{T("L'intelligenza artificiale sul tuo computer, anche senza internet.", "Artificial intelligence on your own computer, even without internet.")}</p>
       <div class="azioni">
         {modulo("hero", T("Unisciti", "Join"))}
       </div>
@@ -135,13 +135,13 @@ def pagina(lang: str) -> str:
 
     passi = [
         ("benvenuto", T("01 · Si apre", "01 · It opens"), T("Pronto in un attimo.", "Ready in a moment."),
-         T("Al primo avvio Nexus cerca i programmi dei modelli (Ollama, LM Studio, Jan): se mancano li installa, poi ti consiglia i modelli adatti al tuo PC.", "On first launch Nexus looks for model programs (Ollama, LM Studio, Jan): if they're missing it installs them, then suggests the models that suit your PC.")),
+         T("La installi e parti. Al resto pensa Nexus.", "Install it and go. Nexus handles the rest.")),
         ("risposta", T("02 · Chiedi", "02 · Ask"), T("Risponde il tuo PC.", "Your PC answers."),
-         T("Scrivi come in qualsiasi chat. In Automatico Nexus sceglie il modello adatto alla domanda; risponde il tuo computer, anche offline.", "Write as in any chat. In Automatic, Nexus picks the right model for the question; your computer answers, even offline.")),
+         T("Scrivi come in qualsiasi chat, anche offline.", "Write as in any chat, even offline.")),
         ("creazione", T("03 · Crea", "03 · Create"), T("Chiedi un file, eccolo.", "Ask for a file, here it is."),
-         T("Word, Excel, PowerPoint, PDF, immagini e pagine web: li chiedi in chat e con un clic li apri in Craft.", "Word, Excel, PowerPoint, PDFs, images and web pages: ask in the chat and open them in Craft with one click.")),
+         T("Word, Excel, PowerPoint, PDF e pagine web.", "Word, Excel, PowerPoint, PDFs and web pages.")),
         ("code", T("04 · Costruisci", "04 · Build"), T("Code: programmi, siti, giochi.", "Code: programs, websites, games."),
-         T("Scegli una cartella e descrivi cosa vuoi: Code crea i file e ti mostra cosa sta facendo. Scegli tu se fa da solo o se ti chiede ogni volta.", "Pick a folder and describe what you want: Code creates the files and shows you what it's doing. You choose whether it works on its own or asks every time.")),
+         T("Descrivi cosa vuoi, Code lo costruisce.", "Describe what you want, Code builds it.")),
     ]
     # le forme di palline le disegna forme.js: una tela per passo (con il movimento se ne usa una sola, la prima)
     forme = '<canvas class="app-forma" aria-hidden="true"></canvas>' * len(passi)
@@ -163,16 +163,16 @@ def pagina(lang: str) -> str:
 
     modi_dati = [
         ("locale", T("Locale", "Local"), T("Niente esce dal computer.", "Nothing leaves your computer."),
-         T("I modelli girano sul computer, anche offline. Li scarichi scrivendo il nome; Nexus avvisa se sono troppo grandi per il tuo PC.", "Models run on your computer, even offline. Download one by typing its name; Nexus warns you if it's too big for your PC."),
-         ["Ollama", "LM Studio", "Jan", "llama.cpp", "vLLM", "KoboldCpp"]),
+         T("L'IA gira sul tuo PC, anche offline.", "The AI runs on your PC, even offline."),
+         ["Ollama", "LM Studio", "Jan"]),
         ("cloud", "Cloud", T("Modelli enormi, quando servono.", "Huge models, when you need them."),
-         T("Incolli la chiave di un servizio. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno, risponde il PC.", "Paste a service's key. If one hits its limit Nexus moves to the next; if none answers, your PC does."),
-         ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "OpenAI"]),
+         T("Quando il PC non basta, usi i modelli più potenti.", "When your PC isn't enough, use the most powerful models."),
+         ["Gemini", "OpenAI", "Mistral", "NVIDIA", "OpenRouter"]),
         ("code", "Code", T("Scrive programmi e siti.", "It writes programs and websites."),
-         T("Descrivi un programma, un sito o un gioco: Code lo costruisce nella cartella che scegli. Può fare da solo (senza mai cancellare file), chiederti conferma ogni volta o proporti prima un piano.", "Describe a program, a website or a game: Code builds it in the folder you choose. It can work on its own (never deleting files), ask you every time or propose a plan first."),
-         [T("niente da installare", "nothing to install"), "Ollama", T("tutti i servizi cloud", "every cloud service")]),
+         T("Lavora sui tuoi file, in locale e su GitHub, con tutti i modelli.", "Works on your files, locally and on GitHub, with every model."),
+         [T("Programmi", "Programs"), T("Siti", "Websites"), T("Giochi", "Games")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
-         T("Word, Excel, PowerPoint, PDF e codice si aprono e si modificano dentro Nexus. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Open and edit Word, Excel, PowerPoint, PDF and code files inside Nexus. The AI writes in the file while you watch, and every change can be undone."),
+         T("Apri i tuoi documenti e scrivi insieme all'IA.", "Open your documents and write together with the AI."),
          ["Word", "Excel", "PowerPoint", "PDF", T("Codice", "Code")]),
     ]
     pannelli = "".join(f'''
@@ -196,14 +196,12 @@ def pagina(lang: str) -> str:
 
 
     voci_funzioni = [
-        (T("Sceglie il modello", "It picks the model"), T("In Automatico usa il modello adatto alla domanda (foto, codice, ragionamento), preferendo quello già acceso.", "In Automatic it uses the right model for the question (photo, code, reasoning), preferring the one already running.")),
-        (T("Gestisce i modelli sul PC", "It manages models on your PC"), T("Vedi quelli scaricati e quanto pesano, li elimini, ne aggiungi uno scrivendo il nome.", "See your downloaded models and their size, delete them, add one by typing its name.")),
-        (T("Detta a voce", "Voice typing"), T("Parli e le parole compaiono mentre le dici. La voce resta sul tuo PC.", "Speak and the words appear as you say them. Your voice stays on your PC.")),
-        (T("Crea file veri", "It makes real files"), T("Word, Excel, PowerPoint e PDF: li chiedi in chat e sono già pronti da usare.", "Word, Excel, PowerPoint and PDF: ask in the chat and they're ready to use.")),
-        (T("Ricorda e impara", "It remembers and learns"), T("La memoria tiene ciò che vuoi che sappia di te; negli appunti si segna gli errori da non ripetere.", "Memory keeps what you want it to know about you; in its notes it writes down mistakes not to repeat.")),
-        (T("Progetti", "Projects"), T("Raggruppano le chat; con una cartella o un repository di GitHub, Nexus lavora lì con il tuo permesso.", "They group chats; with a folder or a GitHub repository, Nexus works there with your permission.")),
-        (T("Internet e collegamenti", "Web and connections"), T("Cerca online citando le fonti, e legge GitHub e Notion dopo che accedi.", "It searches the web citing sources, and reads GitHub and Notion once you sign in.")),
-        (T("Chat lunghe", "Long chats"), T("Quando una chat diventa lunga, Nexus la riassume da solo e tiene le cose importanti.", "When a chat gets long, Nexus summarizes it on its own and keeps what matters.")),
+        (T("Sceglie il modello", "It picks the model"), T("Quello giusto per ogni domanda.", "The right one for every question.")),
+        (T("Detta a voce", "Voice typing"), T("Tu parli, lui scrive.", "You talk, it types.")),
+        (T("Crea file", "It makes files"), T("Pronti da usare, direttamente dalla chat.", "Ready to use, straight from the chat.")),
+        (T("Si ricorda di te", "It remembers you"), T("Solo quello che vuoi tu.", "Only what you want it to.")),
+        (T("Cerca online", "It searches the web"), T("E ti dice da dove viene.", "And tells you where it comes from.")),
+        (T("Progetti", "Projects"), T("Chat e file, insieme.", "Chats and files, together.")),
     ]
     elenco_funzioni = "".join(f"""
           <div><dt>{t}</dt><dd>{d}</dd></div>""" for t, d in voci_funzioni)
@@ -264,7 +262,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.23", "Private beta · version 0.9.23")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.23", "Private beta · version 0.9.23")}</strong><p>{T("Per Windows. Mac e Linux con la 1.0.", "For Windows. Mac and Linux with 1.0.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
@@ -274,12 +272,12 @@ def pagina(lang: str) -> str:
 """
 
     domande_dati = [
-        (T("Quando potrò scaricare Nexus?", "When can I download Nexus?"), T("La beta privata è già partita: iscriviti e ti arriva un'email con il codice d'invito e il link per scaricarla.", "The private beta has already started: sign up and you'll get an email with your invite code and the download link.")),
-        (T("Che computer serve?", "What computer do I need?"), T("Windows (Mac e Linux arrivano con la 1.0). Con 16 GB di RAM girano bene modelli fino a 9 miliardi di parametri; con meno si usano modelli più piccoli, oppure il cloud. Nexus ti dice quali vanno bene.", "Windows (Mac and Linux arrive with 1.0). With 16 GB of RAM, models up to 9 billion parameters run well; with less you use smaller models, or the cloud. Nexus tells you which ones fit.")),
-        (T("Serve internet?", "Do I need internet?"), T("No, in Locale Nexus funziona anche offline. Internet serve per il Cloud, per cercare online, per scaricare i modelli e per gli aggiornamenti.", "No, in Local Nexus works offline. You need internet for Cloud, web search, downloading models and updates.")),
-        (T("Dove finiscono le mie chat?", "Where do my chats go?"), T("Nella cartella di Nexus sul tuo PC. Nexus non ha un server suo e non raccoglie statistiche. In Locale i messaggi non lasciano il computer; in Cloud e in Code vanno solo al servizio che hai scelto.", "Into the Nexus folder on your PC. Nexus has no server of its own and collects no statistics. In Local your messages never leave the computer; in Cloud and Code they only go to the service you chose.")),
-        (T("C'è in inglese?", "Is it in Italian too?"), T("Sì: l'interfaccia è in italiano e in inglese, e i modelli rispondono nella lingua in cui scrivi.", "Yes: the interface is in English and Italian, and the models answer in the language you write in.")),
-        (T("Quanto costerà?", "How much will it cost?"), T("Pochi euro, una volta sola, con gli aggiornamenti compresi. Niente abbonamenti e niente pubblicità.", "A few euros, once, with updates included. No subscriptions and no ads.")),
+        (T("Quando potrò scaricare Nexus?", "When can I download Nexus?"), T("Adesso: iscriviti e ti arriva l'invito per email.", "Now: sign up and your invite arrives by email.")),
+        (T("Che computer serve?", "What computer do I need?"), T("Un PC con Windows. Con 16 GB di memoria va bene, con meno c'è il cloud.", "A Windows PC. 16 GB of memory is plenty, with less there's the cloud.")),
+        (T("Serve internet?", "Do I need internet?"), T("No. Serve solo per il cloud, le ricerche, i download e gli aggiornamenti.", "No. Only for the cloud, web search, downloads and updates.")),
+        (T("Dove finiscono le mie chat?", "Where do my chats go?"), T("Restano sul tuo PC. Se usi il cloud, i messaggi vanno solo al servizio che scegli.", "They stay on your PC. If you use the cloud, messages only go to the service you choose.")),
+        (T("C'è in inglese?", "Is it in Italian too?"), T("Sì, tutto.", "Yes, all of it.")),
+        (T("Quanto costerà?", "How much will it cost?"), T("Pochi euro, una volta sola. Niente abbonamenti.", "A few euros, once. No subscriptions.")),
     ]
     voci_domande = "".join("\n        <details><summary>" + d + "</summary><p>" + r + "</p></details>" for d, r in domande_dati)
     domande = f"""
