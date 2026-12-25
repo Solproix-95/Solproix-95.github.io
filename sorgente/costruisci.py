@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.22"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.23"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 # impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
@@ -169,7 +169,7 @@ def pagina(lang: str) -> str:
          T("Incolli la chiave di un servizio. Se uno raggiunge il limite passa al prossimo; se non risponde nessuno, risponde il PC.", "Paste a service's key. If one hits its limit Nexus moves to the next; if none answers, your PC does."),
          ["NVIDIA", "Groq", "Gemini", "Cerebras", "Mistral", "OpenRouter", "DeepSeek", "OpenAI"]),
         ("code", "Code", T("Scrive programmi e siti.", "It writes programs and websites."),
-         T("Descrivi un programma, un sito o un gioco: Code lo costruisce nella cartella che scegli. Può fare da solo, chiederti conferma ogni volta o proporti prima un piano.", "Describe a program, a website or a game: Code builds it in the folder you choose. It can work on its own, ask you every time or propose a plan first."),
+         T("Descrivi un programma, un sito o un gioco: Code lo costruisce nella cartella che scegli. Può fare da solo (senza mai cancellare file), chiederti conferma ogni volta o proporti prima un piano.", "Describe a program, a website or a game: Code builds it in the folder you choose. It can work on its own (never deleting files), ask you every time or propose a plan first."),
          [T("niente da installare", "nothing to install"), "Ollama", T("tutti i servizi cloud", "every cloud service")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
          T("Word, Excel, PowerPoint, PDF e codice si aprono e si modificano dentro Nexus. L'IA scrive nel file mentre guardi, e ogni modifica si annulla.", "Open and edit Word, Excel, PowerPoint, PDF and code files inside Nexus. The AI writes in the file while you watch, and every change can be undone."),
@@ -264,7 +264,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.22", "Private beta · version 0.9.22")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.23", "Private beta · version 0.9.23")}</strong><p>{T("Per Windows; Mac e Linux arrivano con la 1.0. Ti arriva un'email con il codice d'invito e il link per scaricarla; gli aggiornamenti arrivano da soli.", "For Windows; Mac and Linux arrive with 1.0. You get an email with your invite code and the download link; updates install themselves.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
