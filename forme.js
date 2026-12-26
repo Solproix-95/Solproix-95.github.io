@@ -136,15 +136,16 @@
       if (scende) {
         const z = b ? limita(arrivo * 1.9 - p.ordine * 0.9) : 0;
         if (z > 0) {
-          // il ritorno: parte da fuori, di lato, e cade verso il buco nero: piano, poi sempre piu' svelta, curvando fino alla sua orbita
-          const stretto = w < 700, orbita = stretto ? 1.08 + (p.orbita - 1.12) * 0.32 : p.orbita;   // sul telefono il disco sta stretto attorno al cerchio
-          const a = p.giro + tempo * 0.5 / p.orbita, ox = Math.cos(a) * orbita * b.r, oy = Math.sin(a) * orbita * b.r * (stretto ? 0.92 : 0.32);
-          const fx = ox * 0.97 + oy * 0.24, fy = oy * 0.97 - ox * 0.24, sx = (p.ordine2 < 0.5 ? -1 : 1) * (w / 2 + 30 + 120 * p.ritardo), sy = p.alto * innerHeight * 0.42;
-          const e = 1 - (1 - z ** 2) ** 1.7, svolta = Math.sin(e * Math.PI) * 0.75, qx = sx + (fx - sx) * e, qy = sy + (fy - sy) * e, C = Math.cos(svolta), S = Math.sin(svolta);
-          x = b.x + qx * C - qy * S; y = b.y + qx * S + qy * C;
+          // il ritorno: parte da fuori, di lato, e cade a spirale verso il buco nero: piano, poi sempre piu' svelta. L'angolo
+          // cresce sempre, nello stesso verso in cui poi gira attorno: non torna mai indietro
+          const stretto = w < 700, orbita = (stretto ? 1.08 + (p.orbita - 1.12) * 0.32 : p.orbita) * b.r;   // sul telefono il disco sta stretto attorno al cerchio
+          const a = p.giro + tempo * 0.5 / p.orbita;
+          if (!p.tornata) { p.tornata = true; p.lx = undefined; p.svolta = (a % Math.PI) + 0.5 + p.alto * 0.45; }   // quanto manca per partire proprio da un lato
+          const e = 1 - (1 - z ** 2) ** 1.7, ang = a - p.svolta * (1 - e), raggio = orbita + (w * 0.53 + 40 + 120 * p.ritardo - orbita) * (1 - e);
+          const ox = Math.cos(ang) * raggio, oy = Math.sin(ang) * raggio * (stretto ? 0.92 : 0.32);
+          x = b.x + ox * 0.97 + oy * 0.24; y = b.y + oy * 0.97 - ox * 0.24;
           // chi passa davanti o dietro alla casella non si disegna
           dentro = Math.hypot(x - b.x, y - b.y) < b.r + 4;
-          if (!p.tornata) { p.tornata = true; p.lx = undefined; }
         } else {
           // l'uscita: ognuna scappa verso il lato piu' vicino, prendendo velocita'
           p.tornata = false;

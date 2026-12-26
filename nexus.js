@@ -315,7 +315,7 @@
       }
     }
     for (const p of particelle) {
-      const ang = p.a + (piano ? t : giro) * p.v * (1.25 - p.d) * 0.9 + (1 - arrivo) * 3;
+      const ang = p.a + (piano ? t : giro) * p.v * (1.25 - p.d) * 0.9 - (1 - arrivo) * 3;   // entra gia' girando nel verso in cui poi continua
       const d = p.d * stringi * (1 - 0.7 * s) * (1 - 0.7 * aspira);
       let x = cx + Math.cos(ang) * rx * d, y = cy + Math.sin(ang) * ry * d;
       // quando il buco nero si allarga le palline gli restano attorno, sul bordo: non finiscono dentro il cerchio
