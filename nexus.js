@@ -82,7 +82,7 @@
   const SOGLIA_CONTATORE = 10;
   // Quanti erano gia' iscritti prima del contatore: il numero vero, si legge in MailerLite. Si somma a quelli nuovi, e da
   // solo basta a mostrare il contatore anche senza Firebase (ma allora il numero resta fermo).
-  const ISCRITTI_PRIMA = 10;   // circa, detto da Sasha il 23/12/2026
+  const ISCRITTI_PRIMA = 50;   // detto da Sasha il 26/12/2026
   const contatoreAttivo = !!(FIREBASE_PROJECT_ID && FIREBASE_API_KEY);
   const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 
@@ -298,9 +298,10 @@
     const arrivo = piano ? 1 : Math.min(1, t / 2.2), stringi = 1 + 1.6 * (1 - arrivo) ** 3;
     const cx = w / 2 + mx * 18 * (1 - s), cy = h * (0.42 + 0.08 * s) + my * 10 * (1 - s), rx = Math.min(w * 0.62, 760), ry = rx * (0.17 + my * 0.02 + 0.55 * s);
     const vicino = 130;
+    const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro + 16 * presa + 12 * lampo + 4 * carica) * arrivo + s3 * Math.hypot(w, h);
     { const bb = tela.getBoundingClientRect(); telaX = bb.left; telaY = bb.top; centroX = bb.left + cx; centroY = bb.top + cy;
       // serve a forme.js: le palline della prima forma si staccano da questo disco, una per una
-      window.__disco = { palline: particelle, x: telaX, y: telaY, cx: centroX, cy: centroY, piatto: ry / rx }; }
+      window.__disco = { palline: particelle, x: telaX, y: telaY, cx: centroX, cy: centroY, piatto: ry / rx, raggio }; }
     const scuro = (fondo.startsWith("#") ? parseInt(fondo.slice(1, 3), 16) : +(fondo.match(/\d+/) || [255])[0]) < 60;
     ctx.globalCompositeOperation = scuro ? "lighter" : "source-over";
     // le onde d'urto: una spinta alle palline, piu' forte vicino al punto di partenza
@@ -317,6 +318,9 @@
       const ang = p.a + (piano ? t : giro) * p.v * (1.25 - p.d) * 0.9 + (1 - arrivo) * 3;
       const d = p.d * stringi * (1 - 0.7 * s) * (1 - 0.7 * aspira);
       let x = cx + Math.cos(ang) * rx * d, y = cy + Math.sin(ang) * ry * d;
+      // quando il buco nero si allarga le palline gli restano attorno, sul bordo: non finiscono dentro il cerchio
+      if (raggio > 40) { const ex = x - cx, ey = y - cy, e = Math.hypot(ex, ey) || 1, fuori = raggio * (1.03 + p.l * 0.14) * Math.min(1, (raggio - 40) / 60);
+        if (e < fuori) { x = cx + ex / e * fuori; y = cy + ey / e * fuori; } }
       const dx = x - px, dy = y - py, q = dx * dx + dy * dy;
       if (q < vicino * vicino && q > 0.01) { const dist = Math.sqrt(q), f = (1 - dist / vicino) ** 2 * 46; x += (dx / dist) * f; y += (dy / dist) * f; }
       // la molla che riporta ogni pallina sul disco dopo una spinta
@@ -330,7 +334,6 @@
       ctx.beginPath(); ctx.arc(x, y, p.g * (dietro ? 0.9 : 1.25), 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
-    const respiro = 0.5 + 0.5 * Math.sin(t * 1.2), raggio = (26 + 3 * respiro + 16 * presa + 12 * lampo + 4 * carica) * arrivo + s3 * Math.hypot(w, h);
     // l'anello e' ormai tutto fuori dallo schermo: copre tutto e non si vede, inutile disegnarne il bagliore
     if (raggio > Math.hypot(w, h) / 2 + 160) { ctx.clearRect(0, 0, w, h); avvia(); return; }
     ctx.globalAlpha = 1;

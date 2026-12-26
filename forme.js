@@ -60,7 +60,7 @@
   // la tela larga quanto lo schermo, solo per il viaggio dal buco nero alla prima forma
   const volo = viva ? document.createElement("canvas") : null;
   if (volo) { volo.setAttribute("aria-hidden", "true"); volo.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7"; document.body.append(volo); }
-  const scena = finestra.closest(".app-scena");
+  const scena = finestra.closest(".app-scena"), nastro = document.querySelector(".nastro");
   // a che punto e' il viaggio: 0 = tutte sul disco, 1 = la sezione e' arrivata in cima e la forma e' fatta.
   // Su certi schermi la sezione si ferma a una frazione di pixel dalla cima: due pixel di margine, senno' resta "in viaggio"
   function viaggio() {
@@ -121,7 +121,8 @@
   // quanto sono uscite dall'ultima forma (giu) e quanto sono arrivate al buco nero in fondo (arrivo), da 0 a 1
   let giu = 0, arrivo = 0;
   const metaGiu = () => { if (!fine) return 0; const y = scena.getBoundingClientRect().top; return y < -2 ? limita((-y - 2) / (innerHeight * 0.75)) : 0; };
-  const metaArrivo = () => (fine ? limita(1 - (fine.getBoundingClientRect().top - innerHeight * 0.1) / (innerHeight * 0.75)) : 0);
+  // conta dove sta il buco nero, non la sezione: cominciano appena spunta, e sono gia' tutte attorno PRIMA che arrivi al centro
+  const metaArrivo = () => { if (!fine) return 0; const r = buco.getBoundingClientRect(); return limita((innerHeight * 1.35 - (r.top + r.height / 2)) / (innerHeight * 0.5)); };
   // si avvicina alla meta frenando dolcemente alla fine, e mai piu' svelto di "passo"
   const insegui = (ora, meta, passo, dt) => { const d = (meta - ora) * (1 - Math.exp(-dt * 7)); return Math.abs(meta - ora) < 0.0015 ? meta : ora + Math.max(-passo, Math.min(passo, d)); };
 
@@ -132,6 +133,8 @@
       posto = v < 1 || giu > 0 ? tele[0].getBoundingClientRect() : box, d = window.__disco, scende = v === 1 && giu > 0;
     if (!w || !h) return;
     let s0 = 0, s1 = 0, b = null;
+    // dove comincia la pagina che sale sopra il buco nero
+    const bordo = v < 1 ? Math.min(h, (nastro || scena).getBoundingClientRect().top) : h;
     if (scende) {
       // il pezzo di fiume che si vede adesso
       s0 = tra(strada, cerca((i) => letto[i][1], scrollY + box.top - 60)); s1 = tra(strada, cerca((i) => letto[i][1], scrollY + box.top + h + 60));
@@ -155,12 +158,15 @@
         const u = limita((v - p.fila * PARTENZE) / TRAGITTO), q = d.palline[p.k];
         if (p.k0 >= 0) q.via = u > 0;
         if (!u) { p.lx = undefined; continue; }
-        // parte dal suo posto sul disco nella direzione in cui stava girando, poi curva verso la forma
+        // parte dal suo posto sul disco (sempre fuori dal cerchio), scende di fianco al buco nero e solo sotto curva verso la forma
         const x0 = d.x + q.x, y0 = d.y + q.y, dx = x0 - d.cx, dy = y0 - d.cy;
-        const x1c = x0 + dx * 0.35 - dy / d.piatto * 0.75, y1c = y0 + dy * 0.6 + dx * d.piatto * 1.6 + h * 0.06, f = morbida(u), g = 1 - f;
+        const x1c = x0 + dx * 0.12, y1c = Math.max(y0 + h * 0.12, bordo + h * 0.05), f = morbida(u), g = 1 - f;
         // la forma si costruisce sullo schermo anche se la sezione sta ancora salendo da sotto
         const su = Math.max(0, posto.top + posto.height / 2 - h * 0.78) * g;
         x = g * g * x0 + 2 * f * g * x1c + f * f * x; y = g * g * y0 + 2 * f * g * y1c + f * f * (y - su);
+        // mai dentro il cerchio: finche' si vede (sopra la pagina che sale) gli scorre attorno
+        const cx = x - d.cx, cy = y - d.cy, lontana = Math.hypot(cx, cy) || 1, giro = d.raggio * (1.03 + p.ritardo * 0.1);
+        if (d.raggio > 40 && lontana < giro && y < bordo) { x = d.cx + cx / lontana * giro; y = d.cy + cy / lontana * giro; }
         if (u < 0.5 && q.tinta !== undefined) tinta = q.tinta;
       }
       let sulBinario = false, fy = null;
@@ -182,7 +188,7 @@
           sulBinario = u === 1;
         } else p.s = undefined;
         // lascia il binario solo quando e' gia' dentro la sezione finale
-        const esce = b && fy !== null ? limita((fy - b.su) / (innerHeight * 0.2) + limita(1 - (b.su + box.top) / (innerHeight * 0.5))) : 0;
+        const esce = b && fy !== null ? Math.max(limita((fy - b.su) / (innerHeight * 0.2)), limita((innerHeight * 0.66 - b.su - box.top) / (innerHeight * 0.3))) : 0;
         const z = b ? Math.min(morbida(limita(arrivo * 1.9 - p.ordine * 0.9)), esce) : 0;
         if (z > 0) sulBinario = false;
         if (z > 0) {
@@ -249,7 +255,9 @@
     morbidezza = 1 - Math.exp(-dt * 11);
     if (vista > 0 && (eraFerma || !pronte)) pronte = mettiInFila();
     if (quadro % 30 === 1) scavaLetto();
-    giu = letto.length ? insegui(giu, metaGiu(), dt / 1.1, dt) : 0; arrivo = insegui(arrivo, metaArrivo(), dt / 1.3, dt);
+    giu = letto.length ? insegui(giu, metaGiu(), dt / 1.1, dt) : 0; arrivo = insegui(arrivo, metaArrivo(), dt / 0.8, dt);
+    // la garanzia: anche scorrendo di corsa, quando il buco nero e' quasi al centro ci sono gia' tutte
+    if (fine) { const q = buco.getBoundingClientRect(); arrivo = Math.max(arrivo, limita((innerHeight * 1.02 - (q.top + q.height / 2)) / (innerHeight * 0.38))); }
     // le sezioni di partenza e di arrivo non si vedono: niente viaggi a meta' pagina, sono gia' sul binario
     if (letto.length && scena.getBoundingClientRect().bottom < 0) giu = 1;
     if (fine && fine.getBoundingClientRect().top > innerHeight) arrivo = 0;
