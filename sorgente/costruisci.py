@@ -13,7 +13,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 SITO = "https://solproix-95.github.io"
-VERSIONE = "0.9.23"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
+VERSIONE = "0.9.25"   # riserva: nella pagina si aggiorna da sola dall'ultima release su GitHub
 
 
 # impronta di un file: cambia quando cambia il file, cosi' il browser riscarica la versione nuova invece di usare la vecchia
@@ -173,7 +173,7 @@ def pagina(lang: str) -> str:
          [T("Programmi", "Programs"), T("Siti", "Websites"), T("Giochi", "Games")]),
         ("craft", "Craft", T("I tuoi file, con l'IA accanto.", "Your files, with AI beside you."),
          T("Apri i tuoi documenti e scrivi insieme all'IA.", "Open your documents and write together with the AI."),
-         ["Word", "Excel", "PowerPoint", "PDF", T("Codice", "Code")]),
+         ["Word", "Excel", "PowerPoint", "PDF", T("Foto", "Photos"), T("Codice", "Code")]),
     ]
     pannelli = "".join(f'''
         <article class="modo modo-{k}">
@@ -262,7 +262,7 @@ def pagina(lang: str) -> str:
         <div class="entra">
           <span class="etichetta">{T("A che punto siamo", "Where we are")}</span>
           <ol class="marcia">
-            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.23", "Private beta · version 0.9.23")}</strong><p>{T("Per Windows. Mac e Linux con la 1.0.", "For Windows. Mac and Linux with 1.0.")}</p></li>
+            <li class="ora"><span class="quando">{T("Adesso", "Now")}</span><strong>{T("Beta privata · versione 0.9.25", "Private beta · version 0.9.25")}</strong><p>{T("Per Windows. Mac e Linux con la 1.0.", "For Windows. Mac and Linux with 1.0.")}</p></li>
             <li><span class="quando">{T("Poi", "Then")}</span><strong>{T("Versione 1.0", "Version 1.0")}</strong><p>{T("Un acquisto singolo di pochi euro, senza abbonamento.", "A one-time purchase of a few euros, no subscription.")}</p></li>
           </ol>
         </div>
