@@ -51,13 +51,18 @@
   const righe = gsap.utils.toArray(".nastro-riga");
   if (righe.length) {
     const piste = righe.map((r) => ({ el: r.querySelector(".nastro-pista"), verso: +r.dataset.verso, x: 0 }));
-    let spinta = 0;
+    let spinta = 0, siVede = false;
+    // le larghezze si misurano solo quando cambiano (leggerle a ogni fotogramma rallentava tutta la pagina)
+    const misura = () => piste.forEach((p) => { p.meta = p.el.scrollWidth / 2; });
+    misura(); addEventListener("resize", misura); document.fonts?.ready.then(misura);
+    new IntersectionObserver(([v]) => { siVede = v.isIntersecting; }).observe(document.querySelector(".nastro"));
     ScrollTrigger.create({ trigger: ".nastro", start: "top bottom", end: "bottom top",
       onUpdate: (st) => { spinta = gsap.utils.clamp(-25, 25, st.getVelocity() / 120); } });
     gsap.ticker.add((_, dt) => {
+      if (!siVede) return;
       spinta *= 0.92;
       for (const p of piste) {
-        const meta = p.el.scrollWidth / 2;
+        const meta = p.meta;
         p.x += p.verso * (0.06 + Math.abs(spinta) * 0.05) * dt * (spinta < 0 ? -1 : 1);
         if (p.x <= -meta) p.x += meta; if (p.x > 0) p.x -= meta;
         p.el.style.transform = `translate3d(${p.x}px,0,0)`;
@@ -80,10 +85,6 @@
     }
     tl.to({}, { duration: 0.4 });
   }
-
-  // ---------- le celle entrano a gruppi ----------
-  gsap.utils.toArray(".celle").forEach((g) => gsap.from(g.querySelectorAll(".cella"), { y: 24, autoAlpha: 0, duration: MEDIA, ease: CURVA, stagger: 0.07,
-    scrollTrigger: { trigger: g, start: "top bottom-=40" } }));
 
   // ---------- le card dei modi: entrano appena spuntano dal fondo dello schermo, svelte e a coppie ----------
   gsap.set(".modo", { autoAlpha: 0, y: 30 });

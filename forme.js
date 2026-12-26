@@ -3,8 +3,8 @@
 // dopo. A che punto siamo lo dice movimento.js (window.__forma, da 0 a 3).
 // All'inizio sono le palline del disco attorno al buco nero: si staccano dai due flussi una per una e vanno al loro posto
 // (finche' viaggiano si disegnano su una tela larga quanto lo schermo).
-// Dopo l'ultima forma scendono con te: un fiume ai lati del testo, che cambia sponda tra una sezione e l'altra, e in fondo
-// torna a girare attorno al buco nero del finale.
+// Dopo l'ultima forma scappano fuori dai lati e la pagina resta libera; in fondo rientrano dai lati, attirate per gravita' dal
+// buco nero del finale, e gli girano attorno.
 // Senza movimento (niente "gsap-pronto") ogni passo ha la sua forma ferma, disegnata una volta.
 (() => {
   const finestra = document.querySelector(".app-finestra");
@@ -48,7 +48,7 @@
     forma((g) => { g.lineWidth = 26; linea(g, [120, 100], [30, 200], [120, 300]); linea(g, [280, 100], [370, 200], [280, 300]); linea(g, [235, 70], [165, 330]); }),
   ];
   const palline = Array.from({ length: N }, (_, i) => ({ i, r: 0.9 + Math.random() * 1.4, ritardo: Math.random(), giro: Math.random() * TAU, ox: 0, oy: 0, vx: 0, vy: 0,
-    ordine: Math.random(), ordine2: Math.random(), largo: Math.random() + Math.random() - 1, alto: Math.random() + Math.random() - 1, orbita: 1.12 + Math.random() ** 1.5 * 1.7 }));
+    ordine: Math.random(), ordine2: Math.random(), alto: Math.random() + Math.random() - 1, orbita: 1.12 + Math.random() ** 1.5 * 1.7 }));
   // pochi colori: una pallina su cinque, le altre del colore del testo
   const colore = (i) => (i % 5 ? 3 : (i / 5) % 3);
   let tinte = [], tempo = 0, prima = 0, lentezza = 0.016, quante = N, morbidezza = 1, pronte = false, quadro = 0, visibile = false, gira = false;
@@ -84,43 +84,11 @@
     return true;
   }
 
-  // ---------- la discesa ----------
+  // ---------- l'uscita dai lati e il ritorno attorno al buco nero in fondo ----------
   const fine = document.getElementById("fine"), buco = document.querySelector(".fine-buco");
-  // il letto del fiume, in coordinate della pagina: punti [x, y] e la strada fatta fin li' (s)
-  let letto = [], strada = [], misura = "", sponda = 8;
-  function scavaLetto() {
-    const chiave = innerWidth + "x" + document.documentElement.scrollHeight;
-    if (!fine || chiave === misura) return;
-    misura = chiave;
-    const W = document.documentElement.clientWidth, margine = (W - Math.min(1180, W - 32)) / 2, qui = Math.max(9, margine * 0.45);
-    sponda = Math.max(4, Math.min(46, margine * 0.34));
-    const giu = (el) => el.getBoundingClientRect().top + scrollY;
-    const inizio = scena.closest(".pin-spacer") || scena;
-    let el = inizio, x = W - qui, y = giu(inizio) + inizio.offsetHeight; letto = [[x, y - innerHeight * 0.6]];
-    let destra = true;
-    while ((el = el.nextElementSibling) && el !== fine) {
-      const su = giu(el), sotto = su + el.offsetHeight;
-      if (el.offsetHeight < 80) continue;
-      // lungo la sezione, con qualche curva
-      for (let yy = su + 50; yy < sotto - 50; yy += 40) letto.push([(destra ? W - qui : qui) + Math.sin(yy * 0.009) * sponda * 0.5, yy]);
-      // tra una sezione e l'altra passa dall'altra parte
-      const da = destra ? W - qui : qui, a = W - da;
-      for (let i = 0; i <= 24; i++) letto.push([da + (a - da) * morbida(i / 24), sotto - 46 + 92 * i / 24]);
-      destra = !destra;
-    }
-    letto.push([destra ? W - qui : qui, giu(fine) + innerHeight * 0.5]);
-    let s = 0; strada = letto.map((p, i) => (i ? (s += Math.hypot(p[0] - letto[i - 1][0], p[1] - letto[i - 1][1])) : 0));
-  }
-  // cerca nel letto: dove cade il valore v (dell'altezza o della strada) e quanto manca al punto dopo
-  function cerca(leggi, v) {
-    let a = 0, b = letto.length - 1;
-    while (b - a > 1) { const m = (a + b) >> 1; if (leggi(m) <= v) a = m; else b = m; }
-    return [a, limita((v - leggi(a)) / Math.max(1e-6, leggi(b) - leggi(a)))];
-  }
-  const tra = (lista, [i, t], k) => (k === undefined ? lista[i] + (lista[i + 1] - lista[i]) * t : lista[i][k] + (lista[i + 1][k] - lista[i][k]) * t);
   // quanto sono uscite dall'ultima forma (giu) e quanto sono arrivate al buco nero in fondo (arrivo), da 0 a 1
   let giu = 0, arrivo = 0;
-  const metaGiu = () => { if (!fine) return 0; const y = scena.getBoundingClientRect().top; return y < -2 ? limita((-y - 2) / (innerHeight * 0.75)) : 0; };
+  const metaGiu = () => { if (!fine) return 0; const y = scena.getBoundingClientRect().top; return y < -2 ? limita((-y - 2) / (innerHeight * 0.55)) : 0; };
   // conta dove sta il buco nero, non la sezione: cominciano appena spunta, e sono gia' tutte attorno PRIMA che arrivi al centro
   const metaArrivo = () => { if (!fine) return 0; const r = buco.getBoundingClientRect(); return limita((innerHeight * 1.35 - (r.top + r.height / 2)) / (innerHeight * 0.5)); };
   // si avvicina alla meta frenando dolcemente alla fine, e mai piu' svelto di "passo"
@@ -132,14 +100,10 @@
     const dpr = Math.min(devicePixelRatio || 1, v === 1 && giu > 0 ? 1.5 : 2), box = tela.getBoundingClientRect(), w = box.width, h = box.height,
       posto = v < 1 || giu > 0 ? tele[0].getBoundingClientRect() : box, d = window.__disco, scende = v === 1 && giu > 0;
     if (!w || !h) return;
-    let s0 = 0, s1 = 0, b = null;
+    let b = null;
     // dove comincia la pagina che sale sopra il buco nero
     const bordo = v < 1 ? Math.min(h, (nastro || scena).getBoundingClientRect().top) : h;
-    if (scende) {
-      // il pezzo di fiume che si vede adesso
-      s0 = tra(strada, cerca((i) => letto[i][1], scrollY + box.top - 60)); s1 = tra(strada, cerca((i) => letto[i][1], scrollY + box.top + h + 60));
-      if (arrivo) { const r = buco.getBoundingClientRect(); b = { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, r: r.width / 2, su: fine.getBoundingClientRect().top - box.top }; }
-    }
+    if (scende && arrivo) { const r = buco.getBoundingClientRect(); b = { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, r: r.width / 2 }; }
     const W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
     const ctx = tela.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
@@ -169,43 +133,34 @@
         if (d.raggio > 40 && lontana < giro && y < bordo) { x = d.cx + cx / lontana * giro; y = d.cy + cy / lontana * giro; }
         if (u < 0.5 && q.tinta !== undefined) tinta = q.tinta;
       }
-      let sulBinario = false, fy = null;
       if (scende) {
-        // la corrente: ognuna ha il suo punto del fiume, che scorre piano anche da fermi
-        const u = morbida(limita(giu * 1.9 - p.ordine * 0.9));
-        if (u > 0) {
-          // il binario: l'inerzia vale solo LUNGO il percorso (p.s = la strada fatta). Anche se la pagina corre e il dispositivo
-          // e' lento, una pallina puo' restare un po' indietro ma mai uscire di lato, sopra il testo
-          const f = (p.ordine2 + tempo * 0.035) % 1, meta = s0 + (s1 - s0) * f;
-          if (p.s === undefined || Math.abs(f - p.f0) > 0.5) p.s = meta;
-          else p.s = Math.max(s0, Math.min(s1, p.s + (meta - p.s) * Math.min(1, morbidezza * (1.25 - p.r * 0.2))));
-          p.f0 = f;
-          const c = cerca((i) => strada[i], p.s), fx = tra(letto, c, 0) - box.left + p.largo * sponda;
-          fy = tra(letto, c, 1) - scrollY - box.top + p.alto * sponda;
-          // entra nel binario di fianco e poi scende: non attraversa i titoli
-          const ux = morbida(Math.min(1, u * 1.7)), uy = morbida(limita((u - 0.3) / 0.7));
-          x += (fx - x) * ux; y += (fy - y) * uy;
-          sulBinario = u === 1;
-        } else p.s = undefined;
-        // lascia il binario solo quando e' gia' dentro la sezione finale
-        const esce = b && fy !== null ? Math.max(limita((fy - b.su) / (innerHeight * 0.2)), limita((innerHeight * 0.66 - b.su - box.top) / (innerHeight * 0.3))) : 0;
-        const z = b ? Math.min(morbida(limita(arrivo * 1.9 - p.ordine * 0.9)), esce) : 0;
-        if (z > 0) sulBinario = false;
+        const z = b ? limita(arrivo * 1.9 - p.ordine * 0.9) : 0;
         if (z > 0) {
-          // il disco attorno al buco nero del finale: chi passa davanti o dietro alla casella non si disegna
+          // il ritorno: parte da fuori, di lato, e cade verso il buco nero: piano, poi sempre piu' svelta, curvando fino alla sua orbita
           const stretto = w < 700, orbita = stretto ? 1.08 + (p.orbita - 1.12) * 0.32 : p.orbita;   // sul telefono il disco sta stretto attorno al cerchio
           const a = p.giro + tempo * 0.5 / p.orbita, ox = Math.cos(a) * orbita * b.r, oy = Math.sin(a) * orbita * b.r * (stretto ? 0.92 : 0.32);
-          x += (b.x + ox * 0.97 + oy * 0.24 - x) * z; y += (b.y + oy * 0.97 - ox * 0.24 - y) * z;
+          const fx = ox * 0.97 + oy * 0.24, fy = oy * 0.97 - ox * 0.24, sx = (p.ordine2 < 0.5 ? -1 : 1) * (w / 2 + 30 + 120 * p.ritardo), sy = p.alto * innerHeight * 0.42;
+          const e = 1 - (1 - z ** 2) ** 1.7, svolta = Math.sin(e * Math.PI) * 0.75, qx = sx + (fx - sx) * e, qy = sy + (fy - sy) * e, C = Math.cos(svolta), S = Math.sin(svolta);
+          x = b.x + qx * C - qy * S; y = b.y + qx * S + qy * C;
+          // chi passa davanti o dietro alla casella non si disegna
           dentro = Math.hypot(x - b.x, y - b.y) < b.r + 4;
+          if (!p.tornata) { p.tornata = true; p.lx = undefined; }
+        } else {
+          // l'uscita: ognuna scappa verso il lato piu' vicino, prendendo velocita'
+          p.tornata = false;
+          const u = limita(giu * 1.6 - p.ordine * 0.6);
+          if (u === 1) { p.lx = undefined; continue; }
+          const f = u ** 2.4, meta = x < w / 2 ? -40 : w + 40;
+          x += (meta - x) * f; y += p.alto * innerHeight * 0.3 * f;
         }
       }
       if (viva) {
         // l'inerzia: ogni pallina insegue il suo posto (sullo schermo) invece di starci incollata, le piccole piu' svelte
         const X = x + box.left, Y = y + box.top;
-        if (p.lx === undefined || sulBinario) { p.lx = X; p.ly = Y; }
+        if (p.lx === undefined) { p.lx = X; p.ly = Y; }
         else { const m = Math.min(1, morbidezza * (1.25 - p.r * 0.2)); p.lx += (X - p.lx) * m; p.ly += (Y - p.ly) * m;
           // e comunque mai troppo lontana dal suo posto
-          const qx = p.lx - X, qy = p.ly - Y, q = Math.hypot(qx, qy), max = scende ? 36 : 90; if (q > max) { p.lx = X + qx * max / q; p.ly = Y + qy * max / q; } }
+          const qx = p.lx - X, qy = p.ly - Y, q = Math.hypot(qx, qy), max = scende ? 60 : 90; if (q > max) { p.lx = X + qx * max / q; p.ly = Y + qy * max / q; } }
         x = p.lx - box.left; y = p.ly - box.top;
         if (dentro || (b && arrivo > 0.5 && Math.hypot(x - b.x, y - b.y) < b.r + 3)) continue;
         x += Math.sin(tempo * 1.1 + p.giro) * 1.3; y += Math.cos(tempo * 0.9 + p.giro) * 1.3;
@@ -237,6 +192,7 @@
     siVede: (p) => gira && p.visto >= quadro - 1,
     // da qui in poi la pallina del clic viaggia con lei; oltre 240 se ne vanno le piu' vecchie
     unisci(p, c, r) {
+      p ||= palline[Math.floor(Math.random() * Math.min(quante, N))];   // caduta fuori dallo schermo: la ritrovi attorno al buco nero
       (p.amiche ||= []).push({ c, r, dx: (Math.random() - 0.5) * 12, dy: (Math.random() - 0.5) * 12 }); unite.push(p);
       if (unite.length > 240) unite.shift().amiche.shift();
     },
@@ -254,20 +210,19 @@
     vista = metaGiu() === 1 ? 1 : insegui(vista, meta, dt / 1.7, dt);
     morbidezza = 1 - Math.exp(-dt * 11);
     if (vista > 0 && (eraFerma || !pronte)) pronte = mettiInFila();
-    if (quadro % 30 === 1) scavaLetto();
-    giu = letto.length ? insegui(giu, metaGiu(), dt / 1.1, dt) : 0; arrivo = insegui(arrivo, metaArrivo(), dt / 0.8, dt);
+    giu = insegui(giu, metaGiu(), dt / 0.9, dt); arrivo = insegui(arrivo, metaArrivo(), dt / 0.8, dt);
     // la garanzia: anche scorrendo di corsa, quando il buco nero e' quasi al centro ci sono gia' tutte
     if (fine) { const q = buco.getBoundingClientRect(); arrivo = Math.max(arrivo, limita((innerHeight * 1.02 - (q.top + q.height / 2)) / (innerHeight * 0.38))); }
-    // le sezioni di partenza e di arrivo non si vedono: niente viaggi a meta' pagina, sono gia' sul binario
-    if (letto.length && scena.getBoundingClientRect().bottom < 0) giu = 1;
+    // la sezione delle forme non si vede piu': sono gia' uscite tutte
+    if (metaGiu() === 1 && scena.getBoundingClientRect().bottom < 0) giu = 1;
     if (fine && fine.getBoundingClientRect().top > innerHeight) arrivo = 0;
     if (volo) attacca(vista === 1 && giu > 0);
     if ((vista < 1 && pronte) || giu > 0) { disegna(volo, window.__forma || 0, vista); pulisci(tele[0]); }
     else { pulisci(volo); disegna(tele[0], window.__forma || 0); }
     muovi();
   }
-  // Lungo la pagina la tela e' attaccata alla pagina, non allo schermo: se il telefono scorre prima che il disegno sia
-  // pronto, le palline si spostano insieme al testo invece di finirci sopra. Un po' di margine sopra e sotto copre la corsa.
+  // In uscita e nel finale la tela e' attaccata alla pagina, non allo schermo: se il telefono scorre prima che il disegno
+  // sia pronto, le palline si spostano insieme alla pagina. Un po' di margine sopra e sotto copre la corsa.
   let attaccata = false;
   const margineTela = matchMedia("(pointer: coarse)").matches ? 0.35 : 0.08;
   function attacca(si) {
@@ -287,8 +242,10 @@
   const muovi = () => {
     if (gira) return;
     const meta = viaggio();
-    if (visibile || giu > 0 || metaGiu() > 0 || meta !== vista || (vista > 0 && vista < 1)) { gira = true; prossimo(); }
-    else if (!vista) pulisci(volo);
+    // in mezzo alla pagina non c'e' niente da disegnare: il disegno si ferma del tutto
+    const scende = metaGiu() > 0 ? giu < 1 || arrivo > 0 || metaArrivo() > 0 : giu > 0;
+    if (visibile || scende || meta !== vista || (vista > 0 && vista < 1)) { gira = true; prossimo(); }
+    else if (!vista || giu === 1) pulisci(volo);
   };
   const ferme = () => { leggiTinte(); tele.forEach((t, i) => disegna(t, i)); };
 

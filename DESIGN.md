@@ -24,11 +24,10 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 | | `--arancio-testo` | arancio leggibile per testi piccoli (più scuro nel tema chiaro) |
 | | `--vetro` | barra in alto semitrasparente |
 | Caratteri | `--display` (Bricolage) `--accento-serif` (Instrument Serif corsivo) `--corpo` (Geist) `--mono` (Geist Mono) | |
-| Scala | `--t-mega` (titolo della prima schermata) `--t-titolo` (titoli di scena) `--t-sezione` (titoli di sezione) `--t-cella` `--t-grande` `--t-corpo` `--t-piccolo` `--t-etichetta` | dimensioni fluide con `clamp()` |
+| Scala | `--t-mega` (titolo della prima schermata) `--t-titolo` (titoli di scena) `--t-sezione` (titoli di sezione) `--t-cella` `--t-grande` `--t-corpo` `--t-etichetta` | dimensioni fluide con `clamp()` |
 | Spazi | `--s-1` 8 · `--s-2` 16 · `--s-3` 24 · `--s-4` 32 · `--s-6` 48 · `--s-9` 72 · `--s-12` 96 px | margini e distanze |
-| Forme | `--r-piccolo` 8 · `--r-medio` 12 · `--r-grande` 14 · `--r-pillola` | angoli |
-| Ombre | `--ombra-finestra` | finestre dell'app |
-| Movimento | `--morbido` (curva) · `--d-veloce` 0,25 s · `--d-media` 0,8 s · `--d-lenta` 1,2 s | in GSAP: `expo.out`, `MEDIA` e `LENTA` in `movimento.js` |
+| Forme | `--r-medio` 12 · `--r-grande` 14 | angoli |
+| Movimento | `--morbido` (curva) | in GSAP: `expo.out`, `MEDIA` e `LENTA` in `movimento.js` |
 | Misure | `--gabbia` 1180 px | larghezza massima dei contenuti |
 
 ## Componenti
@@ -39,9 +38,7 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 | `.serif` | la parola in corsivo dentro un titolo (`<h2>Locale <span class="serif">e Code.</span></h2>`) |
 | `.titolo-grande`, `.testa-sezione` | titolo di scena / titolo di sezione con etichetta e sottotitolo |
 | `.bottone.pieno` (`.piccolo`) | bottone principale; magnetico al passaggio del mouse |
-| `.celle` + `.cella` (`.larga`) | la griglia a riquadri (`--colonne: 2` o `3`); `.larga` occupa due colonne |
-| `.elenco li` | pillole con i nomi (servizi, modelli); `.altro` tratteggiata |
-| `.incluso li` | elenco con il "+" arancio |
+| `.elenco li` | pillole con i nomi (servizi, modelli) |
 | `.lista-funzioni` | elenco titolo + riga, in due colonne (la sezione "Cosa sa fare") |
 | `.si` `.no` `.forse` | segni della tabella di confronto |
 | `.waitlist-form` + `.esito-waitlist` + `.consenso` | il modulo della lista d'attesa |
@@ -50,7 +47,7 @@ Sono gli stessi dell'app (`nexus/src/lib/ui/tema.css` in `local-ai`): se cambia 
 ## Movimento (`movimento.js`)
 - **Librerie:** GSAP 3.13 con ScrollTrigger, Lenis per lo scorrimento morbido. Copiate in `/lib`.
 - **Scene** (attributo `data-scena`): `apertura` (il titolo compare, poi si allontana scorrendo) e `app` (la finestra resta
-  ferma e le palline fanno quattro forme, con la spiegazione sotto). I riquadri `.celle` entrano a gruppi.
+  ferma e le palline fanno quattro forme, con la spiegazione sotto).
 - **Accensione:** la classe `movimento` su `<html>` (messa subito, se non è chiesto meno movimento) e `gsap-pronto`
   (quando GSAP è caricato). Senza, le scene sono elenchi fermi e leggibili.
 - **Regole:** durate 0,8–1,2 s con `expo.out`; spostamenti piccoli (16–30 px); `scrub` solo per le forme dell'app.

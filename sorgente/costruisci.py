@@ -81,14 +81,6 @@ def pagina(lang: str) -> str:
 <link rel="stylesheet" href="{v("stile.css")}">
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="iridescenza" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--iri-a)" /><stop offset="0.5" stop-color="var(--iri-b)" /><stop offset="1" stop-color="var(--iri-c)" />
-    </linearGradient>
-  </defs>
-</svg>
 '''
 
     voci = T(

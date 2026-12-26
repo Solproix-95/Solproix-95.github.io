@@ -6,12 +6,12 @@
     dentro: "✓ You're in! We've sent you an email: if you can't see it, check Promotions or Spam.",
     gia: "✓ You're already on the waitlist, no need to sign up again!", giaTasto: "✓ Already signed up", iscritto: "✓ Signed up",
     attimo: "One moment…", riprova: "Try again", errore: "Oops, that didn't work. Check your connection and try again in a moment.",
-    copiata: "✓ Copied", selezionata: "Selected: press Ctrl+C", copia: "Copy", numeri: "en-GB",
+    copiata: "✓ Copied", selezionata: "Selected: press Ctrl+C", copia: "Copy",
   } : {
     dentro: "✓ Sei dentro! Ti abbiamo mandato un'email: se non la vedi, guarda in Promozioni o Spam.",
     gia: "✓ Sei già nella lista d'attesa, non serve iscriversi di nuovo!", giaTasto: "✓ Già iscritto", iscritto: "✓ Iscritto",
     attimo: "Un attimo…", riprova: "Riprova", errore: "Ops, non è andata. Controlla la connessione e riprova tra poco.",
-    copiata: "✓ Copiata", selezionata: "Selezionata: premi Ctrl+C", copia: "Copia", numeri: "it-IT",
+    copiata: "✓ Copiata", selezionata: "Selezionata: premi Ctrl+C", copia: "Copia",
   };
   const piano = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -141,7 +141,7 @@
       ruota.className = "ruota"; nastro.className = "ruota-nastro"; ruota.append(nastro);
       for (let n = 0; n <= passi; n++) { const s = document.createElement("span"); s.textContent = (da + n) % 10; nastro.append(s); }
       nastro.animate([{ transform: "translateY(0)" }, { transform: `translateY(${-100 * passi / (passi + 1)}%)` }],
-        { duration: a ? 1400 : 4500, delay: posto * 900, easing: "cubic-bezier(0.3, 0.45, 0.2, 1)", fill: "both" });
+        { duration: a ? 900 : 2000 - posto * 300, delay: posto * 300, easing: "cubic-bezier(0.3, 0.45, 0.2, 1)", fill: "both" });
       return ruota;
     }));
   };
@@ -355,8 +355,8 @@
   }
   if (piano) requestAnimationFrame(disegna); else avvia();
 
-  // ---------- le scintille: cliccando nascono delle palline che cadono, per gravita', nel flusso che passa li' vicino (il
-  // fiume, una forma, il disco in fondo: forme.js) e da li' scorrono con le altre. Nella prima schermata il flusso e' il disco ----------
+  // ---------- le scintille: cliccando nascono delle palline che cadono, per gravita', nel flusso che passa li' vicino (una
+  // forma, il disco in fondo: forme.js) o, se non c'e', verso il buco nero piu' vicino. Nella prima schermata il flusso e' il disco ----------
   if (!piano && apertura) {
     const strato = document.createElement("canvas");
     strato.setAttribute("aria-hidden", "true");
@@ -378,25 +378,29 @@
     }
     document.addEventListener("click", (e) => {
       if (e.target.closest("a, button, input, textarea, select, label, summary, .apertura") || getSelection()?.toString()) return;
+      const clic = { y: e.clientY };
       const quante = Math.max(0, Math.min(8 + Math.floor(Math.random() * 5), 160 - scintille.length));
       for (let k = 0; k < quante; k++) {
         const ang = Math.random() * Math.PI * 2, vel = 120 + Math.random() * 260, c = Math.floor(Math.random() * 4);
-        scintille.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, g: 1 + Math.random() * 1.8, c, eta: -k * 0.035, meta: null, posto: null });
+        scintille.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, g: 1 + Math.random() * 1.8, c, eta: -k * 0.035, meta: null, posto: null, clic });
       }
       muovi();
     });
-    // dove sta andando una scintilla: verso una pallina del flusso (e se quella esce dallo schermo, verso un'altra li'
-    // vicino); se il flusso non c'e', verso un posto sul disco in cima
-    const telaVicina = () => scrollY < innerHeight * 1.2 || !window.__flusso;
+    // dove sta andando una scintilla: verso una pallina delle forme o dei dischi, se ce n'e' sullo schermo; se no cade verso il
+    // buco nero piu' vicino, quello in cima (un posto sul disco) o quello in fondo
+    const bucoFine = document.querySelector(".fine-buco");
     function dove(p) {
       const f = window.__flusso;
-      if (p.posto && !telaVicina()) { p.posto.attesa = 0; p.posto = null; }   // il disco in cima non si vede piu': cerca il flusso
       if (!p.posto) {
         if (!p.meta || !f.siVede(p.meta) || p.meta.sy < -20 || p.meta.sy > innerHeight + 20) p.meta = f?.vicina(p.x, p.y) || null;
         if (p.meta) return [p.meta.sx, p.meta.sy];
+        const q = bucoFine?.getBoundingClientRect(), t = tela.getBoundingClientRect();
+        // si decide una volta per clic, cosi' le palline dello stesso clic vanno tutte dalla stessa parte
+        p.clic.giu ??= !!q && !!f && Math.abs(q.top + q.height / 2 - p.clic.y) < Math.abs(t.top + t.height / 2 - p.clic.y);
+        if (p.clic.giu) return [q.left + q.width / 2, q.top + q.height / 2];
         p.posto = postoSulDisco(p.c);
       }
-      return [telaX + p.posto.x, telaY + p.posto.y];
+      return [telaX + p.posto.x, tela.getBoundingClientRect().top + p.posto.y];
     }
     function passo(adesso) {
       gira = false;
@@ -419,7 +423,7 @@
         p.vx = nx * verso + (p.vx - nx * verso) * freno; p.vy = ny * verso + (p.vy - ny * verso) * freno;
         const vel = Math.hypot(p.vx, p.vy), tetto = 2600; if (vel > tetto) { p.vx *= tetto / vel; p.vy *= tetto / vel; }
         p.x += p.vx * dt; p.y += p.vy * dt;
-        if ((dist < Math.max(10, vel * dt) && t > 0.12) || t > 5) {
+        if ((dist < Math.max(10, vel * dt) && t > 0.12) || t > 5 || (dy < 0 && p.y < -60) || (dy > 0 && p.y > h + 60)) {
           scintille.splice(i, 1);
           if (p.posto) p.posto.attesa = 0; else window.__flusso.unisci(p.meta, p.c, p.g);
           continue;
