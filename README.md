@@ -13,7 +13,7 @@ Il sito di Nexus, in italiano e in inglese.
   nessuna richiesta a siti esterni.
 - `forme.js`: le palline che formano la finestra, il PC, il foglio e il codice (al posto delle schermate dell'app).
 - `privacy.html` (inglese), `it/privacy.html`, `404.html` (bilingue). `en/` rimanda alle pagine nuove (vecchi link).
-- `font/`, `img/` e `img/en/` (logo e anteprime per i social), `video/` (il video di presentazione, oggi non in pagina, con il sorgente in `video/sorgente/`).
+- `font/`, `img/` e `img/en/` (logo e anteprime per i social).
 - `CONTATORE.md` — come accendere il contatore degli iscritti con Firebase.
 
 Per provare il sito sul PC servilo da questa cartella (i percorsi partono dalla radice), per esempio con
